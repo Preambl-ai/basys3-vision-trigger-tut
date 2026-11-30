@@ -44,4 +44,6 @@ Our **ROMA review** examines fixed model weights with small, updateable adapters
 
 Our [scientific-instrument research guide](docs/research/adaptable-instruments/README.md) covers applications, fixed/updateable hardware, adaptation, datasets, competing products, integration, and decision gates, with 40 evidence sources. Existing commercial overlap means this remains a hypothesis to validate; no new instrument experiment has been run.
 
+The [November 29 startup direction review](docs/research/startup-direction-review/README.md) audits this research, compares three starting opportunities and 14 company/product ecosystems, and proposes an updateable detector-signal prototype. It includes a [one-page shareable brief](docs/research/startup-direction-review/preambl-one-page-brief.pdf), 31 selected references, and explicit validation gates. The product and customer demand remain unvalidated.
+
 [Basys 3 setup and hardware tests](docs/basys3-setup.md) · [Camera capture guide](docs/capture-clips.md)

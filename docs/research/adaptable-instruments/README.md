@@ -34,6 +34,10 @@ No new training, benchmark, sensor purchase, implementation, or customer intervi
 - [Proposed system architecture and update protocol](system-design.md)
 - [Proposed execution plan](execution-plan.md)
 
+## Follow-up review
+
+The [November 29 startup direction review](../startup-direction-review/README.md) audits these findings and adds a concrete prototype recommendation, a company landscape, updated source notes, and a shareable startup brief. It is a research refinement, not new measured performance or customer validation.
+
 ## Related project research
 
 - [ROMA and adaptable fixed-model hardware](../roma-fixed-model-adapters.md)

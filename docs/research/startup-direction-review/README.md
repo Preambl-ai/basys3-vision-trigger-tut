@@ -18,9 +18,11 @@ Three reasons support this choice: real acquisition systems already benefit from
 
 ## Reading guide
 
-- [Audit and current progress](audit-and-progress.md): evidence boundaries and verified progress.
-- [Opportunities and companies](opportunities-and-companies.md): three candidate directions and 14 company/product ecosystems.
-- [Prototype and validation](prototype-and-validation.md): the proposed experiment, commercial hypothesis and decision gates.
+- [Audit and current progress](audit-and-progress.md): what the existing research supports and what the project has actually demonstrated.
+- [Opportunities and companies](opportunities-and-companies.md): three candidate directions and 14 relevant company/product ecosystems.
+- [Prototype and validation](prototype-and-validation.md): a concrete experiment, proposed business model, decision gates and permitted claims.
+- [Shareable startup brief](startup-brief.md): plain-language overview for potential collaborators and supporters.
+- [One-page PDF](preambl-one-page-brief.pdf): the formatted shareable brief.
 - [Sources and limitations](sources.md): 31 selected references, also available as [JSON](sources.json).
 
 ## Relationship to the earlier plan
