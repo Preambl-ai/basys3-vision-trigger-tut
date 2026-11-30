@@ -1,0 +1,222 @@
+{
+  "review_date": "2026-11-29",
+  "sources": [
+    {
+      "id": "R01",
+      "title": "Preambl research and execution plan",
+      "url": "https://github.com/Preambl-ai/basys3-vision-trigger-tut/tree/main/docs/research/adaptable-instruments",
+      "evidence_type": "Repository audit",
+      "limitation": "Proposals and source register; not customer validation."
+    },
+    {
+      "id": "R02",
+      "title": "Preambl measured model comparison",
+      "url": "https://github.com/Preambl-ai/basys3-vision-trigger-tut/blob/main/docs/benchmarks/comparison.md",
+      "evidence_type": "Project measurements",
+      "limitation": "CPU benchmark; does not establish FPGA inference."
+    },
+    {
+      "id": "R03",
+      "title": "Preambl ResNet8 FPGA fit",
+      "url": "https://github.com/Preambl-ai/basys3-vision-trigger-tut/blob/main/docs/resnet8-fpga-fit.md",
+      "evidence_type": "Implementation reports and estimates",
+      "limitation": "Subsystem placement/routing; full-network schedule is estimated."
+    },
+    {
+      "id": "R04",
+      "title": "PhotonForce firmware customisation",
+      "url": "https://www.photon-force.com/services/firmware-customisation/",
+      "evidence_type": "Vendor capability",
+      "limitation": "Camera processing and bandwidth-related FPGA customisation; no Preambl buyer commitment."
+    },
+    {
+      "id": "R05",
+      "title": "Moku Neural Network",
+      "url": "https://liquidinstruments.com/neural-network/",
+      "evidence_type": "Commercial capability",
+      "limitation": "Existing neural processing instrument; not an independent benchmark."
+    },
+    {
+      "id": "R06",
+      "title": "Moku neural input sampling API",
+      "url": "https://apis.liquidinstruments.com/api/reference/nn/set_input_sample_rate.html",
+      "evidence_type": "Current official documentation",
+      "limitation": "Input sample rates are not end-to-end inference latency."
+    },
+    {
+      "id": "R07",
+      "title": "Moku custom instrument options",
+      "url": "https://knowledge.liquidinstruments.com/what-is-the-difference-between-custom-instrument-and-custom-instrument",
+      "evidence_type": "Official documentation",
+      "limitation": "Custom HDL is a separate alternative; neural app limits do not bound all Moku capabilities."
+    },
+    {
+      "id": "R08",
+      "title": "Swabian FPGA link",
+      "url": "https://www.swabianinstruments.com/static/documentation/TimeTagger/InDepthGuides/FpgaLink.html",
+      "evidence_type": "Official interface documentation",
+      "limitation": "Direct external FPGA path; interface, protocol and loss-handling constraints apply."
+    },
+    {
+      "id": "R09",
+      "title": "Nuclear Instruments LEGIMAC",
+      "url": "https://www.nuclearinstruments.eu/projects/legimac/",
+      "evidence_type": "Vendor research project",
+      "limitation": "Close 1D neural pulse-classification and hls4ml precedent; vendor results not independently reproduced."
+    },
+    {
+      "id": "R10",
+      "title": "Sci-Compiler supported platforms",
+      "url": "https://docs.sci-compiler.com/docs/introduction/supported-platforms/",
+      "evidence_type": "Commercial tool documentation",
+      "limitation": "Existing firmware-generation ecosystem; support depends on platform."
+    },
+    {
+      "id": "R11",
+      "title": "CAEN DPP-PSD",
+      "url": "https://caen.it/products/dpp-psd/",
+      "evidence_type": "Commercial firmware",
+      "limitation": "Classical pulse-shape discrimination already runs in digitizers."
+    },
+    {
+      "id": "R12",
+      "title": "Spectrum SCAPP",
+      "url": "https://spectrum-instrumentation.com/products/drivers_examples/scapp_cuda_interface.php",
+      "evidence_type": "Commercial interface",
+      "limitation": "Direct streaming to GPU is an alternative; host CPU copying is not inevitable."
+    },
+    {
+      "id": "R13",
+      "title": "Pi Imaging custom systems",
+      "url": "https://piimaging.com/customized-systems/",
+      "evidence_type": "Commercial capability",
+      "limitation": "Integrated detector systems and customisation; potential overlap, not demonstrated customer interest."
+    },
+    {
+      "id": "R14",
+      "title": "Pi Imaging products",
+      "url": "https://piimaging.com/products/",
+      "evidence_type": "Commercial product range",
+      "limitation": "Photon detection and imaging products; do not infer every processing operation occurs on FPGA."
+    },
+    {
+      "id": "R15",
+      "title": "Becker & Hickl Express FLIM",
+      "url": "https://www.becker-hickl.com/products/express-flim/",
+      "evidence_type": "Commercial capability",
+      "limitation": "Existing online lifetime calculation in acquisition hardware."
+    },
+    {
+      "id": "R16",
+      "title": "FLIM LABS FLIM DAQ",
+      "url": "https://www.flimlabs.com/products/flim-daq/",
+      "evidence_type": "Commercial capability",
+      "limitation": "FPGA-based photon acquisition with supporting ecosystem; not a measured Preambl advantage."
+    },
+    {
+      "id": "R17",
+      "title": "PicoQuant downloads and product documentation",
+      "url": "https://www.picoquant.com/downloads/",
+      "evidence_type": "Official product documentation",
+      "limitation": "Established time-resolved measurement and analysis alternatives; individual versions vary."
+    },
+    {
+      "id": "R18",
+      "title": "Lightnovo MIRA-Spec",
+      "url": "https://lightnovo.com/miraspec/",
+      "evidence_type": "Commercial software",
+      "limitation": "Spectral processing and modelling already available in software."
+    },
+    {
+      "id": "R19",
+      "title": "Lightnovo MIRA-Spec Flow",
+      "url": "https://lightnovo.com/miraspecflow/",
+      "evidence_type": "Commercial workflow software",
+      "limitation": "Existing multi-device analysis workflow alternative."
+    },
+    {
+      "id": "R20",
+      "title": "Wasatch Photonics software",
+      "url": "https://wasatchphotonics.com/product-category/software/",
+      "evidence_type": "Commercial ecosystem",
+      "limitation": "OEM software and integration alternatives."
+    },
+    {
+      "id": "R21",
+      "title": "ZEISS Smart Acquisition Toolkit",
+      "url": "https://www.zeiss.com/microscopy/en/products/software/zeiss-zen/smart-acquisition-toolkit.html",
+      "evidence_type": "Commercial capability",
+      "limitation": "AI-guided acquisition is an established product category."
+    },
+    {
+      "id": "R22",
+      "title": "Pulse-shape discrimination benchmark, dataset v2",
+      "url": "https://zenodo.org/records/16730902",
+      "evidence_type": "Public dataset metadata",
+      "limitation": "77.8 MB dataset archive; PuBe labels described as time-of-flight-derived. Raw data not evaluated here."
+    },
+    {
+      "id": "R23",
+      "title": "PulseShapeDiscrimination author toolbox",
+      "url": "https://github.com/HaoranLiu507/PulseShapeDiscrimination",
+      "evidence_type": "Author code and benchmark",
+      "limitation": "Classical and neural baselines; inspect splits, dependencies and data provenance before running."
+    },
+    {
+      "id": "R24",
+      "title": "FPGA CNN neutron/gamma discrimination, 2021",
+      "url": "https://ieeexplore.ieee.org/document/9459756/",
+      "evidence_type": "Peer-reviewed abstract",
+      "limitation": "Prior implemented FPGA classification; abstract reviewed, not an independent replication."
+    },
+    {
+      "id": "R25",
+      "title": "Institutional record of FPGA discrimination study",
+      "url": "https://www.istp.cnr.it/research-product/real-time-implementation-of-the-neutron-gamma-discrimination-in-an-fpga-based-daq-mtca-platform-using-a-convolutional-neural-network-2/",
+      "evidence_type": "Primary institutional record",
+      "limitation": "Confirms technical precedent for detector classifiers."
+    },
+    {
+      "id": "R26",
+      "title": "FPGA fluorescence-lifetime neural processing",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10853568/",
+      "evidence_type": "Published experimental system",
+      "limitation": "Working task-specific precedent; performance does not transfer to another sensor/FPGA."
+    },
+    {
+      "id": "R27",
+      "title": "ROMA v2",
+      "url": "https://arxiv.org/abs/2503.12988v2",
+      "evidence_type": "Architecture/design evaluation",
+      "limitation": "Synthesis and projected power; not established fabricated-chip performance."
+    },
+    {
+      "id": "R28",
+      "title": "FixyNN",
+      "url": "https://arxiv.org/abs/1902.11128",
+      "evidence_type": "Research evaluation",
+      "limitation": "Fixed features plus a programmable back end already explored; transfer is task-dependent."
+    },
+    {
+      "id": "R29",
+      "title": "YOLoC",
+      "url": "https://arxiv.org/abs/2206.00379",
+      "evidence_type": "Architecture research",
+      "limitation": "Fixed computation plus updateable residual branch is prior art."
+    },
+    {
+      "id": "R30",
+      "title": "hls4ml",
+      "url": "https://fastmachinelearning.org/hls4ml/",
+      "evidence_type": "Open-source tool documentation",
+      "limitation": "Useful implementation tools; not a complete safe model-update product."
+    },
+    {
+      "id": "R31",
+      "title": "FINN",
+      "url": "https://finn.readthedocs.io/",
+      "evidence_type": "Open-source tool documentation",
+      "limitation": "Existing quantized FPGA inference tooling; board/operator support must be checked."
+    }
+  ]
+}
