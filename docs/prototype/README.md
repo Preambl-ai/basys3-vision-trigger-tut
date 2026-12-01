@@ -2,7 +2,9 @@
 
 **Prepared:** December 1, 2026. **Status:** Proposed implementation plan, not measured detector performance.
 
-**Executed starting point:** the isolated audit environment and first data audit are complete. Read the [actual findings](data-audit/README.md) and [reproduction commands](../../pulse/README.md). The classifier, hardware and model updates below remain proposed.
+**Executed starting point:** the isolated audit environment and first data audit are complete. Read the [actual findings](data-audit/README.md) and [reproduction commands](../../pulse/README.md). The learned classifier, hardware and model updates below remain proposed.
+
+**Conventional software baseline now complete:** [verified split manifest, frozen settings and test results](charge-baseline/README.md). Charge comparison achieved 407/421 correct on the supplied PuBe 2.0 MeV test split. Learned-model comparison and FPGA inference remain future work; the milestone table below is the overall plan.
 
 [Current state](CURRENT_STATE.md) · [Decisions](decisions.md) · [Codex handoff](CODEX_HANDOFF.md)
 

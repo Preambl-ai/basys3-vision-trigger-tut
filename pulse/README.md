@@ -1,6 +1,6 @@
 # Detector-pulse tools
 
-Initial milestone: inspect public waveform data before implementing a classifier. The commands below have been exercised on Windows with Python 3.14.0. They do not train a model or connect to the FPGA.
+Tools for public-data auditing, verified splits and a conventional charge-comparison baseline. The commands below have been exercised on Windows with Python 3.14.0. They do not train a neural model or connect to the FPGA.
 
 ## Setup and run
 
@@ -12,6 +12,9 @@ py -3.14 -m venv .venv-pulse
 .\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -q
 .\.venv-pulse\Scripts\python.exe -m pulse.download
 .\.venv-pulse\Scripts\python.exe -m pulse.audit
+.\.venv-pulse\Scripts\python.exe -m pulse.splits
+.\.venv-pulse\Scripts\python.exe -m pulse.baseline tune --output runs/pulse-baseline
+.\.venv-pulse\Scripts\python.exe -m pulse.baseline evaluate --selection runs/pulse-baseline/selection.json --output runs/pulse-baseline-test
 ```
 
 The lock records the complete working audit environment. It does not establish compatibility with future PyTorch/HLS dependencies; resolve those separately when needed. Activation is unnecessary, so PowerShell activation-policy changes are not required.
@@ -20,9 +23,16 @@ The downloader obtains only the pinned 77.8 MB waveform archive and its README. 
 
 The audit reads text matrices directly from the ZIP without extracting or executing source artifacts. It validates finite, consistent rows; inventories waveform and label files; checks label lengths; identifies exact numeric duplicates; and creates a raw training-waveform preview.
 
+`pulse.splits` checks all PuBe 2.0 MeV split labels against their parent pool and rejects overlap, missing rows, mismatched labels and ambiguous identities. It accounts for the split files' six-decimal serialization and keeps original hashes. The resulting compressed row manifest and summary are saved under ignored `data/processed/pulse/pube-2mev/`.
+
+`pulse.baseline tune` reads training and validation matrices only. It fits thresholds on training data, selects a gate configuration on validation data and writes a frozen selection. `evaluate` reads that selection before loading test waveforms and writes a separate evaluation, prediction table and plot. Completed runs are not overwritten; use new output directories to reproduce the experiment. The direction/threshold use source label 0 = neutron and 1 = gamma. Invalid windows/charges are rejected and count against accuracy.
+
+The method uses baseline subtraction, peak alignment and a tail/total charge ratio. Its settings and scope are in the [baseline result](../docs/prototype/charge-baseline/README.md). This is our conventional reference implementation, not a reproduction of a vendor's product or a published score.
+
 - Original files: `data/raw/pulse/zenodo-16730902/` (ignored).
 - Generated audit JSON, report and preview: `runs/pulse-audit/` (ignored).
 - Reviewed, committed evidence: [data audit](../docs/prototype/data-audit/README.md).
+- Verified manifest and conventional result: [charge baseline](../docs/prototype/charge-baseline/README.md).
 - Project scope and milestones: [prototype plan](../docs/prototype/README.md).
 
 In VS Code, use **Terminal > Run Task** and choose **Preambl: audit pulse data** or **Preambl: test pulse tools**. These Windows tasks use the local isolated interpreter. The editor's test configuration covers the new pulse tools; legacy ML checks remain documented separately.

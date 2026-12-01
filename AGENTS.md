@@ -11,7 +11,7 @@ Read the relevant source files before editing. The repository contains an earlie
 
 ## Active objective
 
-Investigate a small, updateable detector-pulse classifier on Basys 3. Start with a public-data audit and conventional software baseline. Do not assume a neural network or FPGA improves a customer's workflow until measured against an appropriate alternative. Weak-signal classification is the first application hypothesis; pile-up recovery, other instruments and new hardware are later decisions.
+Investigate a small, updateable detector-pulse classifier on Basys 3. The public-data audit, verified PuBe 2.0 MeV manifest and conventional software baseline are complete; read current state before repeating them. Next is a development-only learned-model comparison. Do not assume a neural network or FPGA improves a customer's workflow until measured against an appropriate alternative. Weak-signal classification is the first application hypothesis; pile-up recovery, other instruments and new hardware are later decisions.
 
 ## Evidence and data
 
@@ -42,7 +42,7 @@ vvp build/uart_echo.vvp
 
 The existing frame test and Vivado commands are documented in `docs/basys3-setup.md`. Legacy ML checks use `python -m unittest discover -s ml -p test_compact.py` with that experiment's dependencies. Do not imply these commands test a pulse classifier.
 
-Pulse audit checks: `.\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -q`. Reproduce the data audit with `.\.venv-pulse\Scripts\python.exe -m pulse.download` followed by `.\.venv-pulse\Scripts\python.exe -m pulse.audit`. See `pulse/README.md` for the working environment. These are data-tool checks, not classifier tests.
+Pulse software checks: `.\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -q`. Reproduce the data audit with `.\.venv-pulse\Scripts\python.exe -m pulse.download` followed by `.\.venv-pulse\Scripts\python.exe -m pulse.audit`. See `pulse/README.md` for manifest and frozen-baseline commands. These checks cover data tools and conventional software arithmetic, not FPGA inference.
 
 ## Working style
 

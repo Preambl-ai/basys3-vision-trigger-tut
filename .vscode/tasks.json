@@ -2,6 +2,14 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Preambl: prepare verified pulse splits",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv-pulse/Scripts/python.exe",
+      "args": ["-m", "pulse.splits"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
       "label": "Preambl: verify pulse data download",
       "type": "process",
       "command": "${workspaceFolder}/.venv-pulse/Scripts/python.exe",

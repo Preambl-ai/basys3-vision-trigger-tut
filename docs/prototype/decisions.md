@@ -17,11 +17,13 @@
 | Demand | Unvalidated; engineer conversations and a concrete evaluator are required | Evidence supports a pilot or argues for another application |
 | Codex continuity | Concise AGENTS.md plus current state, plan and starter prompt | Instructions become stale or a new recurring workflow requires a dedicated guide |
 | Audit runtime, now verified | Python 3.14.0 in a separate environment, with complete audit dependency lock | Model-training/HLS dependencies require a different compatible runtime |
-| First baseline subset, proposed after audit | PuBe 2.0 MeV only, preserving its supplied split roles | Label alignment or provenance checks fail; cross-energy experiments need explicit identity grouping |
+| First baseline subset, now verified | PuBe 2.0 MeV only; 21,001 row labels aligned to parent; supplied split roles preserved | Cross-energy experiments need explicit identity grouping; physical acquisition independence remains unknown |
+| Identity precision | Six-decimal matching with original hashes, <=0.51e-6 parent tolerance and ambiguity rejection | A new source has different serialization or ambiguous parent matches |
+| Conventional selection | Thresholds/direction fitted on training; 24 gate pairs compared on validation balanced accuracy; selection frozen before test | A different task/operating point warrants a new explicitly documented development experiment |
 
 ## Decisions intentionally still open
 
-- Candidate subset is PuBe 2.0 MeV; label reliability, independent acquisition grouping and signal-strength definition remain to validate.
+- PuBe 2.0 MeV filename labels have been aligned to the supplied parent labels. Independent experimental ground truth, acquisition grouping and signal-strength calibration remain unverified.
 - Fixed sample count and preprocessing; no invented waveform length or physical units.
 - Final model, layer dimensions, numerical precision and throughput/latency targets.
 - Training dependency lock and optional HLS tools after a compatibility check; the audit environment is already locked.

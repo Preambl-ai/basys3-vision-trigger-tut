@@ -14,7 +14,7 @@ There is no verified paying customer, partner requirement, target price or produ
 - The eraser classifier used nine training images and nine images from a separate recording; the small laptop test returned 9/9. This is not broad generalization evidence.
 - Existing CPU CIFAR-10 results: ResNet8 float32 87.19%, median 0.4826 ms; INT8 86.97%, median 0.1780 ms, under that run's conditions. See `docs/benchmarks/comparison.md`.
 - A ResNet8 MAC/memory subsystem was routed at 100 MHz. The 64-lane option used 64 DSPs and 44.5 of 50 BRAMs; its dot-product schedule was estimated at about 4.95 ms/image. This is not a measured complete-network inference. See `docs/resnet8-fpga-fit.md`.
-- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. No pulse model training, integer export, pulse RTL or parameter-update experiment has run. The first data audit is now executed below.
+- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. No neural pulse-model training, integer export, pulse RTL or parameter-update experiment has run. The first data audit and conventional software baseline are executed below.
 
 ## Documentation and local tooling inspected for this setup
 
@@ -37,7 +37,18 @@ There is no verified paying customer, partner requirement, target price or produ
 
 ## Next task
 
-Create the PuBe 2.0 MeV split manifest, verify supplied labels against their waveform identities, and implement the conventional charge-comparison baseline. Preserve supplied train/validation/test roles within that group, tune on training/validation only and keep test for final reporting. Do not pool energy groups without identity grouping. No board is needed. Neural training follows a trustworthy baseline.
+Compare a small learned classifier with the frozen conventional baseline on the same PuBe 2.0 MeV manifest. Begin with simple pulse features; consider a small 1D CNN only if justified. Resolve a compatible training environment and record its versions. Use training/validation for every model, preprocessing and operating-threshold choice; final test is benchmark evaluation only and has already been reported for this baseline. Do not optimize against its observed mistakes or pool energy groups without identity grouping. No board is needed yet.
+
+## Executed conventional baseline milestone
+
+- Ran `python -m pulse.splits`: matched all 21,001 split rows to the labelled parent pool. Counts: training 3,778; validation 16,802; test 421. Every row's source label agreed; no identity overlaps within/across these split roles.
+- New precision finding: split files use six decimals while parent files retain floating-point roundoff. Identity matching rounds to six decimals, verifies a maximum absolute tolerance of 0.51e-6 and rejects ambiguous parent matches. Original hashes are retained. The earlier audit used stricter raw numeric equality; this extends it rather than claiming rounding differences are different events.
+- Ran `python -m pulse.baseline tune --output runs/pulse-baseline`: 24 predeclared gate pairs; thresholds/direction fitted on training data; windows selected by validation balanced accuracy. Selected baseline length 128, pre-peak 10, tail start 27 and end 180 samples after the peak, with threshold 0.24366051091812316 and direction +1.
+- Selection was frozen at `2026-12-01T10:03:08.516926+00:00`, before test evaluation at `2026-12-01T10:03:19.568829+00:00`. Its SHA-256 before and after evaluation remained `5966cde6c01bb0f075e7b01929fbfca8acf4947903a1854e1b888210c4fb66e9`.
+- Ran `python -m pulse.baseline evaluate --selection runs/pulse-baseline/selection.json --output runs/pulse-baseline-test`: **407/421 correct (96.67% accuracy, 96.14% balanced accuracy)**. Neutrons: 271 correct, six missed; gamma: 136 correct, eight called neutrons. Zero rejected inputs. Neutron recall 97.83%, gamma false-positive rate 5.56%; ROC AUC 0.9730.
+- The test has only 144 gamma events; its gamma false-positive 95% Wilson interval is 2.84%-10.58% assuming independent events. Session independence and physical weak-signal calibration remain unestablished. No CPU latency or FPGA advantage was measured.
+- Ran `python -m pytest tests/pulse -q`: **28 passed**, including label alignment, precision/ambiguity, leakage, charge arithmetic, rejection, threshold ties, frozen-selection behaviour and prevention of test access during tuning.
+- [Readable result and plots](charge-baseline/README.md) · [Frozen selection](charge-baseline/selection.json) · [Manifest](charge-baseline/split-summary.json) · [Reproduction commands](../../pulse/README.md).
 
 ## Executed M0/M1 audit
 

@@ -27,18 +27,18 @@ Read AGENTS.md, docs/prototype/CURRENT_STATE.md,
 docs/prototype/README.md and docs/prototype/decisions.md first.
 Summarize the current state and name the project guidance you loaded.
 
-The first environment and audit milestone is complete. Reuse the verified
-local data; read docs/prototype/data-audit/README.md and pulse/README.md.
-Create a reproducible split manifest for the PuBe 2.0 MeV group alone.
-Verify filename classes against corresponding supplied label vectors.
-Preserve supplied split roles and enforce exact waveform disjointness.
-Then implement the conventional charge-comparison baseline, with choices
-selected on training/validation only. Keep final test untouched until
-the configuration is frozen. Do not train a neural network yet.
+The environment, verified splits and conventional baseline are complete.
+Read docs/prototype/charge-baseline/README.md and pulse/README.md.
+Preserve the committed selection, split manifest and test results.
+Compare a small feature-based learned classifier using the same split roles.
+Resolve and pin a compatible training environment before adding dependencies.
+Choose preprocessing, model and operating threshold on development data only.
+The baseline test result is already public; do not optimize against its mistakes.
+Only evaluate a frozen candidate and compare like-for-like operating points.
 
-Deliver checks for label alignment, split leakage and baseline arithmetic,
-plus a simple reproducible result report. Keep raw data out of Git and
-disclose missing sample-rate/acquisition/physical-calibration metadata.
+Deliver meaningful leakage/numerical checks and a reproducible comparison report.
+Keep raw data out of Git and disclose missing acquisition/physical metadata.
+Do not move to FPGA implementation until the software comparison is understood.
 Update CURRENT_STATE.md with commands, results and the next bounded task.
 Preserve the old vision experiment. Explain changes simply.
 Use small meaningful commits when I ask you to commit, rather than one giant change.
