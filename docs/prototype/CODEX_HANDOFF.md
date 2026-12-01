@@ -1,0 +1,65 @@
+# Continue this project in Codex
+
+[Current state](CURRENT_STATE.md) · [Prototype plan](README.md) · [Decisions](decisions.md)
+
+## What carries the context
+
+The useful engineering context now lives in repository files. `AGENTS.md` gives project guidance; `CURRENT_STATE.md` distinguishes completed work from proposals; the prototype plan specifies the milestones; `decisions.md` records rationale. The original conversation remains background, rather than a dependency for every coding task.
+
+Codex reads applicable `AGENTS.md` instructions when it starts work in the repository. Other Markdown files should be explicitly requested in the starter prompt or linked by those instructions. This is a curated handoff, not a promise that every word of the long chat is automatically copied into a new session. [Official instructions documentation](https://learn.chatgpt.com/docs/agent-configuration/agents-md)
+
+## VS Code setup
+
+1. Open the actual `basys3-vision-trigger` repository folder, not only its parent attachment/output folder. Check that its README, rtl, ml, scripts and docs directories are visible.
+2. Install or enable the official **Codex** extension (`openai.chatgpt`, publisher OpenAI). This repository recommends it in `.vscode/extensions.json`.
+3. Open the Codex sidebar. If its icon is missing, use the Command Palette and **Codex: Open Codex Sidebar**.
+4. Complete sign-in if requested. This setup does not sign into an account on your behalf.
+5. Start a coding chat with the prompt below. Ask it to name the project guidance it loaded and summarize the current evidence before making changes.
+
+The existing desktop coding surface can also work directly in this repo; the extension is an optional editor workflow, not an additional requirement to run the FPGA project. Opening the folder does not itself move or delete the original conversation. [Official IDE quickstart](https://learn.chatgpt.com/docs/codex/ide)
+
+## First coding prompt
+
+```text
+Continue Preambl's detector-pulse prototype in this repository.
+
+Read AGENTS.md, docs/prototype/CURRENT_STATE.md,
+docs/prototype/README.md and docs/prototype/decisions.md first.
+Summarize the current state and name the project guidance you loaded.
+
+The first environment and audit milestone is complete. Reuse the verified
+local data; read docs/prototype/data-audit/README.md and pulse/README.md.
+Create a reproducible split manifest for the PuBe 2.0 MeV group alone.
+Verify filename classes against corresponding supplied label vectors.
+Preserve supplied split roles and enforce exact waveform disjointness.
+Then implement the conventional charge-comparison baseline, with choices
+selected on training/validation only. Keep final test untouched until
+the configuration is frozen. Do not train a neural network yet.
+
+Deliver checks for label alignment, split leakage and baseline arithmetic,
+plus a simple reproducible result report. Keep raw data out of Git and
+disclose missing sample-rate/acquisition/physical-calibration metadata.
+Update CURRENT_STATE.md with commands, results and the next bounded task.
+Preserve the old vision experiment. Explain changes simply.
+Use small meaningful commits when I ask you to commit, rather than one giant change.
+```
+
+## Working through later milestones
+
+Give one bounded task at a time: its goal, relevant files, constraints, and what counts as complete. Ask for an explanation of the data flow and important design trade-offs. Review the actual diffs and test output rather than relying only on a summary.
+
+For example, after a successful audit: implement and verify the conventional charge-comparison baseline; later compare small learned models; later export explicit integer arithmetic. Keep model training and hardware optimization separate enough that a quality regression can be located.
+
+At the end of each milestone, ask Codex to update the current-state file, note any changed decision, and provide the exact next prompt. That makes subsequent chats less dependent on conversation length.
+
+## Local versus another checkout or cloud
+
+These files are maintained in the repository for use in another checkout after syncing the published commits. Raw datasets and environments stay local and must be reproduced using `pulse/README.md`. Do not assume a cloud job has this Windows installation, Vivado, serial connection or board access. Software research can run elsewhere; actual board programming and measurement must use the machine connected to the board.
+
+Do not create or fork a new chat merely to preserve context; the user chooses when to start another chat. The portable handoff is the repo and its versioned evidence.
+
+## Setup verification record
+
+December 1, 2026: the official extension was absent from the initial list. `code --install-extension openai.chatgpt` completed successfully, installing `openai.chatgpt` version `26.1120.50957` and its `openai.codex-audio` companion. A subsequent extension-list check confirmed both versions. This establishes installation, not an authenticated or exercised editor session. No account sign-in was performed.
+
+The repository was opened using `code --new-window .`. The Python extension (`ms-python.python` 2026.10.0) and its environment/debugging/language-server companions were installed. `.vscode/settings.json` selects the isolated pulse environment; `.vscode/tasks.json` provides audit and test commands. If VS Code retained a previously selected interpreter, use **Python: Select Interpreter** and choose `.venv-pulse/Scripts/python.exe`.

@@ -1,0 +1,37 @@
+# Prototype decisions
+
+**Prepared:** December 1, 2026. These are design choices and open questions, not experimental findings.
+
+| Decision | Initial choice | Revisit when |
+| --- | --- | --- |
+| Repository | Continue in the existing Basys 3 project; keep the vision work intact | A distinct reusable product/package needs a separate release boundary |
+| First task | Recorded detector-pulse classification; weak-signal evaluation where supported | Dataset/labels are unsuitable or a partner identifies a better concrete task |
+| Initial hardware | Existing Basys 3 and USB-UART replay | A measured workload or real interface requirement exceeds its resources |
+| Baseline | Conventional pulse-shape method before learned models | A different incumbent method is specified by the evaluator |
+| Neural model | Compare a feature classifier with a small 1D CNN; choose after data results | Quality requires greater capacity or neural processing adds no value |
+| Update scope | Keep selected parameters writable; test frozen-head versus fuller updates | Limited adaptation loses quality |
+| Implementation | Small RTL datapath first if the selected workload stays simple | A CNN makes hls4ml or another established toolchain more practical |
+| Update activation | Explicit stop/load/verify/activate with host rollback | A justified uninterrupted-acquisition requirement and memory budget exist |
+| Demonstration | Command-line evidence first; local replay display after correctness | A partner requires an integrated instrument interface |
+| Timing claims | Core, input-to-result and serial replay measured separately | Actual acquisition permits sensor-to-result measurements |
+| Demand | Unvalidated; engineer conversations and a concrete evaluator are required | Evidence supports a pilot or argues for another application |
+| Codex continuity | Concise AGENTS.md plus current state, plan and starter prompt | Instructions become stale or a new recurring workflow requires a dedicated guide |
+| Audit runtime, now verified | Python 3.14.0 in a separate environment, with complete audit dependency lock | Model-training/HLS dependencies require a different compatible runtime |
+| First baseline subset, proposed after audit | PuBe 2.0 MeV only, preserving its supplied split roles | Label alignment or provenance checks fail; cross-energy experiments need explicit identity grouping |
+
+## Decisions intentionally still open
+
+- Candidate subset is PuBe 2.0 MeV; label reliability, independent acquisition grouping and signal-strength definition remain to validate.
+- Fixed sample count and preprocessing; no invented waveform length or physical units.
+- Final model, layer dimensions, numerical precision and throughput/latency targets.
+- Training dependency lock and optional HLS tools after a compatibility check; the audit environment is already locked.
+- Model-update payload layout, protocol version and result score/rejection policy.
+- Customer, acquisition interface, production hardware, pricing and funding requirement.
+
+## Sources behind the starting choices
+
+- [Earlier product/evidence review](../research/startup-direction-review/README.md).
+- [Public waveform metadata](https://zenodo.org/records/16730902) and [author methods](https://github.com/HaoranLiu507/PulseShapeDiscrimination).
+- [Basys 3 hardware manual](https://digilent.com/reference/_media/reference/programmable-logic/basys-3/basys3_rm.pdf).
+- [hls4ml architecture](https://fastmachinelearning.org/hls4ml/intro/introduction.html) and [external weight-memory caveat](https://fastmachinelearning.org/hls4ml/advanced/bramfactor.html).
+- [Codex project guidance](https://learn.chatgpt.com/docs/agent-configuration/agents-md) and [IDE setup](https://learn.chatgpt.com/docs/codex/ide).

@@ -2,6 +2,14 @@
 
 A Preambl prototype for running a small camera classifier on a Basys 3 FPGA. The first demo detects when an eraser crosses a marked lane.
 
+## Next prototype: detector signals
+
+The active proposed track is a small, updateable detector-pulse classifier on the same board. Start with a public-data audit and conventional processing baseline, then test a learned model, explicit integer arithmetic, FPGA execution and verified parameter updates. No detector classifier has been implemented or measured yet. The earlier vision results below remain a separate experiment.
+
+[Prototype architecture, stack and milestones](docs/prototype/README.md) · [Current state](docs/prototype/CURRENT_STATE.md) · [Continue in Codex](docs/prototype/CODEX_HANDOFF.md)
+
+**First data audit complete:** inspected 39 waveform files, checked source integrity and label lengths, and found cross-energy duplicate identities that must not leak between development and evaluation. No exact overlap was found within an individual source/energy group's supplied splits. [Findings and pulse preview](docs/prototype/data-audit/README.md) · [Run the audit tools](pulse/README.md). No detector classifier has been trained yet.
+
 ## CIFAR-10 benchmark
 
 On 10,000 test images, ResNet-8 reached **87.19% at about 0.48 ms per image** in float32 and **86.97% at about 0.18 ms per image** with optimized INT8 CPU inference in the latest run. These are median laptop timings. [Results and reproduction steps](docs/cifar10-baseline.md)
