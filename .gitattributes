@@ -1,1 +1,4 @@
 *.pdf binary
+*.gz binary
+/pulse/*.py text eol=lf
+/docs/prototype/charge-baseline/*.json -text whitespace=cr-at-eol
