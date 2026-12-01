@@ -1,0 +1,1409 @@
+{
+  "executed_at_utc": "2026-12-01T08:20:29.595934+00:00",
+  "audit_source_sha256": {
+    "audit.py": "c0f8fa9c146f88ed33dee3f27fc5ee8a35961089c6405912dcb3126f390579ad",
+    "download.py": "1627a4c81c9f4f1726668b38c921f72a2ce5a63277f411e6c2338bd343b27de1",
+    "source.json": "ca7b7091a523a1c28847e9e5c4ab185ab7c5547d7a69a45f7e386f8fef6c7193"
+  },
+  "source": {
+    "record_id": "16730902",
+    "record_url": "https://zenodo.org/records/16730902",
+    "doi": "10.5281/zenodo.16730902",
+    "dataset_version": "v2",
+    "license_as_declared": "MIT",
+    "author_code_url": "https://github.com/HaoranLiu507/PulseShapeDiscrimination",
+    "author_code_revision": "194fcedfbf611f1ef6bc830293d06a161b8130e9",
+    "files": [
+      {
+        "name": "Datasets.zip",
+        "size_bytes": 77768018,
+        "md5": "f3db2058deb8af21fce1c3f69501aa21",
+        "url": "https://zenodo.org/api/records/16730902/files/Datasets.zip/content"
+      },
+      {
+        "name": "README.txt",
+        "size_bytes": 5078,
+        "md5": "d50672556f3c956f8ad8b1b8544705b8",
+        "url": "https://zenodo.org/api/records/16730902/files/README.txt/content"
+      }
+    ]
+  },
+  "verified_files": {
+    "Datasets.zip": {
+      "md5": "f3db2058deb8af21fce1c3f69501aa21",
+      "sha256": "616f48a7832dcb0d7fa4c7af6fc7ea4eaab3d236a8c4f50c6c0450875da9f525"
+    },
+    "README.txt": {
+      "md5": "d50672556f3c956f8ad8b1b8544705b8",
+      "sha256": "86a794aa29063c35f9db91c1b986fc8fd509a144db2d04423a183ab63175b22b"
+    }
+  },
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.5.5"
+  },
+  "entries": [
+    {
+      "path": "AmBe/Reference_signal/EJ299_33_AmBe_9414_gamma_ref.txt",
+      "size_bytes": 2519,
+      "compressed_bytes": 381,
+      "file_sha256": "34f033c9e063dea6ec71a24e6f8ac4b3f66f45311fbc58765f2fca456ae16ffc",
+      "shape": [
+        1,
+        280
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 280,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "AmBe/Reference_signal/EJ299_33_AmBe_9414_neutron_ref.txt",
+      "size_bytes": 2519,
+      "compressed_bytes": 440,
+      "file_sha256": "cc0b936eee0d5244c87467f31b9f100672ef6de539a1307aebf00483b670d107",
+      "shape": [
+        1,
+        280
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 280,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "AmBe/Test/EJ299_33_AmBe_9414_gamma_test.txt",
+      "size_bytes": 12947878,
+      "compressed_bytes": 1837437,
+      "file_sha256": "75225269756f791e553554519d719ec961041b0d46879b830fde601dc4a724ea",
+      "shape": [
+        5136,
+        280
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 5136,
+      "samples_per_pulse": 280,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "AmBe/Test/EJ299_33_AmBe_9414_neutron_test.txt",
+      "size_bytes": 3665558,
+      "compressed_bytes": 603862,
+      "file_sha256": "08eee3f01fab170f17fe8c3becee890f522779d5decc2cb2813d3e20861a94ce",
+      "shape": [
+        1454,
+        280
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 1454,
+      "samples_per_pulse": 280,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "AmBe/Train/EJ299_33_AmBe_9414_gamma_train.txt",
+      "size_bytes": 5548744,
+      "compressed_bytes": 785755,
+      "file_sha256": "85cd821985988705bf0363d050d1182d8e125690fba9fe58300947982c89d919",
+      "shape": [
+        2201,
+        280
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 2201,
+      "samples_per_pulse": 280,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "AmBe/Train/EJ299_33_AmBe_9414_neutron_train.txt",
+      "size_bytes": 1570608,
+      "compressed_bytes": 257967,
+      "file_sha256": "5ecc1389099cca4b473939501e3f620f604645a4526d2e8c2f51994237641096",
+      "shape": [
+        623,
+        280
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 623,
+      "samples_per_pulse": 280,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "AmBe/Validation/EJ299_33_AmBe_9414.txt",
+      "size_bytes": 49198090,
+      "compressed_bytes": 5946352,
+      "file_sha256": "0c8d6821ad463834f51d63515587e2bac95b7bf5b86e13f180c383296420118e",
+      "shape": [
+        9414,
+        280
+      ],
+      "split": "validation",
+      "role": "waveforms",
+      "pulse_count": 9414,
+      "samples_per_pulse": 280,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+      "size_bytes": 300367730,
+      "compressed_bytes": 13586494,
+      "file_sha256": "f2e0d371c5868be6f58c7d505c8d56440f190a62d5467f75c6bcccf204979ee1",
+      "shape": [
+        21001,
+        1001
+      ],
+      "split": "dataset",
+      "role": "waveforms",
+      "pulse_count": 21001,
+      "samples_per_pulse": 1001,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1006.95,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset_Label.txt.txt",
+      "size_bytes": 63003,
+      "compressed_bytes": 85,
+      "file_sha256": "1b45e41018e3698d8cf74a74bbfd9f1c0f239ff45ffc377537d81bb00de04334",
+      "shape": [
+        21001,
+        1
+      ],
+      "split": "dataset",
+      "role": "labels",
+      "label_count": 21001,
+      "value_counts": {
+        "0": 13822,
+        "1": 7179
+      }
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Reference_signal/NE213A_PbBe_2.0MeV_21001_gamma_ref.txt",
+      "size_bytes": 9041,
+      "compressed_bytes": 595,
+      "file_sha256": "8219e97738a56a31f46ea4e36dcc000d6526714ff0639023f70bf0e1798e310f",
+      "shape": [
+        1,
+        1001
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.35,
+      "maximum": 107.65,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Reference_signal/NE213A_PbBe_2.0MeV_21001_neutron_ref.txt",
+      "size_bytes": 9166,
+      "compressed_bytes": 716,
+      "file_sha256": "c5b24a7e472492339f5b4b6c396b53a1d7ce3dc48ded8b37881b04512496e170",
+      "shape": [
+        1,
+        1001
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.4,
+      "maximum": 292.4,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Test/NE213A_PbBe_2.0MeV_21001_gamma_test.txt",
+      "size_bytes": 1305722,
+      "compressed_bytes": 75835,
+      "file_sha256": "7c4f87db74d5eeaa8e5a48369ed1c22ba848c527fe016a559c6acd87e75b95eb",
+      "shape": [
+        144,
+        1001
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 144,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 1004.9,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Test/NE213A_PbBe_2.0MeV_21001_neutron_test.txt",
+      "size_bytes": 2518580,
+      "compressed_bytes": 166184,
+      "file_sha256": "924e7bed635722e125e00f550f3fa5b2de48f1e188762718d52e830460ea7859",
+      "shape": [
+        277,
+        1001
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 277,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 552.4,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_gamma_train.txt",
+      "size_bytes": 11711605,
+      "compressed_bytes": 692148,
+      "file_sha256": "c570d1ece171476f7ffafc647639714e44e2b5bd622e5b11e90580471e9f8b9b",
+      "shape": [
+        1291,
+        1001
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 1291,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 1006.65,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_neutron_train.txt",
+      "size_bytes": 22607169,
+      "compressed_bytes": 1489843,
+      "file_sha256": "8936a610b208c9dae1d11ddbda005bbf53ea0424babe7a73b7f1ea7e021f87e7",
+      "shape": [
+        2487,
+        1001
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 2487,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 1005.55,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+      "size_bytes": 152617951,
+      "compressed_bytes": 9687314,
+      "file_sha256": "bfeded916bccb2942c76645846b5393cd84a5f9baeb393c9fb1eb3fe8ad35d6a",
+      "shape": [
+        16802,
+        1001
+      ],
+      "split": "validation",
+      "role": "waveforms",
+      "pulse_count": 16802,
+      "samples_per_pulse": 1001,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1006.95,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation_Label.txt",
+      "size_bytes": 50406,
+      "compressed_bytes": 3513,
+      "file_sha256": "9907866ed5046d68b7f6e84e9dd70ffbc04591a09ff424d85da2bc60ae73f7a6",
+      "shape": [
+        16802,
+        1
+      ],
+      "split": "validation",
+      "role": "labels",
+      "label_count": 16802,
+      "value_counts": {
+        "0": 11058,
+        "1": 5744
+      }
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+      "size_bytes": 235214576,
+      "compressed_bytes": 10919576,
+      "file_sha256": "647b099461d2846083aac00250590fe8d33297a4f4c7228e549372ef68dfe28e",
+      "shape": [
+        16520,
+        1001
+      ],
+      "split": "dataset",
+      "role": "waveforms",
+      "pulse_count": 16520,
+      "samples_per_pulse": 1001,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1006.65,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset_Label.txt.txt",
+      "size_bytes": 49560,
+      "compressed_bytes": 72,
+      "file_sha256": "788943c32788fb784d6e3c94b512f775580edb05eab24362c4c320c19562952d",
+      "shape": [
+        16520,
+        1
+      ],
+      "split": "dataset",
+      "role": "labels",
+      "label_count": 16520,
+      "value_counts": {
+        "0": 11605,
+        "1": 4915
+      }
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Reference_signal/NE213A_PbBe_3.0MeV_16520_gamma_ref.txt",
+      "size_bytes": 9041,
+      "compressed_bytes": 595,
+      "file_sha256": "8219e97738a56a31f46ea4e36dcc000d6526714ff0639023f70bf0e1798e310f",
+      "shape": [
+        1,
+        1001
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.35,
+      "maximum": 107.65,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Reference_signal/NE213A_PbBe_3.0MeV_16520_neutron_ref.txt",
+      "size_bytes": 9166,
+      "compressed_bytes": 716,
+      "file_sha256": "c5b24a7e472492339f5b4b6c396b53a1d7ce3dc48ded8b37881b04512496e170",
+      "shape": [
+        1,
+        1001
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.4,
+      "maximum": 292.4,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Test/NE213A_PbBe_3.0MeV_16520_gamma_test.txt",
+      "size_bytes": 898834,
+      "compressed_bytes": 54634,
+      "file_sha256": "f234058d5074c388ea15d3b2163920f01f2bc2c0613ed9f520133f98b6ce331b",
+      "shape": [
+        99,
+        1001
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 99,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 865.05,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Test/NE213A_PbBe_3.0MeV_16520_neutron_test.txt",
+      "size_bytes": 2118796,
+      "compressed_bytes": 141193,
+      "file_sha256": "de86f08b9659872d1e934f56e7fe6168632250e8d5976bb6f95dc5c4f531861d",
+      "shape": [
+        233,
+        1001
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 233,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 810.2,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Train/NE213A_PbBe_3.0MeV_16520_gamma_train.txt",
+      "size_bytes": 8023898,
+      "compressed_bytes": 484194,
+      "file_sha256": "35a080b8231a226797ad8d280096a5764adcc201c7be98f2e9f6d1c5b7938254",
+      "shape": [
+        884,
+        1001
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 884,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 1005.45,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Train/NE213A_PbBe_3.0MeV_16520_neutron_train.txt",
+      "size_bytes": 18988304,
+      "compressed_bytes": 1266193,
+      "file_sha256": "5a58f93574ee0e866341ca90ea98bd548700b5dad4f4e931b6f313907ba58507",
+      "shape": [
+        2088,
+        1001
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 2088,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 640.8,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+      "size_bytes": 120128874,
+      "compressed_bytes": 7799939,
+      "file_sha256": "13cdef5544578987a4642bf0bc80cc7b82d251ab858bbc19180e2071fb8a0880",
+      "shape": [
+        13216,
+        1001
+      ],
+      "split": "validation",
+      "role": "waveforms",
+      "pulse_count": 13216,
+      "samples_per_pulse": 1001,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1006.65,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation_Label.txt",
+      "size_bytes": 39648,
+      "compressed_bytes": 2674,
+      "file_sha256": "8ce3afd3fa77c3824c57b54ae7add323a3468a4602086cad014df4e7808696da",
+      "shape": [
+        13216,
+        1
+      ],
+      "split": "validation",
+      "role": "labels",
+      "label_count": 13216,
+      "value_counts": {
+        "0": 9284,
+        "1": 3932
+      }
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset.txt.txt",
+      "size_bytes": 161721163,
+      "compressed_bytes": 7736163,
+      "file_sha256": "89b4113d59766296f956f08a0a15866eabbd3eca6cc601502b96b25cd451ee01",
+      "shape": [
+        11434,
+        1001
+      ],
+      "split": "dataset",
+      "role": "waveforms",
+      "pulse_count": 11434,
+      "samples_per_pulse": 1001,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1006.35,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset_Label.txt.txt",
+      "size_bytes": 34302,
+      "compressed_bytes": 58,
+      "file_sha256": "939a839a01db7454a9485bcbca759a495ed918b4fc96765285523c6326c7d4dd",
+      "shape": [
+        11434,
+        1
+      ],
+      "split": "dataset",
+      "role": "labels",
+      "label_count": 11434,
+      "value_counts": {
+        "0": 8141,
+        "1": 3293
+      }
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Reference_signal/NE213A_PbBe_4.0MeV_11434_gamma_ref.txt",
+      "size_bytes": 9105,
+      "compressed_bytes": 661,
+      "file_sha256": "8d80d1cb3bd998082f356c9bd011d86a83736714dd59f4089418791320bfc87d",
+      "shape": [
+        1,
+        1001
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.2,
+      "maximum": 367.8,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Reference_signal/NE213A_PbBe_4.0MeV_11434_neutron_ref.txt",
+      "size_bytes": 9166,
+      "compressed_bytes": 716,
+      "file_sha256": "c5b24a7e472492339f5b4b6c396b53a1d7ce3dc48ded8b37881b04512496e170",
+      "shape": [
+        1,
+        1001
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.4,
+      "maximum": 292.4,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Test/NE213A_PbBe_4.0MeV_11434_gamma_test.txt",
+      "size_bytes": 599758,
+      "compressed_bytes": 37945,
+      "file_sha256": "58f0451f7172957b6dcd38c2769ab3bcd3a9b7a9643729b8d21943b929905faf",
+      "shape": [
+        66,
+        1001
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 66,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 652.4,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Test/NE213A_PbBe_4.0MeV_11434_neutron_test.txt",
+      "size_bytes": 1484312,
+      "compressed_bytes": 101502,
+      "file_sha256": "0d5e45f9b995793293831b27ef82cf9757792aaffb5fe6ce49f7eb180f1dabc9",
+      "shape": [
+        163,
+        1001
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 163,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 502.7,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Train/NE213A_PbBe_4.0MeV_11434_gamma_train.txt",
+      "size_bytes": 5382888,
+      "compressed_bytes": 338475,
+      "file_sha256": "2e6c7f09249ababd2261582495bbd0a61c08ed5238e6551aee59407f203f2d3c",
+      "shape": [
+        592,
+        1001
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 592,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 1005.45,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Train/NE213A_PbBe_4.0MeV_11434_neutron_train.txt",
+      "size_bytes": 13335519,
+      "compressed_bytes": 908203,
+      "file_sha256": "43461bb4d01405af3c60dcd55b6e1f36845974ccf46317d00e29afa7c9bd9cb6",
+      "shape": [
+        1465,
+        1001
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 1465,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 514.7,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Validation/NE213A_PbBe_4.0MeV_11434_Validation.txt",
+      "size_bytes": 83236654,
+      "compressed_bytes": 5533144,
+      "file_sha256": "f21db619968fdb7688efc9663b8da670f03e53366247ae517414c9b8e06fa30b",
+      "shape": [
+        9148,
+        1001
+      ],
+      "split": "validation",
+      "role": "waveforms",
+      "pulse_count": 9148,
+      "samples_per_pulse": 1001,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1006.35,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Validation/NE213A_PbBe_4.0MeV_11434_Validation_Label.txt",
+      "size_bytes": 27444,
+      "compressed_bytes": 1849,
+      "file_sha256": "edc49ab18d1d5baaa23509fef5f1a992cb63799f4b0775cd3aff427a82b15384",
+      "shape": [
+        9148,
+        1
+      ],
+      "split": "validation",
+      "role": "labels",
+      "label_count": 9148,
+      "value_counts": {
+        "0": 6513,
+        "1": 2635
+      }
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Dataset/NE213A_PbBe_5.0MeV_5537_Dataset.txt.txt",
+      "size_bytes": 78181275,
+      "compressed_bytes": 3841788,
+      "file_sha256": "8b647ec11236b246cd2aa5977213e74b6ec0b8d2e1dff16545f14c094e212dc2",
+      "shape": [
+        5537,
+        1001
+      ],
+      "split": "dataset",
+      "role": "waveforms",
+      "pulse_count": 5537,
+      "samples_per_pulse": 1001,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1006.25,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Dataset/NE213A_PbBe_5.0MeV_5537_Dataset_Label.txt.txt",
+      "size_bytes": 16611,
+      "compressed_bytes": 40,
+      "file_sha256": "6b3eb9fe4418134b6854d2adce243c431e1013a4b571b56f4b4a0385fbbb4e42",
+      "shape": [
+        5537,
+        1
+      ],
+      "split": "dataset",
+      "role": "labels",
+      "label_count": 5537,
+      "value_counts": {
+        "0": 3508,
+        "1": 2029
+      }
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Reference_signal/NE213A_PbBe_5.0MeV_5537_gamma_ref.txt",
+      "size_bytes": 9089,
+      "compressed_bytes": 654,
+      "file_sha256": "b0e36b96304c9d165eb94b68ad88727de882c0d918f7fc67948c091df8ebae66",
+      "shape": [
+        1,
+        1001
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.2,
+      "maximum": 322.2,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Reference_signal/NE213A_PbBe_5.0MeV_5537_neutron_ref.txt",
+      "size_bytes": 9166,
+      "compressed_bytes": 716,
+      "file_sha256": "c5b24a7e472492339f5b4b6c396b53a1d7ce3dc48ded8b37881b04512496e170",
+      "shape": [
+        1,
+        1001
+      ],
+      "split": "reference_signal",
+      "role": "waveforms",
+      "pulse_count": 1,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.4,
+      "maximum": 292.4,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Test/NE213A_PbBe_5.0MeV_5537_gamma_test.txt",
+      "size_bytes": 373940,
+      "compressed_bytes": 24701,
+      "file_sha256": "13625a03988bd4c4743af0c7157f9f26d29572a9a9ef027d2bb00dfbe5391146",
+      "shape": [
+        41,
+        1001
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 41,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 940.0,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Test/NE213A_PbBe_5.0MeV_5537_neutron_test.txt",
+      "size_bytes": 647454,
+      "compressed_bytes": 45389,
+      "file_sha256": "0c381b0c00152f9f8983323f1d96d217784e276763c1eb7af02c8d89d4cc4f7c",
+      "shape": [
+        71,
+        1001
+      ],
+      "split": "test",
+      "role": "waveforms",
+      "pulse_count": 71,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 415.25,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Train/NE213A_PbBe_5.0MeV_5537_gamma_train.txt",
+      "size_bytes": 3315714,
+      "compressed_bytes": 217614,
+      "file_sha256": "ebe42c8c5f79d1ca8608695840bf3f3f8fb206f259186edf931917662e330a12",
+      "shape": [
+        364,
+        1001
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 364,
+      "samples_per_pulse": 1001,
+      "filename_label": "gamma",
+      "minimum": 0.0,
+      "maximum": 1005.45,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Train/NE213A_PbBe_5.0MeV_5537_neutron_train.txt",
+      "size_bytes": 5744401,
+      "compressed_bytes": 401537,
+      "file_sha256": "b2300050ccb9e9d9731245a2ee751336e7e9d85f232b4c4d4a5affd60b8725ed",
+      "shape": [
+        630,
+        1001
+      ],
+      "split": "train",
+      "role": "waveforms",
+      "pulse_count": 630,
+      "samples_per_pulse": 1001,
+      "filename_label": "neutron",
+      "minimum": 0.0,
+      "maximum": 1005.05,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Validation/NE213A_PbBe_5.0MeV_5537_Validation.txt",
+      "size_bytes": 40378961,
+      "compressed_bytes": 2753556,
+      "file_sha256": "e9f016b3f2b44f5898eea42cbcbdb77da6f8902adec9f9430ccda65dc11ec0af",
+      "shape": [
+        4431,
+        1001
+      ],
+      "split": "validation",
+      "role": "waveforms",
+      "pulse_count": 4431,
+      "samples_per_pulse": 1001,
+      "filename_label": "unspecified",
+      "minimum": 0.0,
+      "maximum": 1006.25,
+      "zero_variance_pulses": 0,
+      "duplicate_rows_within_file": 0
+    },
+    {
+      "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Validation/NE213A_PbBe_5.0MeV_5537_Validation_Label.txt",
+      "size_bytes": 13293,
+      "compressed_bytes": 964,
+      "file_sha256": "46be6e8aead70125a44fca289b129daa3c4bad163b71758c1a4100698b9129de",
+      "shape": [
+        4431,
+        1
+      ],
+      "split": "validation",
+      "role": "labels",
+      "label_count": 4431,
+      "value_counts": {
+        "0": 2807,
+        "1": 1624
+      }
+    }
+  ],
+  "duplicate_check": {
+    "unique_waveforms_shared_across_splits": {
+      "train/validation": 7079,
+      "test/train": 340,
+      "test/validation": 918
+    },
+    "within_dataset_group": {},
+    "unique_waveforms_with_conflicting_filename_labels": 0,
+    "examples": [
+      {
+        "waveform_sha256": "fadabb81f3027246fa8f6c3c98ec0726ff2386bae56776896c6b127ceee69166",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 7,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+            "row": 13010,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 5,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Train/NE213A_PbBe_3.0MeV_16520_gamma_train.txt",
+            "row": 780,
+            "split": "train",
+            "label": "gamma"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "33a852ef1aedebc1240c3b46ea3a6bd3560906cfc45cb7920ce7110e454b338f",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 44,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+            "row": 4035,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 27,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+            "row": 12186,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset.txt.txt",
+            "row": 11,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Train/NE213A_PbBe_4.0MeV_11434_gamma_train.txt",
+            "row": 220,
+            "split": "train",
+            "label": "gamma"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "f7b0fef7880612c646300987c17c5665d647099b2ecc6a5aad20a62a867b8bd9",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 61,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+            "row": 540,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 34,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Train/NE213A_PbBe_3.0MeV_16520_gamma_train.txt",
+            "row": 56,
+            "split": "train",
+            "label": "gamma"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "e76ae58d3ae3bd75710666ba905ec2f076787aa4a84c0f6a2608bd69a3121fd5",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 66,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_gamma_train.txt",
+            "row": 1158,
+            "split": "train",
+            "label": "gamma"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 38,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+            "row": 3818,
+            "split": "validation",
+            "label": "unspecified"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "2ad75912016c4468089b0186cfa0a6821e9aa4fa2a4269b0ad1174e8c9be76fc",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 77,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_gamma_train.txt",
+            "row": 1066,
+            "split": "train",
+            "label": "gamma"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 45,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+            "row": 11857,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset.txt.txt",
+            "row": 21,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Train/NE213A_PbBe_4.0MeV_11434_gamma_train.txt",
+            "row": 261,
+            "split": "train",
+            "label": "gamma"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "74d3894001a948d4191a8f263a32b2276151370fb6a47b216220aa842a3e65fc",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 101,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+            "row": 9206,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 55,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Train/NE213A_PbBe_3.0MeV_16520_gamma_train.txt",
+            "row": 1,
+            "split": "train",
+            "label": "gamma"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "e8f85b2d1451d4496accc074b77050c8f83ad61e1ac8326dec8d414b5d84d528",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 115,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+            "row": 5543,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 64,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Train/NE213A_PbBe_3.0MeV_16520_gamma_train.txt",
+            "row": 344,
+            "split": "train",
+            "label": "gamma"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset.txt.txt",
+            "row": 35,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Test/NE213A_PbBe_4.0MeV_11434_gamma_test.txt",
+            "row": 12,
+            "split": "test",
+            "label": "gamma"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "6d48e2946bcdab3665e3f8a1705ffefb60c59e13eda564819ee8fc33be6d79e5",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 118,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+            "row": 13513,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 66,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Train/NE213A_PbBe_3.0MeV_16520_gamma_train.txt",
+            "row": 489,
+            "split": "train",
+            "label": "gamma"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "ba2c1b7080c6fc4574ddd9d334f2ba5dc9e607cdf25f238dd2b3a580275d6e38",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 127,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_gamma_train.txt",
+            "row": 105,
+            "split": "train",
+            "label": "gamma"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 71,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+            "row": 4566,
+            "split": "validation",
+            "label": "unspecified"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "64f561379344b7b5993b26a157f4057bc322ad51f73c4f45309d7f73796dced6",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 146,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_gamma_train.txt",
+            "row": 642,
+            "split": "train",
+            "label": "gamma"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 82,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+            "row": 11989,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset.txt.txt",
+            "row": 41,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Validation/NE213A_PbBe_4.0MeV_11434_Validation.txt",
+            "row": 5122,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Dataset/NE213A_PbBe_5.0MeV_5537_Dataset.txt.txt",
+            "row": 11,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_5.0MeV_5537/Validation/NE213A_PbBe_5.0MeV_5537_Validation.txt",
+            "row": 3028,
+            "split": "validation",
+            "label": "unspecified"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "19b94c71f21c8e7449c4deeb4bf83d747df80bb325018c6a5b30aff76e96c43d",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 160,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_gamma_train.txt",
+            "row": 998,
+            "split": "train",
+            "label": "gamma"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 89,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+            "row": 10240,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset.txt.txt",
+            "row": 43,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Validation/NE213A_PbBe_4.0MeV_11434_Validation.txt",
+            "row": 5654,
+            "split": "validation",
+            "label": "unspecified"
+          }
+        ]
+      },
+      {
+        "waveform_sha256": "c4988f33401b99b490ad48a3e4a2356dfccea17157cfacd35c100405a45b515f",
+        "occurrences": [
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+            "row": 179,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+            "row": 12442,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+            "row": 100,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+            "row": 5027,
+            "split": "validation",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset.txt.txt",
+            "row": 50,
+            "split": "dataset",
+            "label": "unspecified"
+          },
+          {
+            "path": "PuBe/NE213A_PbBe_4.0MeV_11434/Train/NE213A_PbBe_4.0MeV_11434_gamma_train.txt",
+            "row": 179,
+            "split": "train",
+            "label": "gamma"
+          }
+        ]
+      }
+    ]
+  },
+  "label_pairs": [
+    {
+      "labels": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset_Label.txt.txt",
+      "waveforms": "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt",
+      "count_matches": true
+    },
+    {
+      "labels": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation_Label.txt",
+      "waveforms": "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt",
+      "count_matches": true
+    },
+    {
+      "labels": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset_Label.txt.txt",
+      "waveforms": "PuBe/NE213A_PbBe_3.0MeV_16520/Dataset/NE213A_PbBe_3.0MeV_16520_Dataset.txt.txt",
+      "count_matches": true
+    },
+    {
+      "labels": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation_Label.txt",
+      "waveforms": "PuBe/NE213A_PbBe_3.0MeV_16520/Validation/NE213A_PbBe_3.0MeV_16520_Validation.txt",
+      "count_matches": true
+    },
+    {
+      "labels": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset_Label.txt.txt",
+      "waveforms": "PuBe/NE213A_PbBe_4.0MeV_11434/Dataset/NE213A_PbBe_4.0MeV_11434_Dataset.txt.txt",
+      "count_matches": true
+    },
+    {
+      "labels": "PuBe/NE213A_PbBe_4.0MeV_11434/Validation/NE213A_PbBe_4.0MeV_11434_Validation_Label.txt",
+      "waveforms": "PuBe/NE213A_PbBe_4.0MeV_11434/Validation/NE213A_PbBe_4.0MeV_11434_Validation.txt",
+      "count_matches": true
+    },
+    {
+      "labels": "PuBe/NE213A_PbBe_5.0MeV_5537/Dataset/NE213A_PbBe_5.0MeV_5537_Dataset_Label.txt.txt",
+      "waveforms": "PuBe/NE213A_PbBe_5.0MeV_5537/Dataset/NE213A_PbBe_5.0MeV_5537_Dataset.txt.txt",
+      "count_matches": true
+    },
+    {
+      "labels": "PuBe/NE213A_PbBe_5.0MeV_5537/Validation/NE213A_PbBe_5.0MeV_5537_Validation_Label.txt",
+      "waveforms": "PuBe/NE213A_PbBe_5.0MeV_5537/Validation/NE213A_PbBe_5.0MeV_5537_Validation.txt",
+      "count_matches": true
+    }
+  ]
+}
