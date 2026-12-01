@@ -1,0 +1,23 @@
+{
+  "record_id": "16730902",
+  "record_url": "https://zenodo.org/records/16730902",
+  "doi": "10.5281/zenodo.16730902",
+  "dataset_version": "v2",
+  "license_as_declared": "MIT",
+  "author_code_url": "https://github.com/HaoranLiu507/PulseShapeDiscrimination",
+  "author_code_revision": "194fcedfbf611f1ef6bc830293d06a161b8130e9",
+  "files": [
+    {
+      "name": "Datasets.zip",
+      "size_bytes": 77768018,
+      "md5": "f3db2058deb8af21fce1c3f69501aa21",
+      "url": "https://zenodo.org/api/records/16730902/files/Datasets.zip/content"
+    },
+    {
+      "name": "README.txt",
+      "size_bytes": 5078,
+      "md5": "d50672556f3c956f8ad8b1b8544705b8",
+      "url": "https://zenodo.org/api/records/16730902/files/README.txt/content"
+    }
+  ]
+}
