@@ -1,0 +1,1586 @@
+[
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 5,
+      "end_after_peak": 60
+    },
+    "direction": 1,
+    "threshold": 0.474211873800174,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3172,
+      "accuracy": 0.8395976707252515,
+      "balanced_accuracy": 0.8208010858633756,
+      "neutron_recall": 0.8801769199839163,
+      "gamma_recall": 0.761425251742835,
+      "gamma_false_positive_rate": 0.238574748257165,
+      "gamma_fpr_wilson95": [
+        0.21612253861317174,
+        0.2625781197556362
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2189,
+          298,
+          0
+        ],
+        [
+          308,
+          983,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 14026,
+      "accuracy": 0.8347815736221879,
+      "balanced_accuracy": 0.8169202548628125,
+      "neutron_recall": 0.8733948272743715,
+      "gamma_recall": 0.7604456824512534,
+      "gamma_false_positive_rate": 0.2395543175487465,
+      "gamma_fpr_wilson95": [
+        0.22869303846128386,
+        0.2507637243190383
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          9658,
+          1400,
+          0
+        ],
+        [
+          1376,
+          4368,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 10,
+      "end_after_peak": 60
+    },
+    "direction": 1,
+    "threshold": 0.3113577172361268,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3445,
+      "accuracy": 0.9118581259925886,
+      "balanced_accuracy": 0.8991541453201886,
+      "neutron_recall": 0.9392842782468838,
+      "gamma_recall": 0.8590240123934935,
+      "gamma_false_positive_rate": 0.1409759876065066,
+      "gamma_fpr_wilson95": [
+        0.12305659829155471,
+        0.1610256392016083
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2336,
+          151,
+          0
+        ],
+        [
+          182,
+          1109,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15344,
+      "accuracy": 0.9132246161171289,
+      "balanced_accuracy": 0.9025341375507516,
+      "neutron_recall": 0.9363356845722554,
+      "gamma_recall": 0.8687325905292479,
+      "gamma_false_positive_rate": 0.13126740947075208,
+      "gamma_fpr_wilson95": [
+        0.12278030750293704,
+        0.14024738204834789
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10354,
+          704,
+          0
+        ],
+        [
+          754,
+          4990,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 15,
+      "end_after_peak": 60
+    },
+    "direction": 1,
+    "threshold": 0.22705835528724835,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3493,
+      "accuracy": 0.9245632609846479,
+      "balanced_accuracy": 0.9151368681824029,
+      "neutron_recall": 0.9449135504624046,
+      "gamma_recall": 0.8853601859024013,
+      "gamma_false_positive_rate": 0.11463981409759876,
+      "gamma_fpr_wilson95": [
+        0.09839273873887833,
+        0.13317341693069795
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2350,
+          137,
+          0
+        ],
+        [
+          148,
+          1143,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15534,
+      "accuracy": 0.9245327937150339,
+      "balanced_accuracy": 0.9158939619962809,
+      "neutron_recall": 0.9432085368059323,
+      "gamma_recall": 0.8885793871866295,
+      "gamma_false_positive_rate": 0.11142061281337047,
+      "gamma_fpr_wilson95": [
+        0.10354174786930682,
+        0.11981887681363367
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10430,
+          628,
+          0
+        ],
+        [
+          640,
+          5104,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 20,
+      "end_after_peak": 60
+    },
+    "direction": 1,
+    "threshold": 0.17514683501390252,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3471,
+      "accuracy": 0.9187400741132875,
+      "balanced_accuracy": 0.9110863710504539,
+      "neutron_recall": 0.9352633695215119,
+      "gamma_recall": 0.8869093725793958,
+      "gamma_false_positive_rate": 0.11309062742060419,
+      "gamma_fpr_wilson95": [
+        0.09695019502918523,
+        0.13152677935665066
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2326,
+          161,
+          0
+        ],
+        [
+          146,
+          1145,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15487,
+      "accuracy": 0.9217355076776574,
+      "balanced_accuracy": 0.9154420525655811,
+      "neutron_recall": 0.9353409296436969,
+      "gamma_recall": 0.8955431754874652,
+      "gamma_false_positive_rate": 0.10445682451253482,
+      "gamma_fpr_wilson95": [
+        0.09680983975027414,
+        0.11263251655780866
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10343,
+          715,
+          0
+        ],
+        [
+          600,
+          5144,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 27,
+      "end_after_peak": 60
+    },
+    "direction": 1,
+    "threshold": 0.1173819151663161,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3477,
+      "accuracy": 0.9203282159872949,
+      "balanced_accuracy": 0.9076363628435642,
+      "neutron_recall": 0.9477281865701649,
+      "gamma_recall": 0.8675445391169636,
+      "gamma_false_positive_rate": 0.13245546088303642,
+      "gamma_fpr_wilson95": [
+        0.1150499202577432,
+        0.15204182017484769
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2357,
+          130,
+          0
+        ],
+        [
+          171,
+          1120,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15508,
+      "accuracy": 0.9229853588858469,
+      "balanced_accuracy": 0.9119156507520992,
+      "neutron_recall": 0.9469162597214686,
+      "gamma_recall": 0.8769150417827298,
+      "gamma_false_positive_rate": 0.1230849582172702,
+      "gamma_fpr_wilson95": [
+        0.11483981777527136,
+        0.1318339064355558
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10471,
+          587,
+          0
+        ],
+        [
+          707,
+          5037,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 40,
+      "end_after_peak": 60
+    },
+    "direction": 1,
+    "threshold": 0.055826915380379,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3375,
+      "accuracy": 0.8933298041291688,
+      "balanced_accuracy": 0.8828459499856263,
+      "neutron_recall": 0.9159630076397266,
+      "gamma_recall": 0.8497288923315259,
+      "gamma_false_positive_rate": 0.15027110766847404,
+      "gamma_fpr_wilson95": [
+        0.1318176710309049,
+        0.17079965416470047
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2278,
+          209,
+          0
+        ],
+        [
+          194,
+          1097,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15052,
+      "accuracy": 0.8958457326508749,
+      "balanced_accuracy": 0.88506424217509,
+      "neutron_recall": 0.919153553988063,
+      "gamma_recall": 0.850974930362117,
+      "gamma_false_positive_rate": 0.149025069637883,
+      "gamma_fpr_wilson95": [
+        0.14005037825183209,
+        0.15846889565534
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10164,
+          894,
+          0
+        ],
+        [
+          856,
+          4888,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 5,
+      "end_after_peak": 90
+    },
+    "direction": 1,
+    "threshold": 0.5069547881604017,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3258,
+      "accuracy": 0.8623610375860243,
+      "balanced_accuracy": 0.8500110722931981,
+      "neutron_recall": 0.8890229191797346,
+      "gamma_recall": 0.8109992254066615,
+      "gamma_false_positive_rate": 0.1890007745933385,
+      "gamma_fpr_wilson95": [
+        0.16857883299489768,
+        0.21126802429421765
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2211,
+          276,
+          0
+        ],
+        [
+          244,
+          1047,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 14456,
+      "accuracy": 0.8603737650279729,
+      "balanced_accuracy": 0.8498328451502359,
+      "neutron_recall": 0.8831615120274914,
+      "gamma_recall": 0.8165041782729805,
+      "gamma_false_positive_rate": 0.1834958217270195,
+      "gamma_fpr_wilson95": [
+        0.17369848211996225,
+        0.19371622024275548
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          9766,
+          1292,
+          0
+        ],
+        [
+          1054,
+          4690,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 10,
+      "end_after_peak": 90
+    },
+    "direction": 1,
+    "threshold": 0.3543088458091643,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3484,
+      "accuracy": 0.9221810481736369,
+      "balanced_accuracy": 0.9136999617219457,
+      "neutron_recall": 0.9404905508644954,
+      "gamma_recall": 0.8869093725793958,
+      "gamma_false_positive_rate": 0.11309062742060419,
+      "gamma_fpr_wilson95": [
+        0.09695019502918523,
+        0.13152677935665066
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2339,
+          148,
+          0
+        ],
+        [
+          146,
+          1145,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15510,
+      "accuracy": 0.9231043923342459,
+      "balanced_accuracy": 0.9172768168194947,
+      "neutron_recall": 0.9357026587086272,
+      "gamma_recall": 0.8988509749303621,
+      "gamma_false_positive_rate": 0.10114902506963788,
+      "gamma_fpr_wilson95": [
+        0.09361595616593363,
+        0.10921522266409178
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10347,
+          711,
+          0
+        ],
+        [
+          581,
+          5163,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 15,
+      "end_after_peak": 90
+    },
+    "direction": 1,
+    "threshold": 0.2640738387508012,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3555,
+      "accuracy": 0.9409740603493912,
+      "balanced_accuracy": 0.9274154339980758,
+      "neutron_recall": 0.9702452754322477,
+      "gamma_recall": 0.8845855925639039,
+      "gamma_false_positive_rate": 0.11541440743609604,
+      "gamma_fpr_wilson95": [
+        0.09911438712877593,
+        0.13399635918267053
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2413,
+          74,
+          0
+        ],
+        [
+          149,
+          1142,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15845,
+      "accuracy": 0.9430424949410784,
+      "balanced_accuracy": 0.9320477404276565,
+      "neutron_recall": 0.9668113582926389,
+      "gamma_recall": 0.8972841225626741,
+      "gamma_false_positive_rate": 0.10271587743732591,
+      "gamma_fpr_wilson95": [
+        0.09512853431176634,
+        0.11083425490260206
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10691,
+          367,
+          0
+        ],
+        [
+          590,
+          5154,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 20,
+      "end_after_peak": 90
+    },
+    "direction": 1,
+    "threshold": 0.21507165041957663,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3544,
+      "accuracy": 0.938062466913711,
+      "balanced_accuracy": 0.9259489391310414,
+      "neutron_recall": 0.9642139123441897,
+      "gamma_recall": 0.8876839659178931,
+      "gamma_false_positive_rate": 0.1123160340821069,
+      "gamma_fpr_wilson95": [
+        0.09622930416776325,
+        0.13070307957620242
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2398,
+          89,
+          0
+        ],
+        [
+          145,
+          1146,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15835,
+      "accuracy": 0.9424473276990835,
+      "balanced_accuracy": 0.9329760093777504,
+      "neutron_recall": 0.9629227708446374,
+      "gamma_recall": 0.9030292479108635,
+      "gamma_false_positive_rate": 0.0969707520891365,
+      "gamma_fpr_wilson95": [
+        0.0895852705329108,
+        0.1048949472722
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10648,
+          410,
+          0
+        ],
+        [
+          557,
+          5187,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 27,
+      "end_after_peak": 90
+    },
+    "direction": 1,
+    "threshold": 0.16090223028075706,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3553,
+      "accuracy": 0.9404446797247221,
+      "balanced_accuracy": 0.9268270918925585,
+      "neutron_recall": 0.9698431845597105,
+      "gamma_recall": 0.8838109992254066,
+      "gamma_false_positive_rate": 0.11618900077459333,
+      "gamma_fpr_wilson95": [
+        0.0998362836310496,
+        0.13481905332226707
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2412,
+          75,
+          0
+        ],
+        [
+          150,
+          1141,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15823,
+      "accuracy": 0.9417331270086895,
+      "balanced_accuracy": 0.9294215678939761,
+      "neutron_recall": 0.9683487068185929,
+      "gamma_recall": 0.8904944289693594,
+      "gamma_false_positive_rate": 0.10950557103064067,
+      "gamma_fpr_wilson95": [
+        0.10168943609418139,
+        0.11784366478567325
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10708,
+          350,
+          0
+        ],
+        [
+          629,
+          5115,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 40,
+      "end_after_peak": 90
+    },
+    "direction": 1,
+    "threshold": 0.10533424468637989,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3497,
+      "accuracy": 0.9256220222339863,
+      "balanced_accuracy": 0.9172448085583376,
+      "neutron_recall": 0.9437072778447929,
+      "gamma_recall": 0.8907823392718822,
+      "gamma_false_positive_rate": 0.10921766072811774,
+      "gamma_fpr_wilson95": [
+        0.09334833448230753,
+        0.12740568669417737
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2347,
+          140,
+          0
+        ],
+        [
+          141,
+          1150,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15571,
+      "accuracy": 0.9267349125104154,
+      "balanced_accuracy": 0.919282038967994,
+      "neutron_recall": 0.9428468077410019,
+      "gamma_recall": 0.895717270194986,
+      "gamma_false_positive_rate": 0.10428272980501392,
+      "gamma_fpr_wilson95": [
+        0.09664167821802791,
+        0.11245272138068343
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10426,
+          632,
+          0
+        ],
+        [
+          599,
+          5145,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 5,
+      "end_after_peak": 120
+    },
+    "direction": 1,
+    "threshold": 0.5218371372217526,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3325,
+      "accuracy": 0.8800952885124405,
+      "balanced_accuracy": 0.8660886337849147,
+      "neutron_recall": 0.9103337354242059,
+      "gamma_recall": 0.8218435321456236,
+      "gamma_false_positive_rate": 0.17815646785437644,
+      "gamma_fpr_wilson95": [
+        0.1582476369118203,
+        0.1999749513911122
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2264,
+          223,
+          0
+        ],
+        [
+          230,
+          1061,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 14807,
+      "accuracy": 0.8812641352219974,
+      "balanced_accuracy": 0.8673351254791777,
+      "neutron_recall": 0.91137637909206,
+      "gamma_recall": 0.8232938718662952,
+      "gamma_false_positive_rate": 0.17670612813370473,
+      "gamma_fpr_wilson95": [
+        0.16705932812585758,
+        0.18678506257137387
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10078,
+          980,
+          0
+        ],
+        [
+          1015,
+          4729,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 10,
+      "end_after_peak": 120
+    },
+    "direction": 1,
+    "threshold": 0.3779413041434961,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3518,
+      "accuracy": 0.9311805187930122,
+      "balanced_accuracy": 0.9222117676518984,
+      "neutron_recall": 0.9505428226779252,
+      "gamma_recall": 0.8938807126258714,
+      "gamma_false_positive_rate": 0.10611928737412858,
+      "gamma_fpr_wilson95": [
+        0.09047163085862674,
+        0.12410402775037736
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2364,
+          123,
+          0
+        ],
+        [
+          137,
+          1154,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15685,
+      "accuracy": 0.9335198190691585,
+      "balanced_accuracy": 0.9270302138231891,
+      "neutron_recall": 0.9475492855850968,
+      "gamma_recall": 0.9065111420612814,
+      "gamma_false_positive_rate": 0.09348885793871867,
+      "gamma_fpr_wilson95": [
+        0.08622967445463982,
+        0.10129140916304212
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10478,
+          580,
+          0
+        ],
+        [
+          537,
+          5207,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 15,
+      "end_after_peak": 120
+    },
+    "direction": 1,
+    "threshold": 0.2962442985249986,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3571,
+      "accuracy": 0.9452091053467443,
+      "balanced_accuracy": 0.9345434368709544,
+      "neutron_recall": 0.9682348210695617,
+      "gamma_recall": 0.900852052672347,
+      "gamma_false_positive_rate": 0.09914794732765299,
+      "gamma_fpr_wilson95": [
+        0.08401551386565945,
+        0.11665882896651289
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2408,
+          79,
+          0
+        ],
+        [
+          128,
+          1163,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15908,
+      "accuracy": 0.9467920485656469,
+      "balanced_accuracy": 0.9381591920242267,
+      "neutron_recall": 0.9654548742991499,
+      "gamma_recall": 0.9108635097493036,
+      "gamma_false_positive_rate": 0.08913649025069638,
+      "gamma_fpr_wilson95": [
+        0.08203965460833673,
+        0.09678251127505913
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10676,
+          382,
+          0
+        ],
+        [
+          512,
+          5232,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 20,
+      "end_after_peak": 120
+    },
+    "direction": 1,
+    "threshold": 0.23874093924929762,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3578,
+      "accuracy": 0.9470619375330863,
+      "balanced_accuracy": 0.9344607450609942,
+      "neutron_recall": 0.9742661841576197,
+      "gamma_recall": 0.8946553059643687,
+      "gamma_false_positive_rate": 0.10534469403563129,
+      "gamma_fpr_wilson95": [
+        0.08975314046436568,
+        0.12327792750276821
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2423,
+          64,
+          0
+        ],
+        [
+          136,
+          1155,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15986,
+      "accuracy": 0.951434353053208,
+      "balanced_accuracy": 0.9404729450086176,
+      "neutron_recall": 0.9751311267860373,
+      "gamma_recall": 0.9058147632311978,
+      "gamma_false_positive_rate": 0.09418523676880222,
+      "gamma_fpr_wilson95": [
+        0.08690054521473142,
+        0.10201236524043628
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10783,
+          275,
+          0
+        ],
+        [
+          541,
+          5203,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 27,
+      "end_after_peak": 120
+    },
+    "direction": 1,
+    "threshold": 0.19923546941618672,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3571,
+      "accuracy": 0.9452091053467443,
+      "balanced_accuracy": 0.9378959590645952,
+      "neutron_recall": 0.9609971853638922,
+      "gamma_recall": 0.9147947327652982,
+      "gamma_false_positive_rate": 0.08520526723470179,
+      "gamma_fpr_wilson95": [
+        0.07117944952222656,
+        0.1016922617562822
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2390,
+          97,
+          0
+        ],
+        [
+          110,
+          1181,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15890,
+      "accuracy": 0.945720747530056,
+      "balanced_accuracy": 0.9402316558525798,
+      "neutron_recall": 0.9575872671369144,
+      "gamma_recall": 0.9228760445682451,
+      "gamma_false_positive_rate": 0.07712395543175488,
+      "gamma_fpr_wilson95": [
+        0.07050375966120016,
+        0.08430939327556618
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10589,
+          469,
+          0
+        ],
+        [
+          443,
+          5301,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 40,
+      "end_after_peak": 120
+    },
+    "direction": 1,
+    "threshold": 0.1392631637099865,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3541,
+      "accuracy": 0.9372683959767073,
+      "balanced_accuracy": 0.9320508472095174,
+      "neutron_recall": 0.9485323683152392,
+      "gamma_recall": 0.9155693261037955,
+      "gamma_false_positive_rate": 0.0844306738962045,
+      "gamma_fpr_wilson95": [
+        0.07046963398159488,
+        0.10085748665504367
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2359,
+          128,
+          0
+        ],
+        [
+          109,
+          1182,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15765,
+      "accuracy": 0.9382811570051185,
+      "balanced_accuracy": 0.9339103396827364,
+      "neutron_recall": 0.9477301501175619,
+      "gamma_recall": 0.9200905292479109,
+      "gamma_false_positive_rate": 0.07990947075208914,
+      "gamma_fpr_wilson95": [
+        0.0731747375824548,
+        0.08720572270425461
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10480,
+          578,
+          0
+        ],
+        [
+          459,
+          5285,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 5,
+      "end_after_peak": 180
+    },
+    "direction": 1,
+    "threshold": 0.5536492805217479,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3387,
+      "accuracy": 0.8965060878771837,
+      "balanced_accuracy": 0.8856309976868095,
+      "neutron_recall": 0.9199839163650985,
+      "gamma_recall": 0.8512780790085205,
+      "gamma_false_positive_rate": 0.14872192099147946,
+      "gamma_fpr_wilson95": [
+        0.13035565991374048,
+        0.1691724839981245
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2288,
+          199,
+          0
+        ],
+        [
+          192,
+          1099,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15101,
+      "accuracy": 0.8987620521366504,
+      "balanced_accuracy": 0.8895805498332168,
+      "neutron_recall": 0.9186109603906674,
+      "gamma_recall": 0.8605501392757661,
+      "gamma_false_positive_rate": 0.139449860724234,
+      "gamma_fpr_wilson95": [
+        0.1307320244444606,
+        0.14864963044728216
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10158,
+          900,
+          0
+        ],
+        [
+          801,
+          4943,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 10,
+      "end_after_peak": 180
+    },
+    "direction": 1,
+    "threshold": 0.4094742256792356,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3563,
+      "accuracy": 0.9430915828480677,
+      "balanced_accuracy": 0.9321900684488853,
+      "neutron_recall": 0.9666264575794129,
+      "gamma_recall": 0.8977536793183578,
+      "gamma_false_positive_rate": 0.10224632068164213,
+      "gamma_fpr_wilson95": [
+        0.08688200119200513,
+        0.11997070420764795
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2404,
+          83,
+          0
+        ],
+        [
+          132,
+          1159,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15885,
+      "accuracy": 0.9454231639090585,
+      "balanced_accuracy": 0.9362825965496689,
+      "neutron_recall": 0.9651835775004521,
+      "gamma_recall": 0.9073816155988857,
+      "gamma_false_positive_rate": 0.09261838440111421,
+      "gamma_fpr_wilson95": [
+        0.08539126433340204,
+        0.10039003573742268
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10673,
+          385,
+          0
+        ],
+        [
+          532,
+          5212,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 15,
+      "end_after_peak": 180
+    },
+    "direction": 1,
+    "threshold": 0.3438629763527529,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3574,
+      "accuracy": 0.946003176283748,
+      "balanced_accuracy": 0.938685346606381,
+      "neutron_recall": 0.9618013671089666,
+      "gamma_recall": 0.9155693261037955,
+      "gamma_false_positive_rate": 0.0844306738962045,
+      "gamma_fpr_wilson95": [
+        0.07046963398159488,
+        0.10085748665504367
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2392,
+          95,
+          0
+        ],
+        [
+          109,
+          1182,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15941,
+      "accuracy": 0.9487561004642304,
+      "balanced_accuracy": 0.94232852253829,
+      "neutron_recall": 0.9626514740459395,
+      "gamma_recall": 0.9220055710306406,
+      "gamma_false_positive_rate": 0.07799442896935933,
+      "gamma_fpr_wilson95": [
+        0.07133816346101848,
+        0.08521477302260508
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10645,
+          413,
+          0
+        ],
+        [
+          448,
+          5296,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 20,
+      "end_after_peak": 180
+    },
+    "direction": 1,
+    "threshold": 0.28223134039946385,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3605,
+      "accuracy": 0.9542085759661196,
+      "balanced_accuracy": 0.9426827403349469,
+      "neutron_recall": 0.9790912746280659,
+      "gamma_recall": 0.9062742060418281,
+      "gamma_false_positive_rate": 0.09372579395817196,
+      "gamma_fpr_wilson95": [
+        0.07901094425374461,
+        0.11085126408533633
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2435,
+          52,
+          0
+        ],
+        [
+          121,
+          1170,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16045,
+      "accuracy": 0.9549458397809785,
+      "balanced_accuracy": 0.9446884520263126,
+      "neutron_recall": 0.9771206366431543,
+      "gamma_recall": 0.9122562674094707,
+      "gamma_false_positive_rate": 0.08774373259052924,
+      "gamma_fpr_wilson95": [
+        0.08069994676681805,
+        0.09533856544160627
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10805,
+          253,
+          0
+        ],
+        [
+          504,
+          5240,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 27,
+      "end_after_peak": 180
+    },
+    "direction": 1,
+    "threshold": 0.24366051091812316,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3599,
+      "accuracy": 0.9526204340921123,
+      "balanced_accuracy": 0.9444564874450162,
+      "neutron_recall": 0.9702452754322477,
+      "gamma_recall": 0.9186676994577847,
+      "gamma_false_positive_rate": 0.08133230054221534,
+      "gamma_fpr_wilson95": [
+        0.06763417213393366,
+        0.09751458593522408
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2413,
+          74,
+          0
+        ],
+        [
+          105,
+          1186,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16026,
+      "accuracy": 0.953815022021188,
+      "balanced_accuracy": 0.9477196490170088,
+      "neutron_recall": 0.966992222825104,
+      "gamma_recall": 0.9284470752089137,
+      "gamma_false_positive_rate": 0.07155292479108635,
+      "gamma_fpr_wilson95": [
+        0.06516984074557573,
+        0.07850869749130444
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10693,
+          365,
+          0
+        ],
+        [
+          411,
+          5333,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 40,
+      "end_after_peak": 180
+    },
+    "direction": 1,
+    "threshold": 0.18722429192711174,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3582,
+      "accuracy": 0.9481206987824246,
+      "balanced_accuracy": 0.9423424736593103,
+      "neutron_recall": 0.960595094491355,
+      "gamma_recall": 0.9240898528272656,
+      "gamma_false_positive_rate": 0.07591014717273431,
+      "gamma_fpr_wilson95": [
+        0.0626875210685541,
+        0.09164910250751224
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2389,
+          98,
+          0
+        ],
+        [
+          98,
+          1193,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15955,
+      "accuracy": 0.9495893346030234,
+      "balanced_accuracy": 0.9440491601386662,
+      "neutron_recall": 0.9615662868511485,
+      "gamma_recall": 0.9265320334261838,
+      "gamma_false_positive_rate": 0.07346796657381616,
+      "gamma_fpr_wilson95": [
+        0.06700211884741411,
+        0.08050394319255194
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10633,
+          425,
+          0
+        ],
+        [
+          422,
+          5322,
+          0
+        ]
+      ]
+    }
+  }
+]

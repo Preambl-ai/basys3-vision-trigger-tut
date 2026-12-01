@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "frozen_at_utc": "2026-12-01T10:03:08.516926+00:00",
+  "method": "baseline-subtracted peak-aligned tail/total charge ratio",
+  "label_coding": {
+    "0": "neutron",
+    "1": "gamma"
+  },
+  "threshold_fit": "training balanced accuracy; ties prefer lower gamma false positives",
+  "window_selection": "validation balanced accuracy; ties retain shortest end then earliest tail",
+  "manifest_summary_sha256": "a1c21a83db4c70e2b949f47cf4a66dba935b55574a3e33b364b7183032d1b2ce",
+  "source_sha256": {
+    "baseline.py": "5ea4bae6aa3a9a5ba23280a1d66347e360f5db96711b9722249785fdefa77455",
+    "charge.py": "42ae3c3c64a8ba33c0948c7142cf80740e19f2fec675ea15e9a4c83da70bb4fc",
+    "splits.py": "b36b96e56bff4136b1426782d7dacb335369a6f05b445688d4e495c3c0355885"
+  },
+  "grid": {
+    "tail_starts": [
+      5,
+      10,
+      15,
+      20,
+      27,
+      40
+    ],
+    "ends": [
+      60,
+      90,
+      120,
+      180
+    ],
+    "baseline_samples": 128,
+    "pre_peak": 10
+  },
+  "selected": {
+    "gates": {
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "tail_start": 27,
+      "end_after_peak": 180
+    },
+    "direction": 1,
+    "threshold": 0.24366051091812316,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3599,
+      "accuracy": 0.9526204340921123,
+      "balanced_accuracy": 0.9444564874450162,
+      "neutron_recall": 0.9702452754322477,
+      "gamma_recall": 0.9186676994577847,
+      "gamma_false_positive_rate": 0.08133230054221534,
+      "gamma_fpr_wilson95": [
+        0.06763417213393366,
+        0.09751458593522408
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2413,
+          74,
+          0
+        ],
+        [
+          105,
+          1186,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16026,
+      "accuracy": 0.953815022021188,
+      "balanced_accuracy": 0.9477196490170088,
+      "neutron_recall": 0.966992222825104,
+      "gamma_recall": 0.9284470752089137,
+      "gamma_false_positive_rate": 0.07155292479108635,
+      "gamma_fpr_wilson95": [
+        0.06516984074557573,
+        0.07850869749130444
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10693,
+          365,
+          0
+        ],
+        [
+          411,
+          5333,
+          0
+        ]
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.5.5"
+  },
+  "test_used_for_selection": false
+}

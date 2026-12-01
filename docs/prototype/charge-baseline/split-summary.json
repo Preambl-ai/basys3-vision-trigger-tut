@@ -1,0 +1,47 @@
+{
+  "source_record": "https://zenodo.org/records/16730902",
+  "group": "PuBe/NE213A_PbBe_2.0MeV_21001",
+  "labels": {
+    "0": "neutron",
+    "1": "gamma"
+  },
+  "archive_hashes": {
+    "md5": "f3db2058deb8af21fce1c3f69501aa21",
+    "sha256": "616f48a7832dcb0d7fa4c7af6fc7ea4eaab3d236a8c4f50c6c0450875da9f525"
+  },
+  "source_file_sha256": {
+    "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset.txt.txt": "f2e0d371c5868be6f58c7d505c8d56440f190a62d5467f75c6bcccf204979ee1",
+    "PuBe/NE213A_PbBe_2.0MeV_21001/Dataset/NE213A_PbBe_2.0MeV_21001_Dataset_Label.txt.txt": "1b45e41018e3698d8cf74a74bbfd9f1c0f239ff45ffc377537d81bb00de04334",
+    "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_gamma_train.txt": "c570d1ece171476f7ffafc647639714e44e2b5bd622e5b11e90580471e9f8b9b",
+    "PuBe/NE213A_PbBe_2.0MeV_21001/Train/NE213A_PbBe_2.0MeV_21001_neutron_train.txt": "8936a610b208c9dae1d11ddbda005bbf53ea0424babe7a73b7f1ea7e021f87e7",
+    "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation.txt": "bfeded916bccb2942c76645846b5393cd84a5f9baeb393c9fb1eb3fe8ad35d6a",
+    "PuBe/NE213A_PbBe_2.0MeV_21001/Validation/NE213A_PbBe_2.0MeV_21001_Validation_Label.txt": "9907866ed5046d68b7f6e84e9dd70ffbc04591a09ff424d85da2bc60ae73f7a6",
+    "PuBe/NE213A_PbBe_2.0MeV_21001/Test/NE213A_PbBe_2.0MeV_21001_gamma_test.txt": "7c4f87db74d5eeaa8e5a48369ed1c22ba848c527fe016a559c6acd87e75b95eb",
+    "PuBe/NE213A_PbBe_2.0MeV_21001/Test/NE213A_PbBe_2.0MeV_21001_neutron_test.txt": "924e7bed635722e125e00f550f3fa5b2de48f1e188762718d52e830460ea7859"
+  },
+  "samples_per_pulse": 1001,
+  "counts": {
+    "train": {
+      "rows": 3778,
+      "neutron": 2487,
+      "gamma": 1291
+    },
+    "validation": {
+      "rows": 16802,
+      "neutron": 11058,
+      "gamma": 5744
+    },
+    "test": {
+      "rows": 421,
+      "neutron": 277,
+      "gamma": 144
+    }
+  },
+  "total_unique_waveform_identities": 21001,
+  "parent_label_matches": 21001,
+  "exact_split_overlap": 0,
+  "manifest_sha256": "47b78b427414006c91fbf87ce0dc74b48241398b9a52f9de1d8209517ab79b36",
+  "identity_rule": "float64 samples rounded to 6 decimal places; original waveform hash also retained; parent matches require absolute difference <= 0.51e-6 and unique identities",
+  "row_order": "source order; gamma then neutron in class-separated files; validation file order",
+  "limitations": "Waveform identity/label alignment is verified; physical event independence and original experimental labels are not independently established."
+}
