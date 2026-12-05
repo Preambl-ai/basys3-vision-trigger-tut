@@ -1,6 +1,6 @@
 # Current project state
 
-**Updated:** December 1, 2026. Read this before starting a new coding task. Evidence below is historical unless explicitly stated as a new executed check.
+**Updated:** December 5, 2026. Read this before starting a new coding task. Evidence below is historical unless explicitly stated as a new executed check.
 
 ## Active direction
 
@@ -14,7 +14,7 @@ There is no verified paying customer, partner requirement, target price or produ
 - The eraser classifier used nine training images and nine images from a separate recording; the small laptop test returned 9/9. This is not broad generalization evidence.
 - Existing CPU CIFAR-10 results: ResNet8 float32 87.19%, median 0.4826 ms; INT8 86.97%, median 0.1780 ms, under that run's conditions. See `docs/benchmarks/comparison.md`.
 - A ResNet8 MAC/memory subsystem was routed at 100 MHz. The 64-lane option used 64 DSPs and 44.5 of 50 BRAMs; its dot-product schedule was estimated at about 4.95 ms/image. This is not a measured complete-network inference. See `docs/resnet8-fpga-fit.md`.
-- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. No neural pulse-model training, integer export, pulse RTL or parameter-update experiment has run. The first data audit and conventional software baseline are executed below.
+- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural pulse-model training and numerical float export are now executed below. Integer export, pulse RTL and parameter-update experiments remain unimplemented.
 
 ## Documentation and local tooling inspected for this setup
 
@@ -23,6 +23,7 @@ There is no verified paying customer, partner requirement, target price or produ
 - Icarus Verilog and VS Code command-line launchers are available on PATH.
 - Earlier `.venv/pyvenv.cfg` identifies Python 3.14.0. A metadata lookup did not find NumPy in that environment during this setup; do not assume historical experiments' dependencies are presently usable. Resolve a separate pulse environment rather than replacing vision dependencies.
 - M0 audit environment now uses a separate `.venv-pulse` on Python 3.14.0: NumPy 2.5.5, Matplotlib 3.11.2 and pytest 9.2.0. Complete installed versions are pinned in `pulse/requirements-audit.lock.txt`. `pip check` passed. PyTorch, HLS and demonstration dependencies have not been added to this environment.
+- The small-model milestone extended this isolated environment with scikit-learn 1.9.1, SciPy 1.18.1 and threadpoolctl 3.8.0, preserving the audit dependencies. Complete versions are in `pulse/requirements-training.lock.txt`; `pip check` passed. Established small CPU estimators were sufficient; PyTorch was not needed for this experiment.
 - Official Codex extension setup and exact outcome are recorded in `CODEX_HANDOFF.md`.
 - Local preflight executed from the repository root: compiled the existing `uart_echo_tb` with the `iverilog` command in `AGENTS.md`, then ran `vvp build/uart_echo.vvp`. Output: `PASS: four bytes echoed and invalid stop bit ignored`. This verifies the existing simulated UART component, not board connection or detector inference.
 
@@ -37,7 +38,19 @@ There is no verified paying customer, partner requirement, target price or produ
 
 ## Next task
 
-Compare a small learned classifier with the frozen conventional baseline on the same PuBe 2.0 MeV manifest. Begin with simple pulse features; consider a small 1D CNN only if justified. Resolve a compatible training environment and record its versions. Use training/validation for every model, preprocessing and operating-threshold choice; final test is benchmark evaluation only and has already been reported for this baseline. Do not optimize against its observed mistakes or pool energy groups without identity grouping. No board is needed yet.
+Build an explicit integer-reference experiment for the already development-selected `logistic_c0.1_seed42` and retain conventional charge comparison as the alternative. First prove any normalization folding/division-free algebra against the floating reference. Define input scaling, supported ranges, rounding, saturation and accumulator bounds; choose precision on development data under a predeclared quality tolerance. Freeze before the benchmark test. Preserve current weights, manifest, baseline and all reported results. No RTL, board speed or business advantage follows automatically from this experiment; no board is needed yet.
+
+## Executed learned-model comparison (December 5)
+
+- Committed the [experiment protocol](learned-experiment.md) before training (`aea3faf`). Eight fixed shape features; logistic C = 0.1/1/10; MLP widths 8/16, alpha 0.001/0.1 and seeds 42/43/44. Training-only normalization and balanced sample weights; primary thresholds fitted on training; group/complexity selection on validation.
+- Ran `python -m pulse.learned --output runs/pulse-learned-v1`: 15 fits. One width-16/alpha-0.001 seed hit its iteration limit; its group was excluded per protocol, with the warning retained. No test matrix was accessed during training/selection.
+- The predeclared rule preferred `logistic_c0.1`: eight coefficients and one bias, within 0.2 percentage points of the best mean validation balanced accuracy. The best linear C=10 and best neural width-8/alpha-0.1 seed-42 candidates were also frozen for reporting. No post-test model/seed reselection occurred.
+- Frozen at `2026-12-05T07:36:41.868911+00:00`; test evaluation at `2026-12-05T07:40:12.955813+00:00`. Frozen SHA-256: `6c0217d008c37729d9a262d1eb06fce05aec06195d22f2f4726896b2dc6fc61b`.
+- Ran `python -m pulse.evaluate_learned --frozen runs/pulse-learned-v1/frozen.json --output runs/pulse-learned-v1-test`: primary counts were charge 407/421, best linear C=10 406/421, neural candidate 405/421 and preferred linear C=0.1 408/421. Preferred balanced accuracy 96.49%, neutron recall 97.83%, gamma false-positive rate 4.86%. It corrected one baseline error and introduced none at that primary threshold; the change is too small to establish substantial generalizable benefit.
+- Secondary thresholds were fixed on validation at an empirical <=1% gamma false-positive budget. On test, charge detected 55/277 neutrons with 2/144 gamma errors; preferred linear 53/277 with 2/144; neural 62/277 with 1/144. These are not exactly matched test FPRs or guarantees. Do not select a new winner from this observation.
+- Ran `python -m pulse.export_learned --frozen runs/pulse-learned-v1/frozen.json --output runs/pulse-learned-export-v1`: plain JSON preferred float model and six training-only golden feature vectors. Checked estimator/export probability agreement and exact JSON/NumPy score round trip. This is not quantized export.
+- Ran `python -m pytest tests/pulse -q`: **43 passed**. New checks cover feature arithmetic, training-only scaling, export shapes/parity, budget thresholds, group/convergence/complexity selection, test-free training, frozen evaluation guards and training-only golden export.
+- [All results and interpretation](learned-comparison/README.md) · [Preferred model](learned-comparison/preferred-model.json) · [Training lock](../../pulse/requirements-training.lock.txt). Reused 421-event benchmark; no new instrument, calibrated weak-signal, CPU latency, power, FPGA or paid-customer result.
 
 ## Executed conventional baseline milestone
 

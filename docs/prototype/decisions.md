@@ -20,12 +20,17 @@
 | First baseline subset, now verified | PuBe 2.0 MeV only; 21,001 row labels aligned to parent; supplied split roles preserved | Cross-energy experiments need explicit identity grouping; physical acquisition independence remains unknown |
 | Identity precision | Six-decimal matching with original hashes, <=0.51e-6 parent tolerance and ambiguity rejection | A new source has different serialization or ambiguous parent matches |
 | Conventional selection | Thresholds/direction fitted on training; 24 gate pairs compared on validation balanced accuracy; selection frozen before test | A different task/operating point warrants a new explicitly documented development experiment |
+| Small-model training runtime | scikit-learn 1.9.1 on existing isolated Python 3.14 audit environment; explicit JSON/NumPy forward pass | A larger waveform model justifies another framework; current experiment did not require PyTorch |
+| Learned selection, executed | Prefer the smallest classifier within 0.2 percentage points of best eligible mean validation balanced accuracy; chosen linear C=0.1 | Independent development evidence warrants a new preregistered experiment, not a reaction to test mistakes |
+| Neural stability | Three seeds per configuration; all must converge for eligibility; deployment seed fixed at 42 | A new documented development protocol is justified; keep failed attempts |
+| Matched operating-point comparison | Calibrate all methods on validation to <=1% empirical gamma FPR, then report actual test rates | A customer sets a meaningful different operating target; test rates are not guaranteed by calibration |
+| Next numerical prototype | Prove a floating/algebraic reference and integer version of selected linear model alongside conventional processing | Precision or quality/complexity evidence argues against deployment |
 
 ## Decisions intentionally still open
 
 - PuBe 2.0 MeV filename labels have been aligned to the supplied parent labels. Independent experimental ground truth, acquisition grouping and signal-strength calibration remain unverified.
 - Fixed sample count and preprocessing; no invented waveform length or physical units.
-- Final model, layer dimensions, numerical precision and throughput/latency targets.
+- Software candidate is an eight-feature linear head with nine parameters. Numerical precision, supported raw-input ranges and hardware throughput/latency targets remain open.
 - Training dependency lock and optional HLS tools after a compatibility check; the audit environment is already locked.
 - Model-update payload layout, protocol version and result score/rejection policy.
 - Customer, acquisition interface, production hardware, pricing and funding requirement.

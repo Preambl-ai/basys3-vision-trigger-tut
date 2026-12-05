@@ -1,6 +1,6 @@
 # Detector-pulse tools
 
-Tools for public-data auditing, verified splits and a conventional charge-comparison baseline. The commands below have been exercised on Windows with Python 3.14.0. They do not train a neural model or connect to the FPGA.
+Tools for public-data auditing, verified splits, conventional charge comparison and a small learned-model comparison. Commands were exercised on Windows with Python 3.14.0. Learned commands below train CPU estimators; none connects to the FPGA.
 
 ## Setup and run
 
@@ -29,10 +29,27 @@ The audit reads text matrices directly from the ZIP without extracting or execut
 
 The method uses baseline subtraction, peak alignment and a tail/total charge ratio. Its settings and scope are in the [baseline result](../docs/prototype/charge-baseline/README.md). This is our conventional reference implementation, not a reproduction of a vendor's product or a published score.
 
+## Learned comparison and numerical export
+
+The [declared protocol](learned-protocol.json) fixes features, candidate grids, seeds, convergence eligibility and selection before training. `pulse.features` extracts eight shape ratios. `pulse.models` fits established logistic/MLP classifiers and verifies a plain numerical export. No pretrained models or pickle files are loaded.
+
+```powershell
+.\.venv-pulse\Scripts\python.exe -m pip install -r pulse/requirements-training.lock.txt
+.\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -q
+.\.venv-pulse\Scripts\python.exe -m pulse.learned --output runs/pulse-learned-repeat
+.\.venv-pulse\Scripts\python.exe -m pulse.evaluate_learned --frozen runs/pulse-learned-repeat/frozen.json --output runs/pulse-learned-repeat-test
+.\.venv-pulse\Scripts\python.exe -m pulse.export_learned --frozen runs/pulse-learned-repeat/frozen.json --output runs/pulse-learned-repeat-export
+```
+
+Use fresh output names for a repeat. Training loads training/validation only and refuses to overwrite a used run. Evaluation verifies the frozen protocol, source hashes, original baseline and manifest before test access. Export packages the already-preferred model and six training-only golden feature vectors; it does not change weights or thresholds.
+
+The complete training lock extends the earlier audit environment without replacing its packages. This small experiment used scikit-learn 1.9.1 and one BLAS thread; it did not require PyTorch. Exported inference uses NumPy only. Raw logits are not calibrated probabilities, and float weights are not yet an integer hardware format. [Measured comparison and all fit attempts](../docs/prototype/learned-comparison/README.md).
+
 - Original files: `data/raw/pulse/zenodo-16730902/` (ignored).
 - Generated audit JSON, report and preview: `runs/pulse-audit/` (ignored).
 - Reviewed, committed evidence: [data audit](../docs/prototype/data-audit/README.md).
 - Verified manifest and conventional result: [charge baseline](../docs/prototype/charge-baseline/README.md).
+- Learned comparison, exports and limitations: [small-model results](../docs/prototype/learned-comparison/README.md).
 - Project scope and milestones: [prototype plan](../docs/prototype/README.md).
 
 In VS Code, use **Terminal > Run Task** and choose **Preambl: audit pulse data** or **Preambl: test pulse tools**. These Windows tasks use the local isolated interpreter. The editor's test configuration covers the new pulse tools; legacy ML checks remain documented separately.

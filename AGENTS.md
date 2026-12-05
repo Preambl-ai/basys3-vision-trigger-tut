@@ -11,13 +11,14 @@ Read the relevant source files before editing. The repository contains an earlie
 
 ## Active objective
 
-Investigate a small, updateable detector-pulse classifier on Basys 3. The public-data audit, verified PuBe 2.0 MeV manifest and conventional software baseline are complete; read current state before repeating them. Next is a development-only learned-model comparison. Do not assume a neural network or FPGA improves a customer's workflow until measured against an appropriate alternative. Weak-signal classification is the first application hypothesis; pile-up recovery, other instruments and new hardware are later decisions.
+Investigate a small, updateable detector-pulse classifier on Basys 3. The public-data audit, verified PuBe 2.0 MeV manifest, conventional baseline and first learned comparison are complete; read current state before repeating them. Next is an explicit integer-reference experiment for the development-selected linear model alongside charge comparison. Do not assume a neural network or FPGA improves a customer's workflow until measured against an appropriate alternative. Weak-signal classification is the first application hypothesis; pile-up recovery, other instruments and new hardware are later decisions.
 
 ## Evidence and data
 
 - Distinguish proposed, simulated, synthesized, routed and board-measured results.
 - No complete detector classifier or full ResNet8 has been demonstrated on this FPGA. Old CPU image results are not pulse or FPGA results.
 - Keep test data isolated from model, threshold and preprocessing selection. Audit duplicate waveforms and acquisition groups; disclose missing provenance.
+- Preserve the learned experiment protocol and frozen preferred model. Its one-event primary test improvement is not robust proof of benefit; a test-only neural operating-point observation must not retrospectively change the chosen model.
 - Record source version, license, hashes, label meanings, splits, seeds and tool versions. Keep large raw/processed data and runs out of Git; use the ignored data and runs directories.
 - Keep private conversations and partner data out of public documentation and commits. An individual discovery conversation does not automatically change the active strategy.
 - Do not invent command success, dataset contents, benchmarks, customer requirements or buying interest. Do not run downloaded model pickle/checkpoint files as part of a data audit.

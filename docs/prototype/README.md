@@ -2,9 +2,11 @@
 
 **Prepared:** December 1, 2026. **Status:** Proposed implementation plan, not measured detector performance.
 
-**Executed starting point:** the isolated audit environment and first data audit are complete. Read the [actual findings](data-audit/README.md) and [reproduction commands](../../pulse/README.md). The learned classifier, hardware and model updates below remain proposed.
+**Executed starting point:** the isolated audit environment and first data audit are complete. Read the [actual findings](data-audit/README.md) and [reproduction commands](../../pulse/README.md). Hardware and model updates below remain proposed.
 
-**Conventional software baseline now complete:** [verified split manifest, frozen settings and test results](charge-baseline/README.md). Charge comparison achieved 407/421 correct on the supplied PuBe 2.0 MeV test split. Learned-model comparison and FPGA inference remain future work; the milestone table below is the overall plan.
+**Conventional software baseline complete:** [verified split manifest, frozen settings and test results](charge-baseline/README.md). Charge comparison achieved 407/421 correct on the supplied PuBe 2.0 MeV test split. The milestone table below remains the overall plan; FPGA inference is not implemented.
+
+**First learned comparison complete (December 5):** [all 15 development fits, frozen models and test outcomes](learned-comparison/README.md). The preferred nine-parameter linear classifier achieved 408/421; the reported neural candidate achieved 405/421. This is a small software comparison, not proof that learned processing is necessary or superior across operating points. Next is a bounded integer-reference experiment before deciding on RTL.
 
 [Current state](CURRENT_STATE.md) · [Decisions](decisions.md) · [Codex handoff](CODEX_HANDOFF.md)
 
@@ -55,7 +57,7 @@ These are proposed choices, not a statement that all dependencies are installed 
 | Python environment | Isolated `.venv-pulse`; Python 3.14.0 verified for the audit stack | Earlier vision environment preserved. The audit lock does not establish future training/HLS compatibility; evaluate those separately. |
 | Data | NumPy; SciPy only for transformations/formats actually required | Explicit sample units, orientation and metadata; avoid unnecessary filtering. |
 | Conventional baseline and metrics | NumPy/SciPy plus scikit-learn | Reproduce the source's applicable charge-comparison method and evaluate class trade-offs. A simple baseline is mandatory. |
-| Learned model | PyTorch for a small MLP or 1D CNN if needed | Use standard layers and existing author methods as references. No custom novel architecture is required. |
+| Learned model | scikit-learn verified for the first linear/tiny-MLP comparison; PyTorch remains an option if a waveform CNN is justified | Use established estimators and explicit numerical exports. The first comparison did not require a larger framework. |
 | Fixed-point export | Explicit NumPy integer reference plus versioned JSON metadata and raw parameter bytes | Control rounding, accumulator widths and saturation. Framework quantization alone is not a hardware arithmetic specification. |
 | FPGA implementation | Small SystemVerilog modules, Vivado Tcl builds | Reuse current UART and build conventions; maintain direct control of writable parameters. |
 | Simulation | Existing Icarus Verilog for supported modules; Vivado xsim for device-specific behaviour | Verify integer equivalence and failure paths. Investigate tool disagreements rather than treating one simulator as proof. |
@@ -146,6 +148,6 @@ Work in milestone-sized commits, not one giant change or arbitrary commit inflat
 
 A rough planning allowance is several weeks for M0-M6, with the largest unknowns in data suitability and hardware implementation. This is not a delivery commitment. Customer discovery runs alongside M1-M5; arrange a small set of focused engineer conversations and seek one concrete workflow, data access and a technical evaluator. A fast public-data demo alone cannot validate demand.
 
-## First coding task
+## Current next coding task
 
-Implement M0 and then the M1 data audit. Do not train a model or finalize the neural architecture before the audit. Pin a candidate dataset record and author-code revision, download only the required waveform archive, inspect its contents, and produce the inventory and split-risk report. Stop calling it independent weak-signal validation if the labels or metadata do not support that claim.
+M0/M1 and the first M2 software comparison are complete. Start M3 with the development-selected linear float model and the conventional baseline. Prove normalization folding and any division-free decision algebra on valid positive-charge inputs, then specify integer input scaling, coefficients, accumulator bounds, rounding, saturation and invalid-input behaviour. Choose precision on development data under an explicit predeclared quality tolerance. Keep the frozen weights/splits, report regressions and evaluate only a frozen integer candidate. No new architecture search, RTL or hardware claims belong in this next numerical step.
