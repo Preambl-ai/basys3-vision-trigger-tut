@@ -1,0 +1,756 @@
+{
+  "schema": 1,
+  "frozen_at_utc": "2026-12-05T07:36:41.868911+00:00",
+  "protocol": {
+    "schema": 1,
+    "declared_date": "2026-12-05",
+    "dataset_group": "PuBe/NE213A_PbBe_2.0MeV_21001",
+    "manifest": "data/processed/pulse/pube-2mev",
+    "baseline_selection": "docs/prototype/charge-baseline/selection.json",
+    "features": {
+      "version": 1,
+      "baseline_samples": 128,
+      "pre_peak": 10,
+      "end_after_peak": 180,
+      "tail_starts": [
+        5,
+        10,
+        15,
+        20,
+        27,
+        40
+      ],
+      "additional": [
+        "early_charge_fraction_through_peak",
+        "peak_height_over_total_charge"
+      ]
+    },
+    "logistic": {
+      "C": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "max_iter": 2000,
+      "tol": 1e-07
+    },
+    "mlp": {
+      "hidden_widths": [
+        8,
+        16
+      ],
+      "alpha": [
+        0.001,
+        0.1
+      ],
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "deployment_seed": 42,
+      "max_iter": 2000,
+      "max_fun": 50000,
+      "tol": 1e-06
+    },
+    "training": "LBFGS; training-only mean/std; balanced sample weights; training-only balanced-accuracy thresholds; one BLAS thread",
+    "selection": "Rank configuration groups by mean validation balanced accuracy across declared seeds. Eligible groups require every seed converged. Prefer the smallest classifier within 0.002 absolute balanced accuracy of the best eligible group; tie by fixed grid order. MLP deployment always uses seed 42, not the best seed.",
+    "comparison_validation_gamma_fpr_budget": 0.01,
+    "secondary_threshold": "On validation only, maximize neutron recall subject to empirical gamma false-positive rate <= 0.01; ties prefer lower gamma false positives. Apply the same policy to learned models and the frozen baseline; test rates need not equal the validation target.",
+    "evaluation": "Freeze best logistic, best MLP, preferred model and all thresholds before loading test waveforms. Evaluate once and keep every result, including regressions. No test-driven model, feature or threshold changes.",
+    "scope": "Floating-point software comparison plus portable JSON weights. No quantization, CNN, FPGA timing, physical low-energy calibration or customer validation in this milestone."
+  },
+  "protocol_sha256": "ebe69bd0ed971d4b9a31c3b445cb20e1d30575a4492b51889ca402619469f1cd",
+  "source_commit": "adfacf7713223e88a7d0840528a819b4d34a8e97",
+  "source_sha256": {
+    "learned.py": "22140d31a4de1d70d2be88f80347539a8b500f3730f3ffcb3fb71611bcaaf4a8",
+    "models.py": "ed530bf45f997aedafba805f9037556d59aa4068aae2f0c072970d460c851cbc",
+    "features.py": "88562f5b1311ccd00bc2419e40c55f2095daf4eef455d03e2e188d9ac5291a9a",
+    "operating.py": "d2a6908c53429f4a5cd457e778b016dc59fc91872587aa959285638bb661612d",
+    "charge.py": "42ae3c3c64a8ba33c0948c7142cf80740e19f2fec675ea15e9a4c83da70bb4fc",
+    "splits.py": "b36b96e56bff4136b1426782d7dacb335369a6f05b445688d4e495c3c0355885"
+  },
+  "manifest_summary_sha256": "a1c21a83db4c70e2b949f47cf4a66dba935b55574a3e33b364b7183032d1b2ce",
+  "baseline_selection_sha256": "5966cde6c01bb0f075e7b01929fbfca8acf4947903a1854e1b888210c4fb66e9",
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "threadpoolctl": "3.8.0"
+  },
+  "preferred_group": "logistic_c0.1",
+  "groups": [
+    {
+      "group_id": "logistic_c0.1",
+      "family": "logistic",
+      "config": {
+        "C": 0.1
+      },
+      "mean_validation_balanced_accuracy": 0.9493034259470576,
+      "seed_std": 0.0,
+      "seed_min": 0.9493034259470576,
+      "seed_max": 0.9493034259470576,
+      "seeds": [
+        42
+      ],
+      "eligible": true,
+      "classifier_parameters": 9
+    },
+    {
+      "group_id": "logistic_c1",
+      "family": "logistic",
+      "config": {
+        "C": 1.0
+      },
+      "mean_validation_balanced_accuracy": 0.9489334628857415,
+      "seed_std": 0.0,
+      "seed_min": 0.9489334628857415,
+      "seed_max": 0.9489334628857415,
+      "seeds": [
+        42
+      ],
+      "eligible": true,
+      "classifier_parameters": 9
+    },
+    {
+      "group_id": "logistic_c10",
+      "family": "logistic",
+      "config": {
+        "C": 10.0
+      },
+      "mean_validation_balanced_accuracy": 0.9499792434018453,
+      "seed_std": 0.0,
+      "seed_min": 0.9499792434018453,
+      "seed_max": 0.9499792434018453,
+      "seeds": [
+        42
+      ],
+      "eligible": true,
+      "classifier_parameters": 9
+    },
+    {
+      "group_id": "mlp_w8_a0.001",
+      "family": "mlp",
+      "config": {
+        "width": 8,
+        "alpha": 0.001
+      },
+      "mean_validation_balanced_accuracy": 0.948326403761512,
+      "seed_std": 0.0022339233487330395,
+      "seed_min": 0.9459767812007692,
+      "seed_max": 0.9513301698413682,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "eligible": true,
+      "classifier_parameters": 81
+    },
+    {
+      "group_id": "mlp_w8_a0.1",
+      "family": "mlp",
+      "config": {
+        "width": 8,
+        "alpha": 0.1
+      },
+      "mean_validation_balanced_accuracy": 0.9489578972306566,
+      "seed_std": 0.0006606490294579472,
+      "seed_min": 0.9484907478219426,
+      "seed_max": 0.9498921960480847,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "eligible": true,
+      "classifier_parameters": 81
+    },
+    {
+      "group_id": "mlp_w16_a0.001",
+      "family": "mlp",
+      "config": {
+        "width": 16,
+        "alpha": 0.001
+      },
+      "mean_validation_balanced_accuracy": 0.9440202965439424,
+      "seed_std": 0.0014048692645586684,
+      "seed_min": 0.9420760710429837,
+      "seed_max": 0.9453466364486871,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "eligible": false,
+      "classifier_parameters": 161
+    },
+    {
+      "group_id": "mlp_w16_a0.1",
+      "family": "mlp",
+      "config": {
+        "width": 16,
+        "alpha": 0.1
+      },
+      "mean_validation_balanced_accuracy": 0.9462782903112533,
+      "seed_std": 0.0012753731939594405,
+      "seed_min": 0.9447489238812219,
+      "seed_max": 0.9478710097077401,
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "eligible": true,
+      "classifier_parameters": 161
+    }
+  ],
+  "models": [
+    {
+      "id": "logistic_c10_seed42",
+      "group_id": "logistic_c10",
+      "preferred": false,
+      "model": {
+        "schema": 1,
+        "family": "logistic",
+        "config": {
+          "C": 10.0
+        },
+        "seed": 42,
+        "feature_names": [
+          "tail_5_over_total",
+          "tail_10_over_total",
+          "tail_15_over_total",
+          "tail_20_over_total",
+          "tail_27_over_total",
+          "tail_40_over_total",
+          "early_charge_fraction",
+          "peak_over_total"
+        ],
+        "mean": [
+          0.5750982491989356,
+          0.4374603811039864,
+          0.3646823429611725,
+          0.3176834948981331,
+          0.27004971288876983,
+          0.21145670687403245,
+          0.24171545059703367,
+          0.05575226888262283
+        ],
+        "scale": [
+          0.07414406128537049,
+          0.08138027100258607,
+          0.08021270299261138,
+          0.07619794754943537,
+          0.07005606943936002,
+          0.0593110514409086,
+          0.055544624062808044,
+          0.010464134356254635
+        ],
+        "layers": [
+          {
+            "weights": [
+              [
+                2.3475668021844096
+              ],
+              [
+                -0.42895836773136964
+              ],
+              [
+                0.9125618541903069
+              ],
+              [
+                -0.6201708430032857
+              ],
+              [
+                2.3385646520108914
+              ],
+              [
+                0.5393489817758735
+              ],
+              [
+                1.6873446637794451
+              ],
+              [
+                0.09992530950598183
+              ]
+            ],
+            "bias": [
+              0.7880836847328314
+            ],
+            "activation": "linear"
+          }
+        ],
+        "score": "raw neutron-oriented logit, not calibrated probability"
+      },
+      "primary_threshold": -0.5579596339301014,
+      "budget_threshold": 4.365165920756205,
+      "fit": {
+        "converged": true,
+        "warnings": [],
+        "iterations": 53,
+        "training_valid_rows": 3778,
+        "training_invalid_rows": 0,
+        "max_probability_export_error": 1.1102230246251565e-16,
+        "classifier_parameters": 9,
+        "classifier_multiply_count": 8,
+        "normalization_scalars": 16,
+        "illustrative_float32_parameter_bytes": 100,
+        "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+      },
+      "validation_primary": {
+        "count": 16802,
+        "neutron_count": 11058,
+        "gamma_count": 5744,
+        "correct": 16088,
+        "accuracy": 0.9575050589215569,
+        "balanced_accuracy": 0.9499792434018453,
+        "neutron_recall": 0.9737746427925483,
+        "gamma_recall": 0.9261838440111421,
+        "gamma_false_positive_rate": 0.07381615598885793,
+        "gamma_fpr_wilson95": [
+          0.06733540465296453,
+          0.08086657080574439
+        ],
+        "rejected": 0,
+        "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+          [
+            10768,
+            290,
+            0
+          ],
+          [
+            424,
+            5320,
+            0
+          ]
+        ]
+      },
+      "validation_budget": {
+        "count": 16802,
+        "neutron_count": 11058,
+        "gamma_count": 5744,
+        "correct": 7794,
+        "accuracy": 0.46387334841090344,
+        "balanced_accuracy": 0.59030869331169,
+        "neutron_recall": 0.19054078495207089,
+        "gamma_recall": 0.9900766016713092,
+        "gamma_false_positive_rate": 0.009923398328690807,
+        "gamma_fpr_wilson95": [
+          0.007667604918153589,
+          0.012834258201235946
+        ],
+        "rejected": 0,
+        "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+          [
+            2107,
+            8951,
+            0
+          ],
+          [
+            57,
+            5687,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "mlp_w8_a0.1_seed42",
+      "group_id": "mlp_w8_a0.1",
+      "preferred": false,
+      "model": {
+        "schema": 1,
+        "family": "mlp",
+        "config": {
+          "width": 8,
+          "alpha": 0.1
+        },
+        "seed": 42,
+        "feature_names": [
+          "tail_5_over_total",
+          "tail_10_over_total",
+          "tail_15_over_total",
+          "tail_20_over_total",
+          "tail_27_over_total",
+          "tail_40_over_total",
+          "early_charge_fraction",
+          "peak_over_total"
+        ],
+        "mean": [
+          0.5750982491989356,
+          0.4374603811039864,
+          0.3646823429611725,
+          0.3176834948981331,
+          0.27004971288876983,
+          0.21145670687403245,
+          0.24171545059703367,
+          0.05575226888262283
+        ],
+        "scale": [
+          0.07414406128537049,
+          0.08138027100258607,
+          0.08021270299261138,
+          0.07619794754943537,
+          0.07005606943936002,
+          0.0593110514409086,
+          0.055544624062808044,
+          0.010464134356254635
+        ],
+        "layers": [
+          {
+            "weights": [
+              [
+                -1.3730494383678709,
+                0.9030559206957929,
+                -0.7236152404179114,
+                0.20003421865203186,
+                1.4576929510590915,
+                -0.3819432935332277,
+                -0.1510198406411398,
+                0.8183976971119893
+              ],
+              [
+                0.4943681579086926,
+                -0.022369788195854126,
+                1.2859694464305593,
+                0.40002503656366073,
+                1.3022178984845894,
+                -0.8436359190083463,
+                -1.301358867573177,
+                -1.2211159838439685
+              ],
+              [
+                0.616634485359917,
+                0.49934414688263756,
+                0.11693704264784698,
+                1.1861584580486269,
+                -0.7058781626937645,
+                -0.04745257337116649,
+                -0.8702905393658613,
+                -0.760738227623577
+              ],
+              [
+                -1.4925653242194856,
+                0.10320169409839142,
+                -1.5920374367032648,
+                -1.1834355163477777,
+                -1.580028212351627,
+                -1.1239173116812056,
+                -0.7972390874657828,
+                -0.2506168925368234
+              ],
+              [
+                -1.062682502285674,
+                0.6205050320099781,
+                -0.0068307356199424464,
+                0.2862215902352008,
+                0.36590484608728,
+                0.8305805453300592,
+                0.17902344005012338,
+                -0.31465897716727304
+              ],
+              [
+                -1.1295748052311272,
+                0.7969293253566775,
+                0.027943148256078364,
+                -0.754539444347913,
+                3.0077540765705733,
+                -0.7756812540266658,
+                0.764184405076908,
+                0.7622969939679972
+              ],
+              [
+                -1.213938890066037,
+                -0.4372157639183339,
+                0.13709342049117354,
+                1.3711432798315606,
+                2.6653558765803007,
+                -0.3675228671271942,
+                0.5884921098043481,
+                0.09485675428120705
+              ],
+              [
+                -0.2810011612614696,
+                0.25877401569386344,
+                -0.8992091111220115,
+                -0.5595929593237535,
+                0.5106949084918754,
+                0.5789325938455501,
+                1.383808054035954,
+                1.2831382811718575
+              ]
+            ],
+            "bias": [
+              0.250179882861461,
+              0.12795505848254926,
+              -0.4749285626393087,
+              1.5034875180237655,
+              -3.195199111024364,
+              2.7406045859087307,
+              0.7404905348613735,
+              0.04816673825551746
+            ],
+            "activation": "relu"
+          },
+          {
+            "weights": [
+              [
+                -2.5051367309077563
+              ],
+              [
+                0.9348716068879276
+              ],
+              [
+                1.4089836229434867
+              ],
+              [
+                0.6631603557673799
+              ],
+              [
+                4.492498272565979
+              ],
+              [
+                1.6323830994287747
+              ],
+              [
+                -1.8762546412289243
+              ],
+              [
+                1.572090627128061
+              ]
+            ],
+            "bias": [
+              -1.5609762111448302
+            ],
+            "activation": "linear"
+          }
+        ],
+        "score": "raw neutron-oriented logit, not calibrated probability"
+      },
+      "primary_threshold": 0.22479433858697684,
+      "budget_threshold": 3.382256643709217,
+      "fit": {
+        "converged": true,
+        "warnings": [],
+        "iterations": 633,
+        "training_valid_rows": 3778,
+        "training_invalid_rows": 0,
+        "max_probability_export_error": 1.1102230246251565e-16,
+        "classifier_parameters": 81,
+        "classifier_multiply_count": 72,
+        "normalization_scalars": 16,
+        "illustrative_float32_parameter_bytes": 388,
+        "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+      },
+      "validation_primary": {
+        "count": 16802,
+        "neutron_count": 11058,
+        "gamma_count": 5744,
+        "correct": 16019,
+        "accuracy": 0.9533984049517914,
+        "balanced_accuracy": 0.9484907478219426,
+        "neutron_recall": 0.9640079580394285,
+        "gamma_recall": 0.9329735376044568,
+        "gamma_false_positive_rate": 0.06702646239554318,
+        "gamma_fpr_wilson95": [
+          0.060844582445372185,
+          0.07378708134785048
+        ],
+        "rejected": 0,
+        "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+          [
+            10660,
+            398,
+            0
+          ],
+          [
+            385,
+            5359,
+            0
+          ]
+        ]
+      },
+      "validation_budget": {
+        "count": 16802,
+        "neutron_count": 11058,
+        "gamma_count": 5744,
+        "correct": 7693,
+        "accuracy": 0.45786215926675394,
+        "balanced_accuracy": 0.5857418638669442,
+        "neutron_recall": 0.18140712606257914,
+        "gamma_recall": 0.9900766016713092,
+        "gamma_false_positive_rate": 0.009923398328690807,
+        "gamma_fpr_wilson95": [
+          0.007667604918153589,
+          0.012834258201235946
+        ],
+        "rejected": 0,
+        "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+          [
+            2006,
+            9052,
+            0
+          ],
+          [
+            57,
+            5687,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "logistic_c0.1_seed42",
+      "group_id": "logistic_c0.1",
+      "preferred": true,
+      "model": {
+        "schema": 1,
+        "family": "logistic",
+        "config": {
+          "C": 0.1
+        },
+        "seed": 42,
+        "feature_names": [
+          "tail_5_over_total",
+          "tail_10_over_total",
+          "tail_15_over_total",
+          "tail_20_over_total",
+          "tail_27_over_total",
+          "tail_40_over_total",
+          "early_charge_fraction",
+          "peak_over_total"
+        ],
+        "mean": [
+          0.5750982491989356,
+          0.4374603811039864,
+          0.3646823429611725,
+          0.3176834948981331,
+          0.27004971288876983,
+          0.21145670687403245,
+          0.24171545059703367,
+          0.05575226888262283
+        ],
+        "scale": [
+          0.07414406128537049,
+          0.08138027100258607,
+          0.08021270299261138,
+          0.07619794754943537,
+          0.07005606943936002,
+          0.0593110514409086,
+          0.055544624062808044,
+          0.010464134356254635
+        ],
+        "layers": [
+          {
+            "weights": [
+              [
+                0.35621153960860463
+              ],
+              [
+                0.4438510613923922
+              ],
+              [
+                0.5422775730179723
+              ],
+              [
+                0.559422324115334
+              ],
+              [
+                0.9689772874433565
+              ],
+              [
+                0.8343148821358067
+              ],
+              [
+                0.5932647312402443
+              ],
+              [
+                -0.2789333308631527
+              ]
+            ],
+            "bias": [
+              0.761750988169312
+            ],
+            "activation": "linear"
+          }
+        ],
+        "score": "raw neutron-oriented logit, not calibrated probability"
+      },
+      "primary_threshold": -0.31218390746876745,
+      "budget_threshold": 4.195833368992394,
+      "fit": {
+        "converged": true,
+        "warnings": [],
+        "iterations": 26,
+        "training_valid_rows": 3778,
+        "training_invalid_rows": 0,
+        "max_probability_export_error": 1.1102230246251565e-16,
+        "classifier_parameters": 9,
+        "classifier_multiply_count": 8,
+        "normalization_scalars": 16,
+        "illustrative_float32_parameter_bytes": 100,
+        "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+      },
+      "validation_primary": {
+        "count": 16802,
+        "neutron_count": 11058,
+        "gamma_count": 5744,
+        "correct": 16049,
+        "accuracy": 0.9551839066777764,
+        "balanced_accuracy": 0.9493034259470576,
+        "neutron_recall": 0.9678965454874299,
+        "gamma_recall": 0.9307103064066853,
+        "gamma_false_positive_rate": 0.06928969359331476,
+        "gamma_fpr_wilson95": [
+          0.06300620413206268,
+          0.07614889688298873
+        ],
+        "rejected": 0,
+        "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+          [
+            10703,
+            355,
+            0
+          ],
+          [
+            398,
+            5346,
+            0
+          ]
+        ]
+      },
+      "validation_budget": {
+        "count": 16802,
+        "neutron_count": 11058,
+        "gamma_count": 5744,
+        "correct": 7799,
+        "accuracy": 0.46417093203190096,
+        "balanced_accuracy": 0.5905347739772715,
+        "neutron_recall": 0.19099294628323385,
+        "gamma_recall": 0.9900766016713092,
+        "gamma_false_positive_rate": 0.009923398328690807,
+        "gamma_fpr_wilson95": [
+          0.007667604918153589,
+          0.012834258201235946
+        ],
+        "rejected": 0,
+        "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+          [
+            2112,
+            8946,
+            0
+          ],
+          [
+            57,
+            5687,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "baseline_budget_threshold": 0.34132278081707607,
+  "test_used_for_selection": false
+}

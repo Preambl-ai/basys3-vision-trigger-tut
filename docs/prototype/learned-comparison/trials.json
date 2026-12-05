@@ -1,0 +1,1201 @@
+[
+  {
+    "trial_id": "logistic_c0.1_seed42",
+    "group_id": "logistic_c0.1",
+    "family": "logistic",
+    "config": {
+      "C": 0.1
+    },
+    "seed": 42,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 26,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 9,
+      "classifier_multiply_count": 8,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 100,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": -0.31218390746876745,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3606,
+      "accuracy": 0.9544732662784542,
+      "balanced_accuracy": 0.9477263178286968,
+      "neutron_recall": 0.9690390028146361,
+      "gamma_recall": 0.9264136328427576,
+      "gamma_false_positive_rate": 0.07358636715724244,
+      "gamma_fpr_wilson95": [
+        0.060573916264548666,
+        0.08912893538590708
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2410,
+          77,
+          0
+        ],
+        [
+          95,
+          1196,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16049,
+      "accuracy": 0.9551839066777764,
+      "balanced_accuracy": 0.9493034259470576,
+      "neutron_recall": 0.9678965454874299,
+      "gamma_recall": 0.9307103064066853,
+      "gamma_false_positive_rate": 0.06928969359331476,
+      "gamma_fpr_wilson95": [
+        0.06300620413206268,
+        0.07614889688298873
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10703,
+          355,
+          0
+        ],
+        [
+          398,
+          5346,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "logistic_c1_seed42",
+    "group_id": "logistic_c1",
+    "family": "logistic",
+    "config": {
+      "C": 1.0
+    },
+    "seed": 42,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 55,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 9,
+      "classifier_multiply_count": 8,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 100,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": -0.69061390244867,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3616,
+      "accuracy": 0.9571201694017999,
+      "balanced_accuracy": 0.9476880086286024,
+      "neutron_recall": 0.9774829111379172,
+      "gamma_recall": 0.9178931061192874,
+      "gamma_false_positive_rate": 0.08210689388071263,
+      "gamma_fpr_wilson95": [
+        0.06834245793806489,
+        0.09835089077296306
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2431,
+          56,
+          0
+        ],
+        [
+          106,
+          1185,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16088,
+      "accuracy": 0.9575050589215569,
+      "balanced_accuracy": 0.9489334628857415,
+      "neutron_recall": 0.9760354494483632,
+      "gamma_recall": 0.9218314763231198,
+      "gamma_false_positive_rate": 0.07816852367688022,
+      "gamma_fpr_wilson95": [
+        0.07150507472413095,
+        0.08539581846886404
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10793,
+          265,
+          0
+        ],
+        [
+          449,
+          5295,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "logistic_c10_seed42",
+    "group_id": "logistic_c10",
+    "family": "logistic",
+    "config": {
+      "C": 10.0
+    },
+    "seed": 42,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 53,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 9,
+      "classifier_multiply_count": 8,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 100,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": -0.5579596339301014,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3616,
+      "accuracy": 0.9571201694017999,
+      "balanced_accuracy": 0.9480605110945624,
+      "neutron_recall": 0.9766787293928428,
+      "gamma_recall": 0.919442292796282,
+      "gamma_false_positive_rate": 0.08055770720371805,
+      "gamma_fpr_wilson95": [
+        0.06692628105731284,
+        0.09667788636997472
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2429,
+          58,
+          0
+        ],
+        [
+          104,
+          1187,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16088,
+      "accuracy": 0.9575050589215569,
+      "balanced_accuracy": 0.9499792434018453,
+      "neutron_recall": 0.9737746427925483,
+      "gamma_recall": 0.9261838440111421,
+      "gamma_false_positive_rate": 0.07381615598885793,
+      "gamma_fpr_wilson95": [
+        0.06733540465296453,
+        0.08086657080574439
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10768,
+          290,
+          0
+        ],
+        [
+          424,
+          5320,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w8_a0.001_seed42",
+    "group_id": "mlp_w8_a0.001",
+    "family": "mlp",
+    "config": {
+      "width": 8,
+      "alpha": 0.001
+    },
+    "seed": 42,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 1784,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 81,
+      "classifier_multiply_count": 72,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 388,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": 0.5759158128027759,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3614,
+      "accuracy": 0.9565907887771308,
+      "balanced_accuracy": 0.9526872035124865,
+      "neutron_recall": 0.9650180940892642,
+      "gamma_recall": 0.9403563129357088,
+      "gamma_false_positive_rate": 0.05964368706429125,
+      "gamma_fpr_wilson95": [
+        0.04798476004173413,
+        0.07391546005505809
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2400,
+          87,
+          0
+        ],
+        [
+          77,
+          1214,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15956,
+      "accuracy": 0.949648851327223,
+      "balanced_accuracy": 0.9459767812007692,
+      "neutron_recall": 0.9575872671369144,
+      "gamma_recall": 0.934366295264624,
+      "gamma_false_positive_rate": 0.06563370473537604,
+      "gamma_fpr_wilson95": [
+        0.059515396049277865,
+        0.07233261406897326
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10589,
+          469,
+          0
+        ],
+        [
+          377,
+          5367,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w8_a0.001_seed43",
+    "group_id": "mlp_w8_a0.001",
+    "family": "mlp",
+    "config": {
+      "width": 8,
+      "alpha": 0.001
+    },
+    "seed": 43,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 632,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 81,
+      "classifier_multiply_count": 72,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 388,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": -0.1591079119365858,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3630,
+      "accuracy": 0.9608258337744838,
+      "balanced_accuracy": 0.9525514082991431,
+      "neutron_recall": 0.9786891837555287,
+      "gamma_recall": 0.9264136328427576,
+      "gamma_false_positive_rate": 0.07358636715724244,
+      "gamma_fpr_wilson95": [
+        0.060573916264548666,
+        0.08912893538590708
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2434,
+          53,
+          0
+        ],
+        [
+          95,
+          1196,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16104,
+      "accuracy": 0.9584573265087489,
+      "balanced_accuracy": 0.9513301698413682,
+      "neutron_recall": 0.973865075058781,
+      "gamma_recall": 0.9287952646239555,
+      "gamma_false_positive_rate": 0.07120473537604456,
+      "gamma_fpr_wilson95": [
+        0.06483684601502303,
+        0.07814577880311425
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10769,
+          289,
+          0
+        ],
+        [
+          409,
+          5335,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w8_a0.001_seed44",
+    "group_id": "mlp_w8_a0.001",
+    "family": "mlp",
+    "config": {
+      "width": 8,
+      "alpha": 0.001
+    },
+    "seed": 44,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 1181,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 5.551115123125783e-17,
+      "classifier_parameters": 81,
+      "classifier_multiply_count": 72,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 388,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": 0.4554752399112827,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3624,
+      "accuracy": 0.9592376919004765,
+      "balanced_accuracy": 0.9533938992443121,
+      "neutron_recall": 0.9718536389223965,
+      "gamma_recall": 0.9349341595662277,
+      "gamma_false_positive_rate": 0.06506584043377227,
+      "gamma_fpr_wilson95": [
+        0.05286030536527631,
+        0.07985204922460727
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2417,
+          70,
+          0
+        ],
+        [
+          84,
+          1207,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16012,
+      "accuracy": 0.952981787882395,
+      "balanced_accuracy": 0.9476722602423988,
+      "neutron_recall": 0.9644601193705914,
+      "gamma_recall": 0.9308844011142061,
+      "gamma_false_positive_rate": 0.06911559888579387,
+      "gamma_fpr_wilson95": [
+        0.06283985284144362,
+        0.07596729146423635
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10665,
+          393,
+          0
+        ],
+        [
+          397,
+          5347,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w8_a0.1_seed42",
+    "group_id": "mlp_w8_a0.1",
+    "family": "mlp",
+    "config": {
+      "width": 8,
+      "alpha": 0.1
+    },
+    "seed": 42,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 633,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 81,
+      "classifier_multiply_count": 72,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 388,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": 0.22479433858697684,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3619,
+      "accuracy": 0.9579142403388036,
+      "balanced_accuracy": 0.9516436671310489,
+      "neutron_recall": 0.9714515480498592,
+      "gamma_recall": 0.9318357862122386,
+      "gamma_false_positive_rate": 0.06816421378776143,
+      "gamma_fpr_wilson95": [
+        0.05565832364969721,
+        0.08323239350766716
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2416,
+          71,
+          0
+        ],
+        [
+          88,
+          1203,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16019,
+      "accuracy": 0.9533984049517914,
+      "balanced_accuracy": 0.9484907478219426,
+      "neutron_recall": 0.9640079580394285,
+      "gamma_recall": 0.9329735376044568,
+      "gamma_false_positive_rate": 0.06702646239554318,
+      "gamma_fpr_wilson95": [
+        0.060844582445372185,
+        0.07378708134785048
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10660,
+          398,
+          0
+        ],
+        [
+          385,
+          5359,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w8_a0.1_seed43",
+    "group_id": "mlp_w8_a0.1",
+    "family": "mlp",
+    "config": {
+      "width": 8,
+      "alpha": 0.1
+    },
+    "seed": 43,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 1016,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 5.551115123125783e-17,
+      "classifier_parameters": 81,
+      "classifier_multiply_count": 72,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 388,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": -0.3084262865730645,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3630,
+      "accuracy": 0.9608258337744838,
+      "balanced_accuracy": 0.9529239107651033,
+      "neutron_recall": 0.9778850020104544,
+      "gamma_recall": 0.9279628195197521,
+      "gamma_false_positive_rate": 0.07203718048024788,
+      "gamma_fpr_wilson95": [
+        0.05916709739574405,
+        0.08744657297097133
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2432,
+          55,
+          0
+        ],
+        [
+          93,
+          1198,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16087,
+      "accuracy": 0.9574455421973574,
+      "balanced_accuracy": 0.9498921960480847,
+      "neutron_recall": 0.9737746427925483,
+      "gamma_recall": 0.9260097493036211,
+      "gamma_false_positive_rate": 0.07399025069637884,
+      "gamma_fpr_wilson95": [
+        0.0675020639560151,
+        0.08104786821206528
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10768,
+          290,
+          0
+        ],
+        [
+          425,
+          5319,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w8_a0.1_seed44",
+    "group_id": "mlp_w8_a0.1",
+    "family": "mlp",
+    "config": {
+      "width": 8,
+      "alpha": 0.1
+    },
+    "seed": 44,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 943,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 81,
+      "classifier_multiply_count": 72,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 388,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": 0.5827114928311881,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3620,
+      "accuracy": 0.9581789306511381,
+      "balanced_accuracy": 0.9525897174992377,
+      "neutron_recall": 0.9702452754322477,
+      "gamma_recall": 0.9349341595662277,
+      "gamma_false_positive_rate": 0.06506584043377227,
+      "gamma_fpr_wilson95": [
+        0.05286030536527631,
+        0.07985204922460727
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2413,
+          74,
+          0
+        ],
+        [
+          84,
+          1207,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16019,
+      "accuracy": 0.9533984049517914,
+      "balanced_accuracy": 0.9484907478219426,
+      "neutron_recall": 0.9640079580394285,
+      "gamma_recall": 0.9329735376044568,
+      "gamma_false_positive_rate": 0.06702646239554318,
+      "gamma_fpr_wilson95": [
+        0.060844582445372185,
+        0.07378708134785048
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10660,
+          398,
+          0
+        ],
+        [
+          385,
+          5359,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w16_a0.001_seed42",
+    "group_id": "mlp_w16_a0.001",
+    "family": "mlp",
+    "config": {
+      "width": 16,
+      "alpha": 0.001
+    },
+    "seed": 42,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 1271,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 161,
+      "classifier_multiply_count": 144,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 708,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": 0.29294328621761645,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3643,
+      "accuracy": 0.9642668078348332,
+      "balanced_accuracy": 0.9588900236302358,
+      "neutron_recall": 0.9758745476477684,
+      "gamma_recall": 0.9419054996127033,
+      "gamma_false_positive_rate": 0.05809450038729667,
+      "gamma_fpr_wilson95": [
+        0.04659702908286708,
+        0.07221400973018474
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2427,
+          60,
+          0
+        ],
+        [
+          75,
+          1216,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15956,
+      "accuracy": 0.949648851327223,
+      "balanced_accuracy": 0.9446381821401564,
+      "neutron_recall": 0.9604810996563574,
+      "gamma_recall": 0.9287952646239555,
+      "gamma_false_positive_rate": 0.07120473537604456,
+      "gamma_fpr_wilson95": [
+        0.06483684601502303,
+        0.07814577880311425
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10621,
+          437,
+          0
+        ],
+        [
+          409,
+          5335,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w16_a0.001_seed43",
+    "group_id": "mlp_w16_a0.001",
+    "family": "mlp",
+    "config": {
+      "width": 16,
+      "alpha": 0.001
+    },
+    "seed": 43,
+    "fit": {
+      "converged": false,
+      "warnings": [
+        "lbfgs failed to converge after 2000 iteration(s) (status=1):\nSTOP: TOTAL NO. OF ITERATIONS REACHED LIMIT\n\nIncrease the number of iterations to improve the convergence (max_iter=2000).\nYou might also want to scale the data as shown in:\n    https://scikit-learn.org/stable/modules/preprocessing.html"
+      ],
+      "iterations": 2000,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 161,
+      "classifier_multiply_count": 144,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 708,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": -0.0958619391203479,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3643,
+      "accuracy": 0.9642668078348332,
+      "balanced_accuracy": 0.9566550088344753,
+      "neutron_recall": 0.9806996381182147,
+      "gamma_recall": 0.9326103795507359,
+      "gamma_false_positive_rate": 0.06738962044926414,
+      "gamma_fpr_wilson95": [
+        0.05495804546228273,
+        0.08238808105321146
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2439,
+          48,
+          0
+        ],
+        [
+          87,
+          1204,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16017,
+      "accuracy": 0.9532793715033925,
+      "balanced_accuracy": 0.9453466364486871,
+      "neutron_recall": 0.9704286489419425,
+      "gamma_recall": 0.9202646239554317,
+      "gamma_false_positive_rate": 0.07973537604456825,
+      "gamma_fpr_wilson95": [
+        0.07300772672876821,
+        0.08702477684856977
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10731,
+          327,
+          0
+        ],
+        [
+          458,
+          5286,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w16_a0.001_seed44",
+    "group_id": "mlp_w16_a0.001",
+    "family": "mlp",
+    "config": {
+      "width": 16,
+      "alpha": 0.001
+    },
+    "seed": 44,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 1459,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 5.551115123125783e-17,
+      "classifier_parameters": 161,
+      "classifier_multiply_count": 144,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 708,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": -0.488776824393484,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3642,
+      "accuracy": 0.9640021175224986,
+      "balanced_accuracy": 0.9558952096992666,
+      "neutron_recall": 0.981503819863289,
+      "gamma_recall": 0.930286599535244,
+      "gamma_false_positive_rate": 0.069713400464756,
+      "gamma_fpr_wilson95": [
+        0.05706037917513882,
+        0.08491951926596596
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2441,
+          46,
+          0
+        ],
+        [
+          90,
+          1201,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15990,
+      "accuracy": 0.951672419950006,
+      "balanced_accuracy": 0.9420760710429837,
+      "neutron_recall": 0.9724181587990595,
+      "gamma_recall": 0.911733983286908,
+      "gamma_false_positive_rate": 0.08826601671309192,
+      "gamma_fpr_wilson95": [
+        0.08120227314473767,
+        0.095880109191801
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10753,
+          305,
+          0
+        ],
+        [
+          507,
+          5237,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w16_a0.1_seed42",
+    "group_id": "mlp_w16_a0.1",
+    "family": "mlp",
+    "config": {
+      "width": 16,
+      "alpha": 0.1
+    },
+    "seed": 42,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 1378,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 5.551115123125783e-17,
+      "classifier_parameters": 161,
+      "classifier_multiply_count": 144,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 708,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": 0.4211604693347635,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3638,
+      "accuracy": 0.9629433562731604,
+      "balanced_accuracy": 0.9576985452159128,
+      "neutron_recall": 0.9742661841576197,
+      "gamma_recall": 0.941130906274206,
+      "gamma_false_positive_rate": 0.05886909372579396,
+      "gamma_fpr_wilson95": [
+        0.04729058704531515,
+        0.07306504240960686
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2423,
+          64,
+          0
+        ],
+        [
+          76,
+          1215,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 15964,
+      "accuracy": 0.950124985120819,
+      "balanced_accuracy": 0.9447489238812219,
+      "neutron_recall": 0.9617471513836137,
+      "gamma_recall": 0.9277506963788301,
+      "gamma_false_positive_rate": 0.07224930362116992,
+      "gamma_fpr_wilson95": [
+        0.06583596671334632,
+        0.07923439836101964
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10635,
+          423,
+          0
+        ],
+        [
+          415,
+          5329,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w16_a0.1_seed43",
+    "group_id": "mlp_w16_a0.1",
+    "family": "mlp",
+    "config": {
+      "width": 16,
+      "alpha": 0.1
+    },
+    "seed": 43,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 983,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 161,
+      "classifier_multiply_count": 144,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 708,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": -0.040383641930493264,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3637,
+      "accuracy": 0.9626786659608259,
+      "balanced_accuracy": 0.9552624849838837,
+      "neutron_recall": 0.9786891837555287,
+      "gamma_recall": 0.9318357862122386,
+      "gamma_false_positive_rate": 0.06816421378776143,
+      "gamma_fpr_wilson95": [
+        0.05565832364969721,
+        0.08323239350766716
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2434,
+          53,
+          0
+        ],
+        [
+          88,
+          1203,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16046,
+      "accuracy": 0.9550053565051779,
+      "balanced_accuracy": 0.9478710097077401,
+      "neutron_recall": 0.9704286489419425,
+      "gamma_recall": 0.9253133704735376,
+      "gamma_false_positive_rate": 0.07468662952646239,
+      "gamma_fpr_wilson95": [
+        0.0681688096804862,
+        0.08177294932507993
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10731,
+          327,
+          0
+        ],
+        [
+          429,
+          5315,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "trial_id": "mlp_w16_a0.1_seed44",
+    "group_id": "mlp_w16_a0.1",
+    "family": "mlp",
+    "config": {
+      "width": 16,
+      "alpha": 0.1
+    },
+    "seed": 44,
+    "fit": {
+      "converged": true,
+      "warnings": [],
+      "iterations": 1622,
+      "training_valid_rows": 3778,
+      "training_invalid_rows": 0,
+      "max_probability_export_error": 1.1102230246251565e-16,
+      "classifier_parameters": 161,
+      "classifier_multiply_count": 144,
+      "normalization_scalars": 16,
+      "illustrative_float32_parameter_bytes": 708,
+      "scope": "Excludes waveform preprocessing, feature extraction, memory/control and numerical implementation; not FPGA utilization or timing."
+    },
+    "threshold": 0.0683322147120684,
+    "train": {
+      "count": 3778,
+      "neutron_count": 2487,
+      "gamma_count": 1291,
+      "correct": 3632,
+      "accuracy": 0.961355214399153,
+      "balanced_accuracy": 0.9548160115014808,
+      "neutron_recall": 0.9754724567752312,
+      "gamma_recall": 0.9341595662277304,
+      "gamma_false_positive_rate": 0.06584043377226956,
+      "gamma_fpr_wilson95": [
+        0.05355902802022948,
+        0.08069791721152429
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          2426,
+          61,
+          0
+        ],
+        [
+          85,
+          1206,
+          0
+        ]
+      ]
+    },
+    "validation": {
+      "count": 16802,
+      "neutron_count": 11058,
+      "gamma_count": 5744,
+      "correct": 16014,
+      "accuracy": 0.953100821330794,
+      "balanced_accuracy": 0.9462149373447979,
+      "neutron_recall": 0.9679869777536625,
+      "gamma_recall": 0.9244428969359332,
+      "gamma_false_positive_rate": 0.07555710306406685,
+      "gamma_fpr_wilson95": [
+        0.06900248338906272,
+        0.08267905916336064
+      ],
+      "rejected": 0,
+      "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+        [
+          10704,
+          354,
+          0
+        ],
+        [
+          434,
+          5310,
+          0
+        ]
+      ]
+    }
+  }
+]

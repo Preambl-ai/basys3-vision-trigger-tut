@@ -1,0 +1,5 @@
+{
+  "note": "Plot legend positions adjusted after evaluation using saved numerical results; no test re-evaluation or decision changes. Original evaluator source is available at commit 893d4bd.",
+  "original_comparison_sha256": "bdd9b2535dbbe9dc0754cda3d59087572e284c3fe3e8c8e456edc2bcb6548b03",
+  "plot_renderer_sha256": "37345045e8957a7c0b9966cb1c59169b1b6e127591120155f19bd298659a0fd9"
+}

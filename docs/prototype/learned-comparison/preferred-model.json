@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "id": "logistic_c0.1_seed42",
+  "frozen_sha256": "6c0217d008c37729d9a262d1eb06fce05aec06195d22f2f4726896b2dc6fc61b",
+  "model": {
+    "schema": 1,
+    "family": "logistic",
+    "config": {
+      "C": 0.1
+    },
+    "seed": 42,
+    "feature_names": [
+      "tail_5_over_total",
+      "tail_10_over_total",
+      "tail_15_over_total",
+      "tail_20_over_total",
+      "tail_27_over_total",
+      "tail_40_over_total",
+      "early_charge_fraction",
+      "peak_over_total"
+    ],
+    "mean": [
+      0.5750982491989356,
+      0.4374603811039864,
+      0.3646823429611725,
+      0.3176834948981331,
+      0.27004971288876983,
+      0.21145670687403245,
+      0.24171545059703367,
+      0.05575226888262283
+    ],
+    "scale": [
+      0.07414406128537049,
+      0.08138027100258607,
+      0.08021270299261138,
+      0.07619794754943537,
+      0.07005606943936002,
+      0.0593110514409086,
+      0.055544624062808044,
+      0.010464134356254635
+    ],
+    "layers": [
+      {
+        "weights": [
+          [
+            0.35621153960860463
+          ],
+          [
+            0.4438510613923922
+          ],
+          [
+            0.5422775730179723
+          ],
+          [
+            0.559422324115334
+          ],
+          [
+            0.9689772874433565
+          ],
+          [
+            0.8343148821358067
+          ],
+          [
+            0.5932647312402443
+          ],
+          [
+            -0.2789333308631527
+          ]
+        ],
+        "bias": [
+          0.761750988169312
+        ],
+        "activation": "linear"
+      }
+    ],
+    "score": "raw neutron-oriented logit, not calibrated probability"
+  },
+  "primary_threshold": -0.31218390746876745,
+  "validation_budget_threshold": 4.195833368992394,
+  "scope": "Float64 feature-to-logit reference; neither quantized nor an FPGA design. Raw-waveform features are required separately."
+}

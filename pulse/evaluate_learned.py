@@ -96,7 +96,7 @@ def plot_comparison(result, target):
     axes[0].bar(positions + .17, [x["primary"]["balanced_accuracy"] for x in methods], .34, label="Balanced accuracy")
     axes[0].set(xticks=positions, xticklabels=labels, ylim=(0, 1.04), title="Frozen primary operating points", ylabel="Test fraction")
     axes[0].tick_params(axis="x", labelrotation=25)
-    axes[0].legend(fontsize=8)
+    axes[0].legend(fontsize=8, loc="lower left")
     for label, method in zip(labels, methods):
         axes[1].plot(method["roc_fpr"], method["roc_tpr"], label=label)
         quality = method["validation_budget"]
@@ -106,7 +106,7 @@ def plot_comparison(result, target):
     axes[1].legend(fontsize=7, loc="lower right")
     axes[2].axvline(.01, linestyle="--", color="gray", linewidth=.8, label="1% validation target")
     axes[2].set(xlabel="Actual test gamma false-positive rate", ylabel="Actual test neutron recall", title="Same validation budget; test rates vary", ylim=(0, 1.02))
-    axes[2].legend(fontsize=7, loc="lower right")
+    axes[2].legend(fontsize=7, loc="upper left")
     fig.suptitle("Pulse classifier comparison — software only; * preferred before testing", fontsize=12)
     fig.tight_layout()
     fig.savefig(target, dpi=150)
