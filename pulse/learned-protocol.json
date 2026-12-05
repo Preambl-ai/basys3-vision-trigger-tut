@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "declared_date": "2026-12-05",
+  "dataset_group": "PuBe/NE213A_PbBe_2.0MeV_21001",
+  "manifest": "data/processed/pulse/pube-2mev",
+  "baseline_selection": "docs/prototype/charge-baseline/selection.json",
+  "features": {
+    "version": 1,
+    "baseline_samples": 128,
+    "pre_peak": 10,
+    "end_after_peak": 180,
+    "tail_starts": [5, 10, 15, 20, 27, 40],
+    "additional": ["early_charge_fraction_through_peak", "peak_height_over_total_charge"]
+  },
+  "logistic": {"C": [0.1, 1.0, 10.0], "max_iter": 2000, "tol": 1e-7},
+  "mlp": {"hidden_widths": [8, 16], "alpha": [0.001, 0.1], "seeds": [42, 43, 44], "deployment_seed": 42, "max_iter": 2000, "max_fun": 50000, "tol": 1e-6},
+  "training": "LBFGS; training-only mean/std; balanced sample weights; training-only balanced-accuracy thresholds; one BLAS thread",
+  "selection": "Rank configuration groups by mean validation balanced accuracy across declared seeds. Eligible groups require every seed converged. Prefer the smallest classifier within 0.002 absolute balanced accuracy of the best eligible group; tie by fixed grid order. MLP deployment always uses seed 42, not the best seed.",
+  "comparison_validation_gamma_fpr_budget": 0.01,
+  "secondary_threshold": "On validation only, maximize neutron recall subject to empirical gamma false-positive rate <= 0.01; ties prefer lower gamma false positives. Apply the same policy to learned models and the frozen baseline; test rates need not equal the validation target.",
+  "evaluation": "Freeze best logistic, best MLP, preferred model and all thresholds before loading test waveforms. Evaluate once and keep every result, including regressions. No test-driven model, feature or threshold changes.",
+  "scope": "Floating-point software comparison plus portable JSON weights. No quantization, CNN, FPGA timing, physical low-energy calibration or customer validation in this milestone."
+}
