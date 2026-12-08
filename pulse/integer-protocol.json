@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "declared_date": "2026-12-08",
+  "preferred_model": "docs/prototype/learned-comparison/preferred-model.json",
+  "learned_freeze": "docs/prototype/learned-comparison/frozen.json",
+  "baseline_selection": "docs/prototype/charge-baseline/selection.json",
+  "samples_per_pulse": 1001,
+  "baseline_samples": 128,
+  "pre_peak": 10,
+  "end_after_peak": 180,
+  "tail_starts": [5, 10, 15, 20, 27, 40],
+  "sample_bit_candidates": [12, 14, 16],
+  "coefficient_bit_candidates": [8, 12, 16, 20],
+  "input_range_rule": "R is the smallest power of two at least twice the maximum absolute finite TRAINING sample; supported stored-unit interval [-R,R), with post-rounding representability also required. R is not an ADC calibration.",
+  "input_rounding": "IEEE nearest, ties to even after multiplication by a power-of-two scale; out-of-range/nonfinite/rounding-overflow rows reject, never silently wrap or saturate into a valid prediction",
+  "integer_baseline": "c_i = 128*q_i - sum(q_0..q_127); retain exact mean-baseline fraction without a rounding division",
+  "peak_policy": "first maximum quantized sample; reject total-window start before baseline region, end beyond the 1001-sample frame, or nonpositive total charge",
+  "bank_order": ["learned_primary", "learned_budget", "charge_primary", "charge_budget"],
+  "coefficient_rule": "For each nine-coefficient bank, use positive scale (2^(bits-1)-1)/max(abs(coefficients)); nearest ties-even; all-zero bank uses scale one. No threshold refitting.",
+  "decision": "sum(a_i*n_i) >= 0 predicts neutron=0; otherwise gamma=1; invalid row predicts -1",
+  "max_accumulator_bits": 64,
+  "algebra_margin_absolute_tolerance": 1e-10,
+  "algebra_margin_relative_tolerance": 1e-10,
+  "validation_gates_all_four_banks": {
+    "maximum_balanced_accuracy_loss": 0.002,
+    "maximum_gamma_fpr_increase": 0.001,
+    "minimum_prediction_agreement": 0.995,
+    "maximum_additional_rejections": 0
+  },
+  "selection": "Eligible only if all four banks pass every validation gate and theoretical supported-range accumulator bounds fit signed 64-bit. Minimize nominal 1001*sample_bits+36*coefficient_bits; tie by sample bits then coefficient bits. Freeze before test. If none pass, report failure without selecting from test.",
+  "packet": "PIQ1 version 1: little-endian header <4sBBBBhHI32s, four records <B9i in fixed bank order, CRC32 of header+records as trailing uint32; 32-byte source-model digest. Gate/schema compatibility is fixed by version 1. CRC is integrity, not authentication.",
+  "scope": "Software numerical reference and verification stimuli only. No retraining, RTL, live acquisition, FPGA speed, power or customer-value claim. Test is the same reused 421-event benchmark."
+}
