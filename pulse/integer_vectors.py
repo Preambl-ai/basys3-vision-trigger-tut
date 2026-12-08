@@ -43,7 +43,7 @@ def write_mem(path, codes):
 
 def read_mem(path):
     words = path.read_text(encoding='ascii').splitlines()
-    if len(words) != SAMPLES or any(len(word) != 4 for word in words):
+    if len(words) != SAMPLES or any(len(word) != 4 or any(c not in '0123456789abcdefABCDEF' for c in word) for word in words):
         raise ValueError('Expected 1001 four-digit hexadecimal words')
     values = [int(word, 16) for word in words]
     if any(v < 0 or v > 65535 for v in values):

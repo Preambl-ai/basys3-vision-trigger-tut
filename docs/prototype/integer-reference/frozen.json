@@ -1,0 +1,889 @@
+{
+  "schema": 1,
+  "frozen_at_utc": "2026-12-08T23:27:12.289486+00:00",
+  "protocol": {
+    "schema": 1,
+    "declared_date": "2026-12-08",
+    "preferred_model": "docs/prototype/learned-comparison/preferred-model.json",
+    "learned_freeze": "docs/prototype/learned-comparison/frozen.json",
+    "baseline_selection": "docs/prototype/charge-baseline/selection.json",
+    "samples_per_pulse": 1001,
+    "baseline_samples": 128,
+    "pre_peak": 10,
+    "end_after_peak": 180,
+    "tail_starts": [
+      5,
+      10,
+      15,
+      20,
+      27,
+      40
+    ],
+    "sample_bit_candidates": [
+      12,
+      14,
+      16
+    ],
+    "coefficient_bit_candidates": [
+      8,
+      12,
+      16,
+      20
+    ],
+    "input_range_rule": "R is the smallest power of two at least twice the maximum absolute finite TRAINING sample; supported stored-unit interval [-R,R), with post-rounding representability also required. R is not an ADC calibration.",
+    "input_rounding": "IEEE nearest, ties to even after multiplication by a power-of-two scale; out-of-range/nonfinite/rounding-overflow rows reject, never silently wrap or saturate into a valid prediction",
+    "integer_baseline": "c_i = 128*q_i - sum(q_0..q_127); retain exact mean-baseline fraction without a rounding division",
+    "peak_policy": "first maximum quantized sample; reject total-window start before baseline region, end beyond the 1001-sample frame, or nonpositive total charge",
+    "bank_order": [
+      "learned_primary",
+      "learned_budget",
+      "charge_primary",
+      "charge_budget"
+    ],
+    "coefficient_rule": "For each nine-coefficient bank, use positive scale (2^(bits-1)-1)/max(abs(coefficients)); nearest ties-even; all-zero bank uses scale one. No threshold refitting.",
+    "decision": "sum(a_i*n_i) >= 0 predicts neutron=0; otherwise gamma=1; invalid row predicts -1",
+    "max_accumulator_bits": 64,
+    "algebra_margin_absolute_tolerance": 1e-10,
+    "algebra_margin_relative_tolerance": 1e-10,
+    "validation_gates_all_four_banks": {
+      "maximum_balanced_accuracy_loss": 0.002,
+      "maximum_gamma_fpr_increase": 0.001,
+      "minimum_prediction_agreement": 0.995,
+      "maximum_additional_rejections": 0
+    },
+    "selection": "Eligible only if all four banks pass every validation gate and theoretical supported-range accumulator bounds fit signed 64-bit. Minimize nominal 1001*sample_bits+36*coefficient_bits; tie by sample bits then coefficient bits. Freeze before test. If none pass, report failure without selecting from test.",
+    "packet": "PIQ1 version 1: little-endian header <4sBBBBhHI32s, four records <B9i in fixed bank order, CRC32 of header+records as trailing uint32; 32-byte source-model digest. Gate/schema compatibility is fixed by version 1. CRC is integrity, not authentication.",
+    "scope": "Software numerical reference and verification stimuli only. No retraining, RTL, live acquisition, FPGA speed, power or customer-value claim. Test is the same reused 421-event benchmark."
+  },
+  "source_hashes": {
+    "preferred_model": "2e6d55ae91cbae0fc80df68b4a3526ef9cf682d57966096c19c04d7619ccc33a",
+    "learned_freeze": "6c0217d008c37729d9a262d1eb06fce05aec06195d22f2f4726896b2dc6fc61b",
+    "baseline_selection": "5966cde6c01bb0f075e7b01929fbfca8acf4947903a1854e1b888210c4fb66e9",
+    "protocol": "abf563ff8f260f4af847a6b5f4b28d356fecbaf0b0561fb41b9625975d2f1e8b"
+  },
+  "manifest_sha256": "a1c21a83db4c70e2b949f47cf4a66dba935b55574a3e33b364b7183032d1b2ce",
+  "implementation_sha256": {
+    "folded.py": "8203f07fc554c280df0ac297cbbd84e0fb0d8408b237ea511a9cc270ad539769",
+    "integer_input.py": "99b8892896ae9f4f678777f44208a613410649b0f584b8d25ad173402a82e8be",
+    "integer_parameters.py": "1419afbab72dd2448163986a1269451712bb2a96c4de6e4ac881f351a6e61d91",
+    "integer_core.py": "5dff24e1687ddf87ac85da7830250ddcfec264d010649e7a8f7b81b6a6e08aa2",
+    "integer_select.py": "ba2558c3208a34b7af00c4f3678baf491ea62a36b2509a0054b0bff047357eb6",
+    "charge.py": "42ae3c3c64a8ba33c0948c7142cf80740e19f2fec675ea15e9a4c83da70bb4fc",
+    "features.py": "88562f5b1311ccd00bc2419e40c55f2095daf4eef455d03e2e188d9ac5291a9a",
+    "models.py": "ed530bf45f997aedafba805f9037556d59aa4068aae2f0c072970d460c851cbc",
+    "splits.py": "b36b96e56bff4136b1426782d7dacb335369a6f05b445688d4e495c3c0355885"
+  },
+  "source_commit": "09c5b2b0b301dc8b1743414bf9921ca9d18d2c77",
+  "environment": {
+    "python": "3.14.0",
+    "numpy": "2.5.5"
+  },
+  "training_range_exponent": 11,
+  "training_max_absolute_sample": 1006.65,
+  "supported_nominal_range": [
+    -2048.0,
+    2048.0
+  ],
+  "float_folded_banks": {
+    "learned_primary": [
+      4.804316535043777,
+      5.454037642345621,
+      6.7604949438983875,
+      7.341698065455036,
+      13.831453794051287,
+      14.066769377154472,
+      10.6808668030483,
+      -26.656130489802848,
+      -16.677997585873094
+    ],
+    "learned_budget": [
+      4.804316535043777,
+      5.454037642345621,
+      6.7604949438983875,
+      7.341698065455036,
+      13.831453794051287,
+      14.066769377154472,
+      10.6808668030483,
+      -26.656130489802848,
+      -21.186014862334254
+    ],
+    "charge_primary": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.24366051091812316
+    ],
+    "charge_budget": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.34132278081707607
+    ]
+  },
+  "algebra_checks": {
+    "train": {
+      "learned_primary": {
+        "max_absolute_normalized_margin_error": 5.773159728050814e-15,
+        "boundary_rows": 1,
+        "boundary_prediction_changes": 0,
+        "nonboundary_prediction_changes": 0
+      },
+      "learned_budget": {
+        "max_absolute_normalized_margin_error": 7.549516567451064e-15,
+        "boundary_rows": 0,
+        "boundary_prediction_changes": 0,
+        "nonboundary_prediction_changes": 0
+      },
+      "charge_primary": {
+        "max_absolute_normalized_margin_error": 4.163336342344337e-17,
+        "boundary_rows": 1,
+        "boundary_prediction_changes": 1,
+        "nonboundary_prediction_changes": 0
+      },
+      "charge_budget": {
+        "max_absolute_normalized_margin_error": 5.551115123125783e-17,
+        "boundary_rows": 0,
+        "boundary_prediction_changes": 0,
+        "nonboundary_prediction_changes": 0
+      }
+    },
+    "validation": {
+      "learned_primary": {
+        "max_absolute_normalized_margin_error": 6.217248937900877e-15,
+        "boundary_rows": 0,
+        "boundary_prediction_changes": 0,
+        "nonboundary_prediction_changes": 0
+      },
+      "learned_budget": {
+        "max_absolute_normalized_margin_error": 7.549516567451064e-15,
+        "boundary_rows": 1,
+        "boundary_prediction_changes": 0,
+        "nonboundary_prediction_changes": 0
+      },
+      "charge_primary": {
+        "max_absolute_normalized_margin_error": 5.551115123125783e-17,
+        "boundary_rows": 0,
+        "boundary_prediction_changes": 0,
+        "nonboundary_prediction_changes": 0
+      },
+      "charge_budget": {
+        "max_absolute_normalized_margin_error": 5.551115123125783e-17,
+        "boundary_rows": 1,
+        "boundary_prediction_changes": 0,
+        "nonboundary_prediction_changes": 0
+      }
+    }
+  },
+  "selected": {
+    "format": {
+      "sample_bits": 16,
+      "fractional_bits": 4
+    },
+    "coefficient_bits": 12,
+    "nominal_storage_bits": 16448,
+    "banks": {
+      "learned_primary": {
+        "coefficients": [
+          369,
+          419,
+          519,
+          564,
+          1062,
+          1080,
+          820,
+          -2047,
+          -1281
+        ],
+        "coefficient_bits": 12,
+        "scale": 76.79284136094202,
+        "max_absolute_coefficient_error": 0.0032447968516002845,
+        "bounds": {
+          "numerator_abs_bounds": [
+            1476372480,
+            1434430080,
+            1392487680,
+            1350545280,
+            1291825920,
+            1182775680,
+            92273280,
+            8388480,
+            1602199680
+          ],
+          "product_abs_bounds": [
+            544781445120,
+            601026203520,
+            722701105920,
+            761707537920,
+            1371919127040,
+            1277397734400,
+            75664089600,
+            17171218560,
+            2052417790080
+          ],
+          "accumulator_abs_bound": 7424786252160,
+          "required_accumulator_bits": 44,
+          "scope": "Conservative bounds for all supported input codes, not observed-data maxima or RTL utilization."
+        }
+      },
+      "learned_budget": {
+        "coefficients": [
+          369,
+          419,
+          519,
+          564,
+          1062,
+          1080,
+          820,
+          -2047,
+          -1627
+        ],
+        "coefficient_bits": 12,
+        "scale": 76.79284136094202,
+        "max_absolute_coefficient_error": 0.0029584690025039606,
+        "bounds": {
+          "numerator_abs_bounds": [
+            1476372480,
+            1434430080,
+            1392487680,
+            1350545280,
+            1291825920,
+            1182775680,
+            92273280,
+            8388480,
+            1602199680
+          ],
+          "product_abs_bounds": [
+            544781445120,
+            601026203520,
+            722701105920,
+            761707537920,
+            1371919127040,
+            1277397734400,
+            75664089600,
+            17171218560,
+            2606778879360
+          ],
+          "accumulator_abs_bound": 7979147341440,
+          "required_accumulator_bits": 44,
+          "scope": "Conservative bounds for all supported input codes, not observed-data maxima or RTL utilization."
+        }
+      },
+      "charge_primary": {
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          2047,
+          0,
+          0,
+          0,
+          -499
+        ],
+        "coefficient_bits": 12,
+        "scale": 2047.0,
+        "max_absolute_coefficient_error": 0.00011086182247282972,
+        "bounds": {
+          "numerator_abs_bounds": [
+            1476372480,
+            1434430080,
+            1392487680,
+            1350545280,
+            1291825920,
+            1182775680,
+            92273280,
+            8388480,
+            1602199680
+          ],
+          "product_abs_bounds": [
+            0,
+            0,
+            0,
+            0,
+            2644367658240,
+            0,
+            0,
+            0,
+            799497640320
+          ],
+          "accumulator_abs_bound": 3443865298560,
+          "required_accumulator_bits": 43,
+          "scope": "Conservative bounds for all supported input codes, not observed-data maxima or RTL utilization."
+        }
+      },
+      "charge_budget": {
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          2047,
+          0,
+          0,
+          0,
+          -699
+        ],
+        "coefficient_bits": 12,
+        "scale": 2047.0,
+        "max_absolute_coefficient_error": 0.00015254893377886214,
+        "bounds": {
+          "numerator_abs_bounds": [
+            1476372480,
+            1434430080,
+            1392487680,
+            1350545280,
+            1291825920,
+            1182775680,
+            92273280,
+            8388480,
+            1602199680
+          ],
+          "product_abs_bounds": [
+            0,
+            0,
+            0,
+            0,
+            2644367658240,
+            0,
+            0,
+            0,
+            1119937576320
+          ],
+          "accumulator_abs_bound": 3764305234560,
+          "required_accumulator_bits": 43,
+          "scope": "Conservative bounds for all supported input codes, not observed-data maxima or RTL utilization."
+        }
+      }
+    },
+    "development": {
+      "train": {
+        "learned_primary": {
+          "integer": {
+            "count": 3778,
+            "neutron_count": 2487,
+            "gamma_count": 1291,
+            "correct": 3604,
+            "accuracy": 0.9539438856537851,
+            "balanced_accuracy": 0.9469517244901995,
+            "neutron_recall": 0.9690390028146361,
+            "gamma_recall": 0.924864446165763,
+            "gamma_false_positive_rate": 0.07513555383423702,
+            "gamma_fpr_wilson95": [
+              0.06198254444185664,
+              0.09080948849233952
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                2410,
+                77,
+                0
+              ],
+              [
+                97,
+                1194,
+                0
+              ]
+            ]
+          },
+          "floating": {
+            "count": 3778,
+            "neutron_count": 2487,
+            "gamma_count": 1291,
+            "correct": 3606,
+            "accuracy": 0.9544732662784542,
+            "balanced_accuracy": 0.9477263178286968,
+            "neutron_recall": 0.9690390028146361,
+            "gamma_recall": 0.9264136328427576,
+            "gamma_false_positive_rate": 0.07358636715724244,
+            "gamma_fpr_wilson95": [
+              0.060573916264548666,
+              0.08912893538590708
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                2410,
+                77,
+                0
+              ],
+              [
+                95,
+                1196,
+                0
+              ]
+            ]
+          },
+          "prediction_agreement": 0.9984118581259925,
+          "balanced_accuracy_loss": 0.0007745933384972759,
+          "gamma_fpr_increase": 0.0015491866769945795,
+          "additional_rejections": 0
+        },
+        "learned_budget": {
+          "integer": {
+            "count": 3778,
+            "neutron_count": 2487,
+            "gamma_count": 1291,
+            "correct": 1738,
+            "accuracy": 0.46003176283748015,
+            "balanced_accuracy": 0.5861422853524618,
+            "neutron_recall": 0.18777643747486933,
+            "gamma_recall": 0.9845081332300543,
+            "gamma_false_positive_rate": 0.015491866769945779,
+            "gamma_fpr_wilson95": [
+              0.01005072406786293,
+              0.023807829442327975
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                467,
+                2020,
+                0
+              ],
+              [
+                20,
+                1271,
+                0
+              ]
+            ]
+          },
+          "floating": {
+            "count": 3778,
+            "neutron_count": 2487,
+            "gamma_count": 1291,
+            "correct": 1746,
+            "accuracy": 0.4621492853361567,
+            "balanced_accuracy": 0.5879369000755906,
+            "neutron_recall": 0.19059107358262967,
+            "gamma_recall": 0.9852827265685515,
+            "gamma_false_positive_rate": 0.01471727343144849,
+            "gamma_fpr_wilson95": [
+              0.009441886326030454,
+              0.022872076542290246
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                474,
+                2013,
+                0
+              ],
+              [
+                19,
+                1272,
+                0
+              ]
+            ]
+          },
+          "prediction_agreement": 0.9952355743779777,
+          "balanced_accuracy_loss": 0.0017946147231288068,
+          "gamma_fpr_increase": 0.0007745933384972897,
+          "additional_rejections": 0
+        },
+        "charge_primary": {
+          "integer": {
+            "count": 3778,
+            "neutron_count": 2487,
+            "gamma_count": 1291,
+            "correct": 3597,
+            "accuracy": 0.952091053467443,
+            "balanced_accuracy": 0.9436818941065188,
+            "neutron_recall": 0.9702452754322477,
+            "gamma_recall": 0.91711851278079,
+            "gamma_false_positive_rate": 0.08288148721920992,
+            "gamma_fpr_wilson95": [
+              0.06905113343919227,
+              0.09918680591370589
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                2413,
+                74,
+                0
+              ],
+              [
+                107,
+                1184,
+                0
+              ]
+            ]
+          },
+          "floating": {
+            "count": 3778,
+            "neutron_count": 2487,
+            "gamma_count": 1291,
+            "correct": 3599,
+            "accuracy": 0.9526204340921123,
+            "balanced_accuracy": 0.9444564874450162,
+            "neutron_recall": 0.9702452754322477,
+            "gamma_recall": 0.9186676994577847,
+            "gamma_false_positive_rate": 0.08133230054221534,
+            "gamma_fpr_wilson95": [
+              0.06763417213393366,
+              0.09751458593522408
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                2413,
+                74,
+                0
+              ],
+              [
+                105,
+                1186,
+                0
+              ]
+            ]
+          },
+          "prediction_agreement": 0.9984118581259925,
+          "balanced_accuracy_loss": 0.0007745933384973869,
+          "gamma_fpr_increase": 0.0015491866769945795,
+          "additional_rejections": 0
+        },
+        "charge_budget": {
+          "integer": {
+            "count": 3778,
+            "neutron_count": 2487,
+            "gamma_count": 1291,
+            "correct": 1750,
+            "accuracy": 0.46320804658549497,
+            "balanced_accuracy": 0.5896723379855652,
+            "neutron_recall": 0.1901889827100925,
+            "gamma_recall": 0.9891556932610379,
+            "gamma_false_positive_rate": 0.010844306738962044,
+            "gamma_fpr_wilson95": [
+              0.0064706154686565735,
+              0.018120394190313138
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                473,
+                2014,
+                0
+              ],
+              [
+                14,
+                1277,
+                0
+              ]
+            ]
+          },
+          "floating": {
+            "count": 3778,
+            "neutron_count": 2487,
+            "gamma_count": 1291,
+            "correct": 1752,
+            "accuracy": 0.4637374272101641,
+            "balanced_accuracy": 0.5898881776251224,
+            "neutron_recall": 0.19139525532770407,
+            "gamma_recall": 0.9883810999225406,
+            "gamma_false_positive_rate": 0.011618900077459334,
+            "gamma_fpr_wilson95": [
+              0.007053727627761016,
+              0.019081872673078894
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                476,
+                2011,
+                0
+              ],
+              [
+                15,
+                1276,
+                0
+              ]
+            ]
+          },
+          "prediction_agreement": 0.9973530968766543,
+          "balanced_accuracy_loss": 0.00021583963955718044,
+          "gamma_fpr_increase": -0.0007745933384972897,
+          "additional_rejections": 0
+        }
+      },
+      "validation": {
+        "learned_primary": {
+          "integer": {
+            "count": 16802,
+            "neutron_count": 11058,
+            "gamma_count": 5744,
+            "correct": 16041,
+            "accuracy": 0.9547077728841804,
+            "balanced_accuracy": 0.9489835281027714,
+            "neutron_recall": 0.9670826550913366,
+            "gamma_recall": 0.9308844011142061,
+            "gamma_false_positive_rate": 0.06911559888579387,
+            "gamma_fpr_wilson95": [
+              0.06283985284144362,
+              0.07596729146423635
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                10694,
+                364,
+                0
+              ],
+              [
+                397,
+                5347,
+                0
+              ]
+            ]
+          },
+          "floating": {
+            "count": 16802,
+            "neutron_count": 11058,
+            "gamma_count": 5744,
+            "correct": 16049,
+            "accuracy": 0.9551839066777764,
+            "balanced_accuracy": 0.9493034259470576,
+            "neutron_recall": 0.9678965454874299,
+            "gamma_recall": 0.9307103064066853,
+            "gamma_false_positive_rate": 0.06928969359331476,
+            "gamma_fpr_wilson95": [
+              0.06300620413206268,
+              0.07614889688298873
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                10703,
+                355,
+                0
+              ],
+              [
+                398,
+                5346,
+                0
+              ]
+            ]
+          },
+          "prediction_agreement": 0.999285799309606,
+          "balanced_accuracy_loss": 0.00031989784428620993,
+          "gamma_fpr_increase": -0.00017409470752088874,
+          "additional_rejections": 0
+        },
+        "learned_budget": {
+          "integer": {
+            "count": 16802,
+            "neutron_count": 11058,
+            "gamma_count": 5744,
+            "correct": 7806,
+            "accuracy": 0.46458754910129746,
+            "balanced_accuracy": 0.5908094556884415,
+            "neutron_recall": 0.1917164044130946,
+            "gamma_recall": 0.9899025069637883,
+            "gamma_false_positive_rate": 0.0100974930362117,
+            "gamma_fpr_wilson95": [
+              0.007819622275886126,
+              0.013030197552874852
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                2120,
+                8938,
+                0
+              ],
+              [
+                58,
+                5686,
+                0
+              ]
+            ]
+          },
+          "floating": {
+            "count": 16802,
+            "neutron_count": 11058,
+            "gamma_count": 5744,
+            "correct": 7799,
+            "accuracy": 0.46417093203190096,
+            "balanced_accuracy": 0.5905347739772715,
+            "neutron_recall": 0.19099294628323385,
+            "gamma_recall": 0.9900766016713092,
+            "gamma_false_positive_rate": 0.009923398328690807,
+            "gamma_fpr_wilson95": [
+              0.007667604918153589,
+              0.012834258201235946
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                2112,
+                8946,
+                0
+              ],
+              [
+                57,
+                5687,
+                0
+              ]
+            ]
+          },
+          "prediction_agreement": 0.9969646470658255,
+          "balanced_accuracy_loss": -0.0002746817111699551,
+          "gamma_fpr_increase": 0.0001740947075208922,
+          "additional_rejections": 0
+        },
+        "charge_primary": {
+          "integer": {
+            "count": 16802,
+            "neutron_count": 11058,
+            "gamma_count": 5744,
+            "correct": 16019,
+            "accuracy": 0.9533984049517914,
+            "balanced_accuracy": 0.9474449673058389,
+            "neutron_recall": 0.9662687646952433,
+            "gamma_recall": 0.9286211699164345,
+            "gamma_false_positive_rate": 0.07137883008356546,
+            "gamma_fpr_wilson95": [
+              0.06500333766064714,
+              0.0783272438668616
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                10685,
+                373,
+                0
+              ],
+              [
+                410,
+                5334,
+                0
+              ]
+            ]
+          },
+          "floating": {
+            "count": 16802,
+            "neutron_count": 11058,
+            "gamma_count": 5744,
+            "correct": 16026,
+            "accuracy": 0.953815022021188,
+            "balanced_accuracy": 0.9477196490170088,
+            "neutron_recall": 0.966992222825104,
+            "gamma_recall": 0.9284470752089137,
+            "gamma_false_positive_rate": 0.07155292479108635,
+            "gamma_fpr_wilson95": [
+              0.06516984074557573,
+              0.07850869749130444
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                10693,
+                365,
+                0
+              ],
+              [
+                411,
+                5333,
+                0
+              ]
+            ]
+          },
+          "prediction_agreement": 0.9987501487918105,
+          "balanced_accuracy_loss": 0.0002746817111698441,
+          "gamma_fpr_increase": -0.00017409470752088874,
+          "additional_rejections": 0
+        },
+        "charge_budget": {
+          "integer": {
+            "count": 16802,
+            "neutron_count": 11058,
+            "gamma_count": 5744,
+            "correct": 7815,
+            "accuracy": 0.465123199619093,
+            "balanced_accuracy": 0.5913000633277764,
+            "neutron_recall": 0.19234943027672274,
+            "gamma_recall": 0.9902506963788301,
+            "gamma_false_positive_rate": 0.009749303621169917,
+            "gamma_fpr_wilson95": [
+              0.007515783763376639,
+              0.012638122646641457
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                2127,
+                8931,
+                0
+              ],
+              [
+                56,
+                5688,
+                0
+              ]
+            ]
+          },
+          "floating": {
+            "count": 16802,
+            "neutron_count": 11058,
+            "gamma_count": 5744,
+            "correct": 7839,
+            "accuracy": 0.46655160099988097,
+            "balanced_accuracy": 0.5923434193019234,
+            "neutron_recall": 0.19461023693253754,
+            "gamma_recall": 0.9900766016713092,
+            "gamma_false_positive_rate": 0.009923398328690807,
+            "gamma_fpr_wilson95": [
+              0.007667604918153589,
+              0.012834258201235946
+            ],
+            "rejected": 0,
+            "confusion_rows_neutron_gamma_cols_neutron_gamma_reject": [
+              [
+                2152,
+                8906,
+                0
+              ],
+              [
+                57,
+                5687,
+                0
+              ]
+            ]
+          },
+          "prediction_agreement": 0.997024163790025,
+          "balanced_accuracy_loss": 0.0010433559741469534,
+          "gamma_fpr_increase": -0.00017409470752089047,
+          "additional_rejections": 0
+        }
+      }
+    },
+    "required_shared_accumulator_bits": 44,
+    "eligible": true
+  },
+  "oracle_checks": {
+    "train": {
+      "rows": 3778,
+      "banks": 4,
+      "exact_margin_and_label_match": true
+    },
+    "validation": {
+      "rows": 16802,
+      "banks": 4,
+      "exact_margin_and_label_match": true
+    }
+  },
+  "parameter_packet_sha256": "d07dd1678d9455ed03a980780cc53e296d98b3383a6ca5074b9d77a34e89851e",
+  "parameter_packet_bytes": 200,
+  "candidate_count": 12,
+  "test_used_for_selection": false
+}

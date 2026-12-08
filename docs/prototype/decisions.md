@@ -25,12 +25,17 @@
 | Neural stability | Three seeds per configuration; all must converge for eligibility; deployment seed fixed at 42 | A new documented development protocol is justified; keep failed attempts |
 | Matched operating-point comparison | Calibrate all methods on validation to <=1% empirical gamma FPR, then report actual test rates | A customer sets a meaningful different operating target; test rates are not guaranteed by calibration |
 | Next numerical prototype | Prove a floating/algebraic reference and integer version of selected linear model alongside conventional processing | Precision or quality/complexity evidence argues against deployment |
+| Integer format, selected December 8 | Signed 16-bit input, four fractional bits; 12-bit coefficients; nine coefficients per bank | A new independent development experiment is justified, not a reaction to test mistakes |
+| Input range | Training-derived R=2048 stored units; nonfinite, out-of-range and rounding-overflow rows reject | A real acquisition interface establishes physical scaling and supported operating range |
+| Arithmetic and bounds | Exact 128-scaled mean subtraction; shared selected-bank bound 44 bits, checked software int64 | Updates need a new proof against actual RTL width; current result is not a device-resource measurement |
+| Parameter image | Fixed-schema PIQ1, four banks, model compatibility digest and CRC32; software codec verified | Real loader/activation protocol and authentication requirements are specified |
+| Next implementation stage | Self-checking RTL subsystem and then full waveform pipeline against 11 frozen stimuli | Simulation, routing and board evidence justify progression |
 
 ## Decisions intentionally still open
 
 - PuBe 2.0 MeV filename labels have been aligned to the supplied parent labels. Independent experimental ground truth, acquisition grouping and signal-strength calibration remain unverified.
 - Fixed sample count and preprocessing; no invented waveform length or physical units.
-- Software candidate is an eight-feature linear head with nine parameters. Numerical precision, supported raw-input ranges and hardware throughput/latency targets remain open.
+- Software/integer candidate is a fixed eight-feature linear decision with nine folded coefficients. Numerical format and stored-unit range are now selected; physical ADC mapping and hardware throughput/latency targets remain open.
 - Training dependency lock and optional HLS tools after a compatibility check; the audit environment is already locked.
 - Model-update payload layout, protocol version and result score/rejection policy.
 - Customer, acquisition interface, production hardware, pricing and funding requirement.

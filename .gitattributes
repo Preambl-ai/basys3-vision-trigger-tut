@@ -5,3 +5,8 @@
 /pulse/integer-protocol.json text eol=lf
 /docs/prototype/charge-baseline/*.json -text whitespace=cr-at-eol
 /docs/prototype/learned-comparison/*.json -text whitespace=cr-at-eol
+/docs/prototype/integer-reference/*.json -text whitespace=cr-at-eol
+/docs/prototype/integer-reference/vectors/*.json -text whitespace=cr-at-eol
+/docs/prototype/integer-reference/*.bin binary
+/docs/prototype/integer-reference/vectors/*.bin binary
+/docs/prototype/integer-reference/vectors/*.mem text eol=lf

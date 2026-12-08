@@ -1,6 +1,6 @@
 # Current project state
 
-**Updated:** December 5, 2026. Read this before starting a new coding task. Evidence below is historical unless explicitly stated as a new executed check.
+**Updated:** December 8, 2026. Read this before starting a new coding task. Evidence below is historical unless explicitly stated as a new executed check.
 
 ## Active direction
 
@@ -14,7 +14,7 @@ There is no verified paying customer, partner requirement, target price or produ
 - The eraser classifier used nine training images and nine images from a separate recording; the small laptop test returned 9/9. This is not broad generalization evidence.
 - Existing CPU CIFAR-10 results: ResNet8 float32 87.19%, median 0.4826 ms; INT8 86.97%, median 0.1780 ms, under that run's conditions. See `docs/benchmarks/comparison.md`.
 - A ResNet8 MAC/memory subsystem was routed at 100 MHz. The 64-lane option used 64 DSPs and 44.5 of 50 BRAMs; its dot-product schedule was estimated at about 4.95 ms/image. This is not a measured complete-network inference. See `docs/resnet8-fpga-fit.md`.
-- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural pulse-model training and numerical float export are now executed below. Integer export, pulse RTL and parameter-update experiments remain unimplemented.
+- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural training, float export and the integer software reference are executed below. Pulse RTL, board inference and parameter-update experiments remain unimplemented.
 
 ## Documentation and local tooling inspected for this setup
 
@@ -38,7 +38,21 @@ There is no verified paying customer, partner requirement, target price or produ
 
 ## Next task
 
-Build an explicit integer-reference experiment for the already development-selected `logistic_c0.1_seed42` and retain conventional charge comparison as the alternative. First prove any normalization folding/division-free algebra against the floating reference. Define input scaling, supported ranges, rounding, saturation and accumulator bounds; choose precision on development data under a predeclared quality tolerance. Freeze before the benchmark test. Preserve current weights, manifest, baseline and all reported results. No RTL, board speed or business advantage follows automatically from this experiment; no board is needed yet.
+Begin M4 with a self-checking SystemVerilog integer decision core and then the waveform preprocessor, using the frozen PIQ1 image and 11 verification cases. Compare every statistic, status, margin and label with the software oracle before integration. Keep sample/parameter widths, first-maximum ties, invalid-window semantics and rounding fixed. Implement simulation/reset/backpressure and compatible parameter-load behaviour before synthesis or board claims. A statistics-to-decision core is only a subsystem; full waveform classification also needs the buffer, baseline/peak/windows and framing. No new precision/model tuning on test data. The initial RTL simulation work does not require the board.
+
+## Executed M3 integer-reference milestone (December 8)
+
+- Declared [integer contract](integer-contract.md) and protocol before precision selection (`8d05206`). The original preferred weights, operating thresholds, source manifest and all earlier outcomes were preserved; no retraining occurred.
+- Folded normalization and the shared positive charge denominator into nine-coefficient decisions. Maximum development normalized-margin error was below 8e-15; one conventional training boundary changed its floating label, explicitly reported under the 1e-10 boundary policy. No nonboundary folding labels changed.
+- Implemented host input quantization and exact baseline/charge statistics: `c_i = 128*q_i - sum(first 128 q)`, first-maximum peak ties, inclusive windows, explicit invalid/range/charge statuses. No valid prediction can result from silently wrapping or clipping a rejected input.
+- `python -m pulse.integer_select --output runs/pulse-integer-v1` checked all 12 predeclared format pairs on development data only. Nine failed validation gates; signed 16-bit input with 12/16/20-bit coefficients passed. Minimum declared storage cost selected **16-bit samples, four fractional bits, 12-bit coefficients**. Range R=2048 came solely from training max absolute value 1006.65. This is not ADC calibration.
+- Selected banks require 44 shared signed accumulator bits under a conservative entire-supported-code-range proof (43 for conventional banks individually). Checked NumPy int64 arithmetic matched scalar Python-big-integer margins/labels for all 21,001 events across four banks in development plus test; this checks decision arithmetic, not hardware execution.
+- Frozen at `2026-12-08T23:27:12.289486+00:00`, before test evaluation at `2026-12-08T23:29:39.385969+00:00`. Frozen SHA-256: `4c8d54ec7d2036b8c302c729ab8b77ec1210b94e92b1d9911887b1d99bdfd641`.
+- `python -m pulse.evaluate_integer --frozen runs/pulse-integer-v1/frozen.json --parameters runs/pulse-integer-v1/parameters.bin --output runs/pulse-integer-v1-test`: learned primary **408/421**, learned low-FPR bank 195/421, both with **zero changed floating labels**. Conventional primary **406/421 versus float 407/421**; conventional low-FPR bank 196/421 versus float 197/421. Each conventional change was one additional missed neutron; gamma-error counts were unchanged. Zero test rejections. No format was reselected from these observations.
+- Produced a **200-byte PIQ1 parameter image** with version/format/frame/model identity, four ordered coefficient banks and CRC32. Loader tests reject corrupt, incompatible, malformed, out-of-width and unsafe-accumulator images. CRC is not authentication; updates still need proof against the eventual implemented width and a real activation protocol.
+- `python -m pulse.integer_vectors --frozen runs/pulse-integer-v1/frozen.json --parameters runs/pulse-integer-v1/parameters.bin --output runs/pulse-integer-vectors-v1` produced **11 cases**: six training-derived and five synthetic boundary/rejection cases. Prefix-sum statistics matched direct Python sums, margins matched big integers, and signed hex files round-tripped exactly. These are future RTL stimuli, not passing RTL tests.
+- `python -m pytest tests/pulse -q`: **80 passed**. No new dependencies were required; the existing training lock remains usable. No FPGA speed, power, live interface, physical low-energy robustness or customer advantage was measured.
+- [Readable numerical results](integer-reference/README.md) · [All candidate outcomes](integer-reference/candidates.json) · [Parameter image](integer-reference/parameters.bin) · [Vectors](integer-reference/vectors/expected.json) · [Commit work log](integer-reference/WORK_LOG.md).
 
 ## Executed learned-model comparison (December 5)
 

@@ -1,6 +1,6 @@
 # Detector-pulse tools
 
-Tools for public-data auditing, verified splits, conventional charge comparison and a small learned-model comparison. Commands were exercised on Windows with Python 3.14.0. Learned commands below train CPU estimators; none connects to the FPGA.
+Tools for data auditing, verified splits, conventional/learned comparison and integer-reference verification. Commands were exercised on Windows with Python 3.14.0. Learned commands train CPU estimators; integer commands keep those weights fixed. None connects to the FPGA.
 
 ## Setup and run
 
@@ -45,11 +45,29 @@ Use fresh output names for a repeat. Training loads training/validation only and
 
 The complete training lock extends the earlier audit environment without replacing its packages. This small experiment used scikit-learn 1.9.1 and one BLAS thread; it did not require PyTorch. Exported inference uses NumPy only. Raw logits are not calibrated probabilities, and float weights are not yet an integer hardware format. [Measured comparison and all fit attempts](../docs/prototype/learned-comparison/README.md).
 
+## Integer reference and future RTL vectors
+
+The [integer protocol](integer-protocol.json) declares ranges, candidate widths, quality tolerances and stop rules before precision selection. Original weights and thresholds remain frozen. `pulse.folded` removes shared feature divisions algebraically; `integer_input` quantizes host samples and computes exact scaled-baseline charges; `integer_parameters` proves bounds and packs PIQ1; `integer_core` checks bounded arithmetic against a separate big-integer oracle.
+
+```powershell
+.\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -q
+.\.venv-pulse\Scripts\python.exe -m pulse.integer_select --output runs/pulse-integer-repeat
+.\.venv-pulse\Scripts\python.exe -m pulse.evaluate_integer --frozen runs/pulse-integer-repeat/frozen.json --parameters runs/pulse-integer-repeat/parameters.bin --output runs/pulse-integer-repeat-test
+.\.venv-pulse\Scripts\python.exe -m pulse.integer_vectors --frozen runs/pulse-integer-repeat/frozen.json --parameters runs/pulse-integer-repeat/parameters.bin --output runs/pulse-integer-repeat-vectors
+```
+
+The selector loads training/validation matrices only. It derives stored-unit range from training, keeps every candidate, and freezes the selected image and source hashes before test. Evaluation rejects changed inputs, implementation or parameter bytes. Existing completed runs cannot be overwritten. Use a fresh output name to reproduce the experiment; the earlier verified local data/manifest and existing dependency lock are sufficient.
+
+The [selected numerical result](../docs/prototype/integer-reference/README.md) uses 16-bit samples/four fractional bits, 12-bit coefficients and a conservative 44-bit shared bound for the selected banks. All learned test labels were preserved; the conventional reference lost one label per operating point. This is not a new learning gain or hardware speed result.
+
+Vector export reads training data only and emits six training-derived plus five synthetic cases. `.mem` files are strict four-hex-digit signed 16-bit words with LF line endings. `vectors/expected.json` specifies statuses/statistics/margins/labels. `corrupt-crc.bin` is deliberately invalid. These files are software-checked fixtures for future RTL, not evidence of a hardware test.
+
 - Original files: `data/raw/pulse/zenodo-16730902/` (ignored).
 - Generated audit JSON, report and preview: `runs/pulse-audit/` (ignored).
 - Reviewed, committed evidence: [data audit](../docs/prototype/data-audit/README.md).
 - Verified manifest and conventional result: [charge baseline](../docs/prototype/charge-baseline/README.md).
 - Learned comparison, exports and limitations: [small-model results](../docs/prototype/learned-comparison/README.md).
+- Integer formats, bounds, image and future RTL stimuli: [integer reference](../docs/prototype/integer-reference/README.md).
 - Project scope and milestones: [prototype plan](../docs/prototype/README.md).
 
 In VS Code, use **Terminal > Run Task** and choose **Preambl: audit pulse data** or **Preambl: test pulse tools**. These Windows tasks use the local isolated interpreter. The editor's test configuration covers the new pulse tools; legacy ML checks remain documented separately.

@@ -4,7 +4,7 @@ A Preambl prototype for running a small camera classifier on a Basys 3 FPGA. The
 
 ## Next prototype: detector signals
 
-The active track is a small, updateable detector-pulse classifier on the same board. The public-data audit, conventional software baseline and first learned-model comparison are complete; integer arithmetic, FPGA execution and parameter updates are next. No detector classifier has been demonstrated on the FPGA. The earlier vision results below remain a separate experiment.
+The active track is a small, updateable detector-pulse classifier on the same board. The public-data audit, conventional baseline, learned-model comparison and integer software reference are complete; RTL simulation, FPGA execution and parameter updates are next. No detector classifier has been demonstrated on the FPGA. The earlier vision results below remain a separate experiment.
 
 [Prototype architecture, stack and milestones](docs/prototype/README.md) · [Current state](docs/prototype/CURRENT_STATE.md) · [Continue in Codex](docs/prototype/CODEX_HANDOFF.md)
 
@@ -12,7 +12,9 @@ The active track is a small, updateable detector-pulse classifier on the same bo
 
 **Conventional pulse baseline:** charge comparison correctly classified **407/421 held-out test pulses (96.67%; balanced accuracy 96.14%)** in the PuBe 2.0 MeV group. Gates were selected on validation data after fitting thresholds on training data; settings were frozen before testing. Six neutrons were missed and eight gamma events were called neutrons. [Results, split manifest and frozen settings](docs/prototype/charge-baseline/README.md). This is a software reference, not a neural-network or FPGA result.
 
-**First learned comparison:** 15 development fits compared linear classifiers and tiny neural networks. The development-selected **nine-parameter linear model scored 408/421 (96.91%)** on the reused test benchmark; the frozen 8-unit neural candidate scored 405/421 (96.20%). One additional correct event over charge comparison is not a demonstrated substantial advantage. The stricter false-positive experiment shows further trade-offs. [Full results, all attempts, exported weights and golden vectors](docs/prototype/learned-comparison/README.md). All 43 pulse software checks pass; integer and FPGA results remain future work.
+**First learned comparison:** 15 development fits compared linear classifiers and tiny neural networks. The development-selected **nine-parameter linear model scored 408/421 (96.91%)** on the reused test benchmark; the frozen 8-unit neural candidate scored 405/421 (96.20%). One additional correct event over charge comparison is not a demonstrated substantial advantage. The stricter false-positive experiment shows further trade-offs. [Full results, all attempts, exported weights and golden vectors](docs/prototype/learned-comparison/README.md). That milestone had 43 passing checks; current numerical progress is below.
+
+**Integer reference complete:** development-only precision selection chose 16-bit sample codes (four fractional bits), 12-bit coefficients and a conservative 44-bit shared accumulator requirement. Both learned banks preserved all floating test labels; the primary result remains **408/421**. Each conventional bank changed one test decision, reducing its primary result from 407 to **406/421**; precision was not retuned from that result. [Numerical contract, all candidate formats, parameter image and verification vectors](docs/prototype/integer-reference/README.md). The current suite has **80 passing software checks**. FPGA timing, power and live acquisition remain unmeasured.
 
 ## CIFAR-10 benchmark
 

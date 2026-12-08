@@ -20,6 +20,9 @@ def test_word_file_preserves_signed_limits_and_order(tmp_path):
     path.write_text('ffff\n')
     with pytest.raises(ValueError):
         integer_vectors.read_mem(path)
+    path.write_text(' ff \n' * 1001)
+    with pytest.raises(ValueError):
+        integer_vectors.read_mem(path)
 
 
 def test_vector_export_is_training_only_and_checks_scalar_preprocessing(tmp_path,monkeypatch):

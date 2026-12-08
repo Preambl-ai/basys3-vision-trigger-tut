@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "frozen_sha256": "4c8d54ec7d2036b8c302c729ab8b77ec1210b94e92b1d9911887b1d99bdfd641",
+  "parameter_packet_sha256": "d07dd1678d9455ed03a980780cc53e296d98b3383a6ca5074b9d77a34e89851e",
+  "format": {
+    "sample_bits": 16,
+    "fractional_bits": 4
+  },
+  "coefficient_bits": 12,
+  "port_word_bits": 16,
+  "samples_per_case": 1001,
+  "word_encoding": "four hex digits, signed two-complement 16-bit word, sample order, LF newline; narrower codes sign-extended",
+  "status_bits": {
+    "1": "nonfinite host input",
+    "2": "host input/rounding range",
+    "4": "integration window",
+    "8": "nonpositive total charge"
+  },
+  "invalid_window_note": "Clipped reads determine composite flags, but all invalid-row statistics/margins are zero and prediction is -1.",
+  "cases": [
+    {
+      "name": "train_neutron_1291",
+      "origin": {
+        "split": "train",
+        "row": 1291,
+        "source_label": 0
+      },
+      "file": "train_neutron_1291.mem",
+      "file_sha256": "8a8d9f0adbef37f5b5c9d7fb862553547f5a3159482b33597141478fb5ee7f6e",
+      "status": 0,
+      "peak": 212,
+      "statistics": [
+        5402368,
+        4167664,
+        3434720,
+        2996688,
+        2607904,
+        2239888,
+        2135536,
+        417744,
+        9004080
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 1762940880,
+          "prediction": 0
+        },
+        "learned_budget": {
+          "margin": -1352470800,
+          "prediction": 1
+        },
+        "charge_primary": {
+          "margin": 845343568,
+          "prediction": 0
+        },
+        "charge_budget": {
+          "margin": -955472432,
+          "prediction": 1
+        }
+      }
+    },
+    {
+      "name": "train_neutron_1292",
+      "origin": {
+        "split": "train",
+        "row": 1292,
+        "source_label": 0
+      },
+      "file": "train_neutron_1292.mem",
+      "file_sha256": "294f9d64b8cf758594637c18996713d8b66f1125bbfb60965029f60aaec450b9",
+      "status": 0,
+      "peak": 210,
+      "statistics": [
+        4282112,
+        3420016,
+        2895840,
+        2549840,
+        2081824,
+        1497616,
+        1513840,
+        339536,
+        6822320
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 1589385808,
+          "prediction": 0
+        },
+        "learned_budget": {
+          "margin": -771136912,
+          "prediction": 1
+        },
+        "charge_primary": {
+          "margin": 857156048,
+          "prediction": 0
+        },
+        "charge_budget": {
+          "margin": -507307952,
+          "prediction": 1
+        }
+      }
+    },
+    {
+      "name": "train_neutron_1293",
+      "origin": {
+        "split": "train",
+        "row": 1293,
+        "source_label": 0
+      },
+      "file": "train_neutron_1293.mem",
+      "file_sha256": "ca3d282b615308d3544ef577d229db86b0ec1abe2379166dab3ed1f724b60588",
+      "status": 0,
+      "peak": 217,
+      "statistics": [
+        1793280,
+        1360592,
+        1122464,
+        949872,
+        803680,
+        638384,
+        441040,
+        133232,
+        2730384
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 484362864,
+          "prediction": 0
+        },
+        "learned_budget": {
+          "margin": -460350000,
+          "prediction": 1
+        },
+        "charge_primary": {
+          "margin": 282671344,
+          "prediction": 0
+        },
+        "charge_budget": {
+          "margin": -263405456,
+          "prediction": 1
+        }
+      }
+    },
+    {
+      "name": "train_gamma_0",
+      "origin": {
+        "split": "train",
+        "row": 0,
+        "source_label": 1
+      },
+      "file": "train_gamma_0.mem",
+      "file_sha256": "0e7f584eac8c16a8d819e525529da3c1bcd39ec34d2b3116ee04f824ed64fe25",
+      "status": 0,
+      "peak": 226,
+      "statistics": [
+        2107264,
+        1473336,
+        1081072,
+        905896,
+        672528,
+        418184,
+        1569336,
+        275880,
+        4724824
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": -1697597016,
+          "prediction": 1
+        },
+        "learned_budget": {
+          "margin": -3332386120,
+          "prediction": 1
+        },
+        "charge_primary": {
+          "margin": -981022360,
+          "prediction": 1
+        },
+        "charge_budget": {
+          "margin": -1925987160,
+          "prediction": 1
+        }
+      }
+    },
+    {
+      "name": "train_gamma_1",
+      "origin": {
+        "split": "train",
+        "row": 1,
+        "source_label": 1
+      },
+      "file": "train_gamma_1.mem",
+      "file_sha256": "9c46d0049836cddf1a3faa5e5d89b11bc17021e0e7d10c0bda75fcc98acd9a23",
+      "status": 0,
+      "peak": 208,
+      "statistics": [
+        5233344,
+        4140460,
+        3403928,
+        2978692,
+        2526312,
+        2017076,
+        1930028,
+        461060,
+        8626684
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 1562013956,
+          "prediction": 0
+        },
+        "learned_budget": {
+          "margin": -1422818708,
+          "prediction": 1
+        },
+        "charge_primary": {
+          "margin": 866645348,
+          "prediction": 0
+        },
+        "charge_budget": {
+          "margin": -858691452,
+          "prediction": 1
+        }
+      }
+    },
+    {
+      "name": "train_gamma_2",
+      "origin": {
+        "split": "train",
+        "row": 2,
+        "source_label": 1
+      },
+      "file": "train_gamma_2.mem",
+      "file_sha256": "e8ba7c023419238a13c5f9808e80b16c858fc168bf681bd80b27b5bc759fc534",
+      "status": 0,
+      "peak": 219,
+      "statistics": [
+        1704000,
+        1029668,
+        754696,
+        616940,
+        501496,
+        354684,
+        1018532,
+        260204,
+        3581076
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": -1569303956,
+          "prediction": 1
+        },
+        "learned_budget": {
+          "margin": -2808356252,
+          "prediction": 1
+        },
+        "charge_primary": {
+          "margin": -760394612,
+          "prediction": 1
+        },
+        "charge_budget": {
+          "margin": -1476609812,
+          "prediction": 1
+        }
+      }
+    },
+    {
+      "name": "zero_charge",
+      "origin": {
+        "split": "synthetic",
+        "purpose": "reject flat input"
+      },
+      "file": "zero_charge.mem",
+      "file_sha256": "12b91bcb2d21de2f0455ed8100095ad15f15cf1f4b8b41b28e1a1b6f2055d058",
+      "status": 12,
+      "peak": 0,
+      "statistics": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "learned_budget": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "charge_primary": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "charge_budget": {
+          "margin": 0,
+          "prediction": -1
+        }
+      }
+    },
+    {
+      "name": "full_range_step",
+      "origin": {
+        "split": "synthetic",
+        "purpose": "valid supported-range extreme"
+      },
+      "file": "full_range_step.mem",
+      "file_sha256": "ce8cd26ffe5cf951bf0b7d661f1e0681fdbed33b8e777c4b6351bf2e6f9674b0",
+      "status": 0,
+      "peak": 200,
+      "statistics": [
+        1476372480,
+        1434430080,
+        1392487680,
+        1350545280,
+        1291825920,
+        1182775680,
+        8388480,
+        8388480,
+        1518314880
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 3324279127680,
+          "prediction": 0
+        },
+        "learned_budget": {
+          "margin": 2798942179200,
+          "prediction": 0
+        },
+        "charge_primary": {
+          "margin": 1886728533120,
+          "prediction": 0
+        },
+        "charge_budget": {
+          "margin": 1583065557120,
+          "prediction": 0
+        }
+      }
+    },
+    {
+      "name": "late_peak",
+      "origin": {
+        "split": "synthetic",
+        "purpose": "reject truncated integration window"
+      },
+      "file": "late_peak.mem",
+      "file_sha256": "e8058a4fc2831d7ed8ae3b6d8baad5711f26284999abdf87785c5841f95a74f0",
+      "status": 4,
+      "peak": 990,
+      "statistics": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "learned_budget": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "charge_primary": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "charge_budget": {
+          "margin": 0,
+          "prediction": -1
+        }
+      }
+    },
+    {
+      "name": "first_peak_tie",
+      "origin": {
+        "split": "synthetic",
+        "purpose": "first maximum wins; invalid early window"
+      },
+      "file": "first_peak_tie.mem",
+      "file_sha256": "90f76b63c25b020a5d405b84175d954588e0120dd7dad3461e69dd76405a3e83",
+      "status": 12,
+      "peak": 5,
+      "statistics": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "learned_budget": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "charge_primary": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "charge_budget": {
+          "margin": 0,
+          "prediction": -1
+        }
+      }
+    },
+    {
+      "name": "negative_charge",
+      "origin": {
+        "split": "synthetic",
+        "purpose": "reject nonpositive baseline-corrected total"
+      },
+      "file": "negative_charge.mem",
+      "file_sha256": "9ecb01d87fb988fd48f2c2850174c19ef2087641cd7151569cc5990420f0efc4",
+      "status": 8,
+      "peak": 210,
+      "statistics": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "banks": {
+        "learned_primary": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "learned_budget": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "charge_primary": {
+          "margin": 0,
+          "prediction": -1
+        },
+        "charge_budget": {
+          "margin": 0,
+          "prediction": -1
+        }
+      }
+    }
+  ],
+  "expected_image_errors": {
+    "corrupt-crc.bin": "CRC mismatch"
+  },
+  "scope": "Software-generated future RTL stimuli, not a passing RTL or FPGA experiment. Host nonfinite/range rejection is covered by software tests, not representable as an ordinary input-code word."
+}

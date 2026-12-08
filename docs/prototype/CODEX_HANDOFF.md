@@ -27,21 +27,25 @@ Read AGENTS.md, docs/prototype/CURRENT_STATE.md,
 docs/prototype/README.md and docs/prototype/decisions.md first.
 Summarize the current state and name the project guidance you loaded.
 
-The first learned-model comparison is complete. Read
-docs/prototype/learned-comparison/README.md and its preferred-model.json.
-Keep the conventional baseline as the reference alternative. The selected
-linear model improved only one primary test event; do not claim proven benefit.
+The integer-reference milestone is complete. Read
+docs/prototype/integer-reference/README.md, frozen.json and vectors/expected.json.
+The selected learned integer head preserved all test labels; the conventional
+integer alternative changed one label per operating point. Preserve all results.
 
-Implement the M3 integer-reference experiment only. First verify any folded
-normalization/division-free linear decision against the floating reference.
-Specify input ranges, scaling, rounding, saturation and accumulator bounds.
-Declare numerical/quality tolerances before selecting precision on development
-data. Preserve frozen weights, split roles and the reported benchmark results.
-Test boundary cases and golden vectors, freeze the integer candidate before
-test evaluation, and report every regression. Do not reselect a model based
-on the existing test mistakes. Do not start RTL or board programming yet.
+Start M4 with a self-checking SystemVerilog statistics-to-decision subsystem.
+Use the fixed nine-statistic order, signed coefficient banks, selected numerical
+bounds, zero-margin tie and invalid-input semantics. Generate bench inputs from
+the frozen expected statistics and verify every margin and prediction with
+Icarus/Vivado simulation. Check reset, valid/ready stalls and parameter stability.
 
-Deliver a reproducible numerical report with scope and limitations.
+Then implement waveform buffering and the exact baseline/peak/window statistics,
+checking all 11 signed-word fixtures. A MAC-only result is a subsystem, not full
+waveform inference. Validate updates against the implemented accumulator width;
+44 bits are proven for this image, not arbitrary new coefficients.
+
+Do not retune weights, precision or test outcomes. Do not program the board or
+claim timing until complete simulation and subsequent routed checks justify it.
+Deliver reproducible self-checking benches and simple evidence documentation.
 Update CURRENT_STATE.md with commands, results and the next bounded task.
 Preserve the old vision experiment. Explain changes simply.
 Use small meaningful commits when I ask you to commit, rather than one giant change.
@@ -51,7 +55,7 @@ Use small meaningful commits when I ask you to commit, rather than one giant cha
 
 Give one bounded task at a time: its goal, relevant files, constraints, and what counts as complete. Ask for an explanation of the data flow and important design trade-offs. Review the actual diffs and test output rather than relying only on a summary.
 
-The audit, conventional baseline and first small-model comparison have now run. The next milestone is explicit integer arithmetic, followed by RTL only when the numerical contract is understood. Keep these phases separate enough that a quality regression can be located.
+The audit, conventional/learned comparisons and integer reference have run. The next milestone is self-checking RTL simulation, followed by routed timing and actual board measurements. Keep these phases separate enough that a regression can be located.
 
 At the end of each milestone, ask Codex to update the current-state file, note any changed decision, and provide the exact next prompt. That makes subsequent chats less dependent on conversation length.
 
