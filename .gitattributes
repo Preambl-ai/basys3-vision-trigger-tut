@@ -2,5 +2,6 @@
 *.gz binary
 /pulse/*.py text eol=lf
 /pulse/learned-protocol.json text eol=lf
+/pulse/integer-protocol.json text eol=lf
 /docs/prototype/charge-baseline/*.json -text whitespace=cr-at-eol
 /docs/prototype/learned-comparison/*.json -text whitespace=cr-at-eol
