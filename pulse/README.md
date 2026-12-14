@@ -81,3 +81,27 @@ Exact duplicate checks do not detect every related acquisition, shifted waveform
 Data: Haoran Liu et al., *Pulse Shape Discrimination Algorithms: Survey and Benchmark*, companion Zenodo record [10.5281/zenodo.16730902](https://doi.org/10.5281/zenodo.16730902), v2. The deposit and companion README declare MIT licensing. Retain the original source attribution/license when redistributing data. Raw datasets and pretrained models are not committed here.
 
 Author code inspected for reference: [PulseShapeDiscrimination](https://github.com/HaoranLiu507/PulseShapeDiscrimination), revision `194fcedfbf611f1ef6bc830293d06a161b8130e9`. The audit code is Preambl's implementation; it does not reproduce or claim the authors' model scores.
+
+
+## Decision-engine RTL simulation (no board or raw dataset needed)
+
+From the repository root, with the existing pulse environment and Icarus Verilog
+(`iverilog` and `vvp`) on PATH:
+
+```powershell
+.\.venv-pulse\Scripts\python.exe -m pulse.simulate_decision --output build/pulse-decision-next
+.\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -q
+```
+
+Use a new/empty output directory. The runner generates deterministic cases from
+committed M3 evidence, runs three SystemVerilog benches, and checks that three
+intentionally faulty RTL copies fail assertions. Unexpected compile/simulation
+errors or missing completion markers fail the command. `report.json` records
+versions, commands, source/corpus hashes and outcome; `command-*.txt` retain logs.
+Generated cases, compiled simulations and faulty copies remain under ignored
+`build/`; do not use the faulty copies as production hardware.
+
+The published run passed 2,186 arithmetic cases, 19,674 partial sums, protocol
+checks and 92 Python tests. Inputs are **statistics**, not raw waveforms. The
+nine-clock decision latency and ten-clock request interval are functional
+simulation results, not physical FPGA timing. [Simple explanation and evidence](../docs/prototype/decision-engine/README.md).

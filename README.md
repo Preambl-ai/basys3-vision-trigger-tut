@@ -4,7 +4,7 @@ A Preambl prototype for running a small camera classifier on a Basys 3 FPGA. The
 
 ## Next prototype: detector signals
 
-The active track is a small, updateable detector-pulse classifier on the same board. The public-data audit, conventional baseline, learned-model comparison and integer software reference are complete; RTL simulation, FPGA execution and parameter updates are next. No detector classifier has been demonstrated on the FPGA. The earlier vision results below remain a separate experiment.
+The active track is a small, updateable detector-pulse classifier on the same board. The public-data audit, conventional baseline, learned-model comparison and integer software reference are complete. The statistics-to-decision hardware subsystem now passes simulation, including safe coefficient loading. Raw-waveform processing, full integration and board execution remain next. No detector classifier has been demonstrated on the FPGA. The earlier vision results below remain a separate experiment.
 
 [Prototype architecture, stack and milestones](docs/prototype/README.md) · [Current state](docs/prototype/CURRENT_STATE.md) · [Continue in Codex](docs/prototype/CODEX_HANDOFF.md)
 
@@ -15,6 +15,8 @@ The active track is a small, updateable detector-pulse classifier on the same bo
 **First learned comparison:** 15 development fits compared linear classifiers and tiny neural networks. The development-selected **nine-parameter linear model scored 408/421 (96.91%)** on the reused test benchmark; the frozen 8-unit neural candidate scored 405/421 (96.20%). One additional correct event over charge comparison is not a demonstrated substantial advantage. The stricter false-positive experiment shows further trade-offs. [Full results, all attempts, exported weights and golden vectors](docs/prototype/learned-comparison/README.md). That milestone had 43 passing checks; current numerical progress is below.
 
 **Integer reference complete:** development-only precision selection chose 16-bit sample codes (four fractional bits), 12-bit coefficients and a conservative 44-bit shared accumulator requirement. Both learned banks preserved all floating test labels; the primary result remains **408/421**. Each conventional bank changed one test decision, reducing its primary result from 407 to **406/421**; precision was not retuned from that result. [Numerical contract, all candidate formats, parameter image and verification vectors](docs/prototype/integer-reference/README.md). The current suite has **80 passing software checks**. FPGA timing, power and live acquisition remain unmeasured.
+
+**Decision engine simulated (December 14):** the hardware calculation matches **2,186 statistic-level cases and 19,674 intermediate sums**. Coefficient activation checks, reset, result stalls and two 100-request streams pass. Three intentionally faulty variants were caught. Current pulse software suite: **92 passed**. The decision stage takes nine calculation clocks, with a ten-clock minimum request interval; no FPGA frequency, full waveform timing or power has been measured. [Simple explanation, reproducible commands and simulation evidence](docs/prototype/decision-engine/README.md).
 
 ## CIFAR-10 benchmark
 

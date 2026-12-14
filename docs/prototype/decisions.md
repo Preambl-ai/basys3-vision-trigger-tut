@@ -29,7 +29,8 @@
 | Input range | Training-derived R=2048 stored units; nonfinite, out-of-range and rounding-overflow rows reject | A real acquisition interface establishes physical scaling and supported operating range |
 | Arithmetic and bounds | Exact 128-scaled mean subtraction; shared selected-bank bound 44 bits, checked software int64 | Updates need a new proof against actual RTL width; current result is not a device-resource measurement |
 | Parameter image | Fixed-schema PIQ1, four banks, model compatibility digest and CRC32; software codec verified | Real loader/activation protocol and authentication requirements are specified |
-| Next implementation stage | Self-checking RTL subsystem and then full waveform pipeline against 11 frozen stimuli | Simulation, routing and board evidence justify progression |
+| Decision subsystem, simulated December 14 | Sequential nine-step signed MAC; guarded active/staging coefficient registers; functional interval ten clocks | Routing/resource evidence or an acquisition requirement justifies a different schedule |
+| Next implementation stage | Exact waveform buffer/preprocessor against 11 frozen stimuli, then integrate the verified decision core | Full-pipeline simulation precedes routing and board claims |
 
 ## Decisions intentionally still open
 

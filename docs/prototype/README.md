@@ -1,14 +1,14 @@
 # Detector-pulse prototype
 
-**Prepared:** December 1, 2026. **Status:** Proposed implementation plan, not measured detector performance.
+**Prepared:** December 1, 2026. **Status:** M0-M3 software and the first M4 RTL subsystem are verified below; full detector hardware performance remains unmeasured.
 
-**Executed starting point:** the isolated audit environment and first data audit are complete. Read the [actual findings](data-audit/README.md) and [reproduction commands](../../pulse/README.md). Hardware and model updates below remain proposed.
+**Executed starting point:** the isolated audit environment and first data audit are complete. Read the [actual findings](data-audit/README.md) and [reproduction commands](../../pulse/README.md). Full hardware integration and system-level model updates below remain proposed.
 
 **Conventional software baseline complete:** [verified split manifest, frozen settings and test results](charge-baseline/README.md). Charge comparison achieved 407/421 correct on the supplied PuBe 2.0 MeV test split. The milestone table below remains the overall plan; FPGA inference is not implemented.
 
 **First learned comparison complete (December 5):** [all 15 development fits, frozen models and test outcomes](learned-comparison/README.md). The preferred nine-parameter linear classifier achieved 408/421; the reported neural candidate achieved 405/421. This is a small software comparison, not proof that learned processing is necessary or superior across operating points. The numerical milestone below extends it without retraining.
 
-**M3 integer reference complete (December 8):** [numerical contract, results and future RTL vectors](integer-reference/README.md). The selected learned integer model preserved all floating test labels. The conventional integer alternative changed one label per operating point, which remains reported. Next is self-checking RTL simulation; no classifier has run on the FPGA.
+**M3 integer reference complete (December 8):** [numerical contract, results and future RTL vectors](integer-reference/README.md). The selected learned integer model preserved all floating test labels. The conventional integer alternative changed one label per operating point, which remains reported. The statistics-to-decision subsystem now passes simulation below; no classifier has run on the FPGA.
 
 [Current state](CURRENT_STATE.md) · [Decisions](decisions.md) · [Codex handoff](CODEX_HANDOFF.md)
 
@@ -152,6 +152,6 @@ A rough planning allowance is several weeks for M0-M6, with the largest unknowns
 
 ## Current next coding task
 
-M0-M3 are complete for this bounded software experiment. Start M4 with a SystemVerilog weighted-decision subsystem, then the raw-code waveform preprocessor and frame buffering. Use the selected image and signed-word fixtures to verify exact arithmetic, peak ties, composite invalid statuses, parameter compatibility, reset and handshake behaviour. A 44-bit accumulator is sufficient under the selected bank proofs; arbitrary new banks must be checked against the width actually implemented. Do not call a precomputed-statistics MAC a complete waveform classifier.
+M0-M3 are complete for this bounded software experiment. The first M4 SystemVerilog weighted-decision subsystem now passes simulation: [results and reproduction](decision-engine/README.md). Continue with the raw-code waveform preprocessor and frame buffering. Use the selected image and signed-word fixtures to verify exact arithmetic, peak ties, composite invalid statuses, parameter compatibility, reset and handshake behaviour. A 44-bit accumulator is sufficient under the selected bank proofs; arbitrary new banks must be checked against the width actually implemented. Do not call a precomputed-statistics MAC a complete waveform classifier.
 
 Only after the complete simulation agrees should Vivado route the design and the board measure it. The current UART is a replay transport, and a 1,001-sample 16-bit frame alone takes about 174 ms at 115200 baud/8N1; separate that from FPGA core-cycle measurements. Live ADC integration and acquisition timing remain later partner-specific work.

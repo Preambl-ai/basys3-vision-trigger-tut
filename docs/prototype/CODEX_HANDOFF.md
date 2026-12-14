@@ -32,13 +32,12 @@ docs/prototype/integer-reference/README.md, frozen.json and vectors/expected.jso
 The selected learned integer head preserved all test labels; the conventional
 integer alternative changed one label per operating point. Preserve all results.
 
-Start M4 with a self-checking SystemVerilog statistics-to-decision subsystem.
-Use the fixed nine-statistic order, signed coefficient banks, selected numerical
-bounds, zero-margin tie and invalid-input semantics. Generate bench inputs from
-the frozen expected statistics and verify every margin and prediction with
-Icarus/Vivado simulation. Check reset, valid/ready stalls and parameter stability.
+The statistics-to-decision subsystem is complete in functional Icarus simulation.
+Read docs/prototype/decision-engine/README.md and the hardware contract.
+Keep all three decision benches and the 92 Python tests passing. The engine
+receives precomputed statistics; this is not yet raw-waveform inference.
 
-Then implement waveform buffering and the exact baseline/peak/window statistics,
+Implement waveform buffering and the exact baseline/peak/window statistics,
 checking all 11 signed-word fixtures. A MAC-only result is a subsystem, not full
 waveform inference. Validate updates against the implemented accumulator width;
 44 bits are proven for this image, not arbitrary new coefficients.
@@ -55,7 +54,7 @@ Use small meaningful commits when I ask you to commit, rather than one giant cha
 
 Give one bounded task at a time: its goal, relevant files, constraints, and what counts as complete. Ask for an explanation of the data flow and important design trade-offs. Review the actual diffs and test output rather than relying only on a summary.
 
-The audit, conventional/learned comparisons and integer reference have run. The next milestone is self-checking RTL simulation, followed by routed timing and actual board measurements. Keep these phases separate enough that a regression can be located.
+The audit, conventional/learned comparisons, integer reference and decision-subsystem RTL simulation have run. Next is the exact waveform preprocessor and integrated simulation, followed by routed timing and actual board measurements. Keep these phases separate enough that a regression can be located.
 
 At the end of each milestone, ask Codex to update the current-state file, note any changed decision, and provide the exact next prompt. That makes subsequent chats less dependent on conversation length.
 

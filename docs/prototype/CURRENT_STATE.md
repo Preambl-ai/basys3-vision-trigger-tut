@@ -1,6 +1,6 @@
 # Current project state
 
-**Updated:** December 8, 2026. Read this before starting a new coding task. Evidence below is historical unless explicitly stated as a new executed check.
+**Updated:** December 14, 2026. Read this before starting a new coding task. Evidence below is historical unless explicitly stated as a new executed check.
 
 ## Active direction
 
@@ -14,7 +14,7 @@ There is no verified paying customer, partner requirement, target price or produ
 - The eraser classifier used nine training images and nine images from a separate recording; the small laptop test returned 9/9. This is not broad generalization evidence.
 - Existing CPU CIFAR-10 results: ResNet8 float32 87.19%, median 0.4826 ms; INT8 86.97%, median 0.1780 ms, under that run's conditions. See `docs/benchmarks/comparison.md`.
 - A ResNet8 MAC/memory subsystem was routed at 100 MHz. The 64-lane option used 64 DSPs and 44.5 of 50 BRAMs; its dot-product schedule was estimated at about 4.95 ms/image. This is not a measured complete-network inference. See `docs/resnet8-fpga-fit.md`.
-- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural training, float export and the integer software reference are executed below. Pulse RTL, board inference and parameter-update experiments remain unimplemented.
+- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural training, float export and the integer software reference are executed below. Statistics-to-decision RTL and coefficient activation are now simulated below. Complete waveform RTL, board inference and end-to-end parameter-update experiments remain unimplemented.
 
 ## Documentation and local tooling inspected for this setup
 
@@ -38,7 +38,18 @@ There is no verified paying customer, partner requirement, target price or produ
 
 ## Next task
 
-Begin M4 with a self-checking SystemVerilog integer decision core and then the waveform preprocessor, using the frozen PIQ1 image and 11 verification cases. Compare every statistic, status, margin and label with the software oracle before integration. Keep sample/parameter widths, first-maximum ties, invalid-window semantics and rounding fixed. Implement simulation/reset/backpressure and compatible parameter-load behaviour before synthesis or board claims. A statistics-to-decision core is only a subsystem; full waveform classification also needs the buffer, baseline/peak/windows and framing. No new precision/model tuning on test data. The initial RTL simulation work does not require the board.
+Continue M4 by implementing the **raw-code waveform buffer and exact statistic extractor**. Use the 11 frozen signed-word fixtures and compare every peak, status bit and all nine statistics against `integer-reference/vectors/expected.json`. Preserve first-maximum ties, exact baseline scaling, inclusive windows and invalid-row zeroing. Then integrate the extractor with the decision engine and compare all four banks end to end. Keep the current decision benches passing. This does not require the board; no new model/precision tuning is authorized by test outcomes. Framing/PIQ1 byte parsing and full system update handling follow integration.
+
+## Executed M4 decision subsystem (December 14)
+
+- Declared [hardware contract](decision-engine-contract.md) in commit `b467e84` before implementation. The engine accepts already-extracted statistics, not waveform samples. M4 as a whole remains incomplete.
+- Implemented signed 32-bit statistics, signed 12-bit coefficients, a signed 44-bit sequential multiply/add path, zero-margin ties, status/tag propagation and defensive malformed-statistic rejection. Nine calculation clocks from request acceptance to result valid; continuous-ready requests accepted every ten clocks in simulation. Neither is a routed frequency or full waveform timing result.
+- Added active/staging coefficient registers, completeness checks and an entire-supported-statistic-range activation proof. Incomplete, out-of-range-index and unsafe updates reject without changing active coefficients. The host remains responsible for PIQ1 CRC/schema/model checks; the RTL is not a packet parser.
+- Executed `.\.venv-pulse\Scripts\python.exe -m pulse.simulate_decision --output build/pulse-decision-v4`. All three benches passed: smoke; **2,186 arithmetic cases with 19,674 exact intermediate sums**; and configuration/reset/stream control. The arithmetic corpus contains all 44 frozen statistic/bank pairs, 2,000 seeded random supported-statistic cases and 142 further synthetic boundary/interface cases.
+- Two streams of 100 ordered requests passed, with continuous readiness and deterministic input/output stalls. Also checked captured-input isolation, held output stability, blocked in-flight configuration, reset cancellation, every missing coefficient position, abort/repair/rollback, coefficient -2048 and a one-count change across the 44-bit bound.
+- Three temporary deliberately faulty variants (unsigned multiply, wrong zero tie, disabled width guard) each caused a bench assertion and nonzero simulator exit. Their failure logs are intentional evidence, not failures of the production RTL.
+- `.\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -q`: **92 passed**. Existing numerical/reference files, learned weights and test outcomes were preserved. No new dependencies, retraining, synthesis, routing or board programming.
+- [Simple report and command logs](decision-engine/README.md) include exact simulator versions, source/corpus hashes and the executed command list. No raw-waveform inference, new accuracy result, FPGA speed/power or customer benefit was demonstrated.
 
 ## Executed M3 integer-reference milestone (December 8)
 

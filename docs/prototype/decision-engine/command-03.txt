@@ -1,0 +1,2 @@
+PASS: signed decision, nine MAC clocks, captured inputs and stalled result
+sim/pulse/decision_smoke_tb.sv:28: $finish called at 276000 (1ps)
