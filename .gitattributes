@@ -10,3 +10,6 @@
 /docs/prototype/integer-reference/*.bin binary
 /docs/prototype/integer-reference/vectors/*.bin binary
 /docs/prototype/integer-reference/vectors/*.mem text eol=lf
+/rtl/pulse/*.sv text eol=lf
+/sim/pulse/*.sv text eol=lf
+/sim/pulse/*.svh text eol=lf
