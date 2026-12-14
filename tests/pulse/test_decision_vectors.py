@@ -28,6 +28,14 @@ def test_scalar_policy_and_unsafe_bank():
         oracle([0]*8+[1],[-2048]*9,0,bounds)
 
 
+def test_one_coefficient_count_crosses_44_bit_guard():
+    bounds = statistic_bounds(InputFormat(16,4))
+    safe = [2047,2047,2037]+[0]*6
+    assert oracle(bounds,safe,0,bounds)['margin'] == 8794910244480
+    with pytest.raises(ValueError,match='Unsafe'):
+        oracle(bounds,[2047,2047,2038]+[0]*6,0,bounds)
+
+
 def test_hex_encoding_roundtrip_and_identity(tmp_path):
     metadata = export(tmp_path,random_count=2)
     raw = (tmp_path/'cases.mem').read_bytes()

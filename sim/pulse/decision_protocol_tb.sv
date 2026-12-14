@@ -79,6 +79,16 @@ module decision_protocol_tb;
         launch(0,1); expect_margin(5,0);
         command(3,0,0,0); command(1,0,0,1); command(2,0,0,1);
 
+        // Every missing-word position must prevent activation.
+        for (integer missing=0;missing<9;missing=missing+1) begin
+            command(0,0,0,0);
+            for (integer i=0;i<9;i=i+1)
+                if (i!=missing) command(1,i,coefficients[i],0);
+            command(2,0,0,1);
+            launch(0,32'h100+missing); expect_margin(5,0);
+            command(1,missing,coefficients[missing],0); command(2,0,0,0);
+        end
+
         // Unsafe full-bank proof must reject, including abs(-2048).
         fill_staging(-2048); command(2,0,0,1);
         launch(0,2); expect_margin(5,0);
@@ -89,6 +99,16 @@ module decision_protocol_tb;
         load_bank(); launch(0,4); expect_margin(5,0);
         // Positive extreme also unsafe, so this isn't just a signed-min check.
         fill_staging(2047); command(2,0,0,1); command(3,0,0,0);
+
+        // Cross the width boundary by one coefficient count, then repair it.
+        fill_staging(0);
+        command(1,0,2047,0); command(1,1,2047,0); command(1,2,2038,0);
+        command(2,0,0,1);
+        command(1,2,2037,0); command(2,0,0,0);
+        values[0]=1476372480; values[1]=1434430080; values[2]=1392487680;
+        launch(0,32'h200); expect_margin(44'sd8794910244480,0);
+        values[0]=0; values[1]=0; values[2]=0;
+        load_bank();
 
         // Held configuration during work and result stall transfers only after
         // delivery. The old bank handles the entire in-flight request.

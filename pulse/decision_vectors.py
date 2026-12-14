@@ -80,6 +80,10 @@ def build_cases(reference=REFERENCE, random_count=2000):
     add('negative_2048', [0]*7+[bounds[7],1], [0]*7+[-2048,0])
     add('negative_times_negative', [0]*7+[-bounds[7],1], [0]*7+[-2048,0])
     add('exact_cancellation', [10,-10]+[0]*6+[1], [2047,2047]+[0]*7)
+    # A bank just below the actual 44-bit guard, not merely the selected banks.
+    edge = [2047,2047,2037]+[0]*6
+    add('near_accumulator_limit_positive', bounds, edge)
+    add('near_accumulator_limit_negative', bounds, [-x for x in edge])
     ordinary = image['banks'][BANKS[0]]['coefficients']
     for status in range(1,16):
         add(f'upstream_status_{status}', [0]*9, ordinary, status)
