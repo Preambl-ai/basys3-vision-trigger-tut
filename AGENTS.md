@@ -11,7 +11,7 @@ Read the relevant source files before editing. The repository contains an earlie
 
 ## Active objective
 
-Investigate a small, updateable detector-pulse classifier on Basys 3. Data auditing, verified splits, conventional/learned comparisons and the integer software reference are complete; read current state before repeating them. The statistics-to-decision RTL now passes self-checking simulation. Next is exact waveform preprocessing and integrated simulation against the frozen numerical contract and vectors. Do not assume a neural network or FPGA improves a customer's workflow until measured against an appropriate alternative. Weak-signal classification is the first application hypothesis; pile-up recovery, other instruments and new hardware are later decisions.
+Investigate a small, updateable detector-pulse classifier on Basys 3. Data auditing, verified splits, conventional/learned comparisons and the integer software reference are complete; read current state before repeating them. The connected raw-code waveform-to-decision RTL now passes self-checking simulation. Next is a constrained full-pipeline Basys 3 build with synthesis/resource and routed timing reports, then transport integration before board claims. Do not assume a neural network or FPGA improves a customer's workflow until measured against an appropriate alternative. Weak-signal classification is the first application hypothesis; pile-up recovery, other instruments and new hardware are later decisions.
 
 ## Evidence and data
 
@@ -27,11 +27,11 @@ Investigate a small, updateable detector-pulse classifier on Basys 3. Data audit
 ## Implementation
 
 - Reuse working UART/build components when appropriate; preserve earlier vision demos.
-- Pulse acquisition/audit code lives under `pulse/`, with checks in `tests/pulse/`. The statistics-to-decision subsystem is implemented under `rtl/pulse/`, with passing benches under `sim/pulse/`. Raw-waveform preprocessing remains next.
+- Pulse acquisition/audit code lives under `pulse/`, with checks in `tests/pulse/`. The statistics-to-decision subsystem is implemented under `rtl/pulse/`, with passing benches under `sim/pulse/`. Exact waveform preprocessing and its decision integration now pass simulation; see `docs/prototype/waveform-pipeline/README.md`.
 - Use an explicit integer reference for hardware numerics, including scaling, rounding, saturation and accumulator bounds.
 - Measure FPGA core cycles separately from serial transfer and host processing. Recorded replay is not live sensor-to-result timing.
 - Parameter changes must not affect an in-flight pulse. Prefer stop/load/verify/activate initially, with host-retained rollback, if dual banks do not fit.
-- Integer schema and vectors: `docs/prototype/integer-reference/`. Signed 16-bit input words, 12-bit coefficients, selected-bank shared bound 44 bits. That width is proven for this image, not every future update; validate new parameters against the implemented width. Statistics-to-decision RTL simulation has passed; read `docs/prototype/decision-engine/README.md`. No complete waveform RTL or board run exists.
+- Integer schema and vectors: `docs/prototype/integer-reference/`. Signed 16-bit input words, 12-bit coefficients, selected-bank shared bound 44 bits. That width is proven for this image, not every future update; validate new parameters against the implemented width. Statistics-to-decision RTL simulation has passed; read `docs/prototype/decision-engine/README.md`. The complete fixed-code waveform arithmetic path is simulated; no board run or full transport controller exists.
 
 ## Existing verification commands
 
@@ -55,4 +55,4 @@ Pulse software checks: `.\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -
 - At a milestone, update `CURRENT_STATE.md` with executed commands, results, unresolved limits and the next concrete task. Keep stable rationale in `decisions.md`.
 - Version-pin dependencies after a working environment is resolved. Do not replace the earlier vision environment as a side effect of pulse setup.
 
-Decision RTL checks (no board or raw dataset required): `.\.venv-pulse\Scripts\python.exe -m pulse.simulate_decision --output build/pulse-decision-next`. Choose a new/empty output directory; the runner preserves earlier evidence. This runs three benches and verifies three intentionally faulty variants fail. Current pulse software suite: 92 passing checks. Next implement exact raw-waveform statistics against M3 fixtures, then integrate this verified decision subsystem.
+Decision RTL checks (no board or raw dataset required): `.\.venv-pulse\Scripts\python.exe -m pulse.simulate_decision --output build/pulse-decision-next`. Choose a new/empty output directory; the runner preserves earlier evidence. This runs three benches and verifies three intentionally faulty variants fail. That subsystem milestone had 92 passing software checks. Full waveform checks: `.\.venv-pulse\Scripts\python.exe -m pulse.simulate_waveform --output build/pulse-waveform-next`. Current software suite: 100 passing checks. The runner also reruns the original decision suite. No board/data download needed. Next obtain full-pipeline synthesis/resource and routed timing reports; keep fixed model/numerics and preserve raw-waveform simulation. Serial framing/PIQ1 parsing remain pending.

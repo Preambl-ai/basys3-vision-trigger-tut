@@ -1,0 +1,2 @@
+FATAL: sim/pulse/statistics_tb.sv:58: Statistic mismatch frame=0 statistic=8 got=9005152 expected=9004080
+       Time: 20416000  Scope: statistics_tb.$ivl_for_loop10.$ivl_for_loop13

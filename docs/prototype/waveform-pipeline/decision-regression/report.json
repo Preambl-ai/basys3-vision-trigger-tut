@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "executed_at_utc": "2026-12-14T06:29:24.649076+00:00",
+  "status": "passed",
+  "scope": "Functional statistics-level RTL simulation only; no raw-waveform, routed frequency, board or power result.",
+  "source_sha256": {
+    "rtl/pulse/pulse_decision.sv": "54e1eb2c70bc5a85fe59364b5157c9b03f125d407d565472d73094c20c1d8180",
+    "sim/pulse/decision_driver.svh": "5285fba8df942a0a6519f8dc15dce7d3ad62f7923d378cab7cb9df1fd4ebe690",
+    "sim/pulse/decision_smoke_tb.sv": "534fe463ceaf4b2f4bf2f2c5279143c504ae8bf0965314e4bb75d489bcb104c9",
+    "sim/pulse/decision_arithmetic_tb.sv": "6ac52938413c7b88711bd41634444041a582300a4ba46eadb88c1a210f9c2369",
+    "sim/pulse/decision_protocol_tb.sv": "bed678449f986e47eee0d1d80fda0d677b1895224962f50515cb10c216c6aa71",
+    "pulse/decision_vectors.py": "9a1f77ada31cdf764ca10ad06e3f85299df689885067c5c4920a17aa02a3ca66",
+    "pulse/simulate_decision.py": "02b23b13417f9cb1e7b94fd196a33dccd1f3935d0fce82fc3a0713c36ad9b118",
+    "pulse/integer_input.py": "99b8892896ae9f4f678777f44208a613410649b0f584b8d25ad173402a82e8be",
+    "pulse/integer_parameters.py": "1419afbab72dd2448163986a1269451712bb2a96c4de6e4ac881f351a6e61d91",
+    "docs/prototype/decision-engine-contract.md": "95a2b1b3a3c23aa2060ad1f04d8be212c27de7f2f9afa96aac8891b2a2ab9493"
+  },
+  "commands": [
+    {
+      "command": [
+        "iverilog",
+        "-V"
+      ],
+      "log": "command-00.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "-V"
+      ],
+      "log": "command-01.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "decision_smoke_tb",
+        "-o",
+        "build\\pulse-waveform-v1\\decision-regression\\decision_smoke_tb.vvp",
+        "rtl/pulse/pulse_decision.sv",
+        "sim/pulse/decision_smoke_tb.sv"
+      ],
+      "log": "command-02.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\decision_smoke_tb.vvp"
+      ],
+      "log": "command-03.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "decision_arithmetic_tb",
+        "-o",
+        "build\\pulse-waveform-v1\\decision-regression\\decision_arithmetic_tb.vvp",
+        "rtl/pulse/pulse_decision.sv",
+        "sim/pulse/decision_arithmetic_tb.sv"
+      ],
+      "log": "command-04.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\decision_arithmetic_tb.vvp",
+        "+CASES=build\\pulse-waveform-v1\\decision-regression\\vectors\\cases.mem",
+        "+COUNT=2186"
+      ],
+      "log": "command-05.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "decision_protocol_tb",
+        "-o",
+        "build\\pulse-waveform-v1\\decision-regression\\decision_protocol_tb.vvp",
+        "rtl/pulse/pulse_decision.sv",
+        "sim/pulse/decision_protocol_tb.sv"
+      ],
+      "log": "command-06.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\decision_protocol_tb.vvp"
+      ],
+      "log": "command-07.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "decision_smoke_tb",
+        "-o",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-unsigned_product.vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-unsigned_product.sv",
+        "sim/pulse/decision_smoke_tb.sv"
+      ],
+      "log": "command-08.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-unsigned_product.vvp"
+      ],
+      "log": "command-09.txt",
+      "returncode": 1,
+      "expected_assertion_failure": true
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "decision_arithmetic_tb",
+        "-o",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-wrong_zero_tie.vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-wrong_zero_tie.sv",
+        "sim/pulse/decision_arithmetic_tb.sv"
+      ],
+      "log": "command-10.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-wrong_zero_tie.vvp",
+        "+CASES=build\\pulse-waveform-v1\\decision-regression\\vectors\\cases.mem",
+        "+COUNT=2186"
+      ],
+      "log": "command-11.txt",
+      "returncode": 1,
+      "expected_assertion_failure": true
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "decision_protocol_tb",
+        "-o",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-disabled_width_guard.vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-disabled_width_guard.sv",
+        "sim/pulse/decision_protocol_tb.sv"
+      ],
+      "log": "command-12.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-waveform-v1\\decision-regression\\mutant-disabled_width_guard.vvp"
+      ],
+      "log": "command-13.txt",
+      "returncode": 1,
+      "expected_assertion_failure": true
+    }
+  ],
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)",
+    "vvp": "Icarus Verilog runtime version 12.0 (devel) (s20150603-1539-g2693dd32b)"
+  },
+  "vectors": {
+    "case_count": 2186,
+    "random_count": 2000,
+    "seed": 20261214,
+    "cases_sha256": "7a923ca410da42ce9f2414e65f7def7282169ba71eb7905b824a645112d811a9",
+    "frozen_sha256": "4c8d54ec7d2036b8c302c729ab8b77ec1210b94e92b1d9911887b1d99bdfd641",
+    "parameter_packet_sha256": "d07dd1678d9455ed03a980780cc53e296d98b3383a6ca5074b9d77a34e89851e"
+  },
+  "benches": [
+    {
+      "name": "decision_smoke_tb",
+      "checks": [
+        "PASS: signed decision, nine MAC clocks, captured inputs and stalled result"
+      ]
+    },
+    {
+      "name": "decision_arithmetic_tb",
+      "checks": [
+        "PASS: 2186 decisions, 19674 exact partial sums, latency=9 MAC clocks, input/config stalls and output stability"
+      ]
+    },
+    {
+      "name": "decision_protocol_tb",
+      "checks": [
+        "PASS: 100 ordered requests stalled=0 minimum initiation interval=10 clocks",
+        "PASS: 100 ordered requests stalled=1 minimum initiation interval=10 clocks",
+        "PASS: configuration rejection/repair/abort/rollback, in-flight isolation and reset cancellation"
+      ]
+    }
+  ],
+  "mutation_checks": [
+    {
+      "injected_fault": "unsigned_product",
+      "detected_by": "decision_smoke_tb",
+      "source_sha256": "e19fb8c395aa7c56e6534accac298a64673f74443752c6a6e43d548e4c869e99",
+      "result": "expected assertion failure"
+    },
+    {
+      "injected_fault": "wrong_zero_tie",
+      "detected_by": "decision_arithmetic_tb",
+      "source_sha256": "9eff44a00082273cdf4120730ce679fe8d863100214fbaf6a70c38fbd5a3dfc9",
+      "result": "expected assertion failure"
+    },
+    {
+      "injected_fault": "disabled_width_guard",
+      "detected_by": "decision_protocol_tb",
+      "source_sha256": "0e3bdb2f21a3b099c04af849eef06b5f5289910f707e799b218057e771ed20c9",
+      "result": "expected assertion failure"
+    }
+  ],
+  "schedule": {
+    "request_to_result_valid_clocks": 9,
+    "minimum_initiation_interval_clocks": 10,
+    "basis": "Assertions in arithmetic and continuous-ready protocol simulations; excludes preprocessing and result stalls. Testbench clock is not a device timing result."
+  }
+}

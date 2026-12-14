@@ -24,13 +24,14 @@
 | Learned selection, executed | Prefer the smallest classifier within 0.2 percentage points of best eligible mean validation balanced accuracy; chosen linear C=0.1 | Independent development evidence warrants a new preregistered experiment, not a reaction to test mistakes |
 | Neural stability | Three seeds per configuration; all must converge for eligibility; deployment seed fixed at 42 | A new documented development protocol is justified; keep failed attempts |
 | Matched operating-point comparison | Calibrate all methods on validation to <=1% empirical gamma FPR, then report actual test rates | A customer sets a meaningful different operating target; test rates are not guaranteed by calibration |
-| Next numerical prototype | Prove a floating/algebraic reference and integer version of selected linear model alongside conventional processing | Precision or quality/complexity evidence argues against deployment |
+| Numerical reference, verified | Folded floating and selected integer versions of the linear model alongside conventional processing | Precision or quality/complexity evidence argues against deployment |
 | Integer format, selected December 8 | Signed 16-bit input, four fractional bits; 12-bit coefficients; nine coefficients per bank | A new independent development experiment is justified, not a reaction to test mistakes |
 | Input range | Training-derived R=2048 stored units; nonfinite, out-of-range and rounding-overflow rows reject | A real acquisition interface establishes physical scaling and supported operating range |
 | Arithmetic and bounds | Exact 128-scaled mean subtraction; shared selected-bank bound 44 bits, checked software int64 | Updates need a new proof against actual RTL width; current result is not a device-resource measurement |
 | Parameter image | Fixed-schema PIQ1, four banks, model compatibility digest and CRC32; software codec verified | Real loader/activation protocol and authentication requirements are specified |
 | Decision subsystem, simulated December 14 | Sequential nine-step signed MAC; guarded active/staging coefficient registers; functional interval ten clocks | Routing/resource evidence or an acquisition requirement justifies a different schedule |
-| Next implementation stage | Exact waveform buffer/preprocessor against 11 frozen stimuli, then integrate the verified decision core | Full-pipeline simulation precedes routing and board claims |
+| Waveform path, simulated December 14 | One 1,001-word buffer; synchronous scan; exact signed baseline/window arithmetic; full-transaction configuration lock | Measured acquisition needs justify streaming/overlap and explicit queue/dead-time handling |
+| Next implementation stage | Constrained full-pipeline synthesis/resource and routed timing reports; then framing/controller integration | Device feasibility and transport correctness precede board claims |
 
 ## Decisions intentionally still open
 

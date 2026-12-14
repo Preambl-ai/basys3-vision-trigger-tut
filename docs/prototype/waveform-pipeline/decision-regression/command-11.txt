@@ -1,0 +1,2 @@
+FATAL: sim/pulse/decision_arithmetic_tb.sv:37: Decision mismatch case=125
+       Time: 31486000  Scope: decision_arithmetic_tb.$ivl_for_loop7

@@ -14,7 +14,7 @@ There is no verified paying customer, partner requirement, target price or produ
 - The eraser classifier used nine training images and nine images from a separate recording; the small laptop test returned 9/9. This is not broad generalization evidence.
 - Existing CPU CIFAR-10 results: ResNet8 float32 87.19%, median 0.4826 ms; INT8 86.97%, median 0.1780 ms, under that run's conditions. See `docs/benchmarks/comparison.md`.
 - A ResNet8 MAC/memory subsystem was routed at 100 MHz. The 64-lane option used 64 DSPs and 44.5 of 50 BRAMs; its dot-product schedule was estimated at about 4.95 ms/image. This is not a measured complete-network inference. See `docs/resnet8-fpga-fit.md`.
-- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural training, float export and the integer software reference are executed below. Statistics-to-decision RTL and coefficient activation are now simulated below. Complete waveform RTL, board inference and end-to-end parameter-update experiments remain unimplemented.
+- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural training, float export and the integer software reference are executed below. Statistics-to-decision RTL and coefficient activation are now simulated below. The connected fixed-code waveform arithmetic path is now simulated below. Board inference, transport framing and full packet-update integration remain unimplemented.
 
 ## Documentation and local tooling inspected for this setup
 
@@ -38,7 +38,20 @@ There is no verified paying customer, partner requirement, target price or produ
 
 ## Next task
 
-Continue M4 by implementing the **raw-code waveform buffer and exact statistic extractor**. Use the 11 frozen signed-word fixtures and compare every peak, status bit and all nine statistics against `integer-reference/vectors/expected.json`. Preserve first-maximum ties, exact baseline scaling, inclusive windows and invalid-row zeroing. Then integrate the extractor with the decision engine and compare all four banks end to end. Keep the current decision benches passing. This does not require the board; no new model/precision tuning is authorized by test outcomes. Framing/PIQ1 byte parsing and full system update handling follow integration.
+Prepare a **constrained full-pipeline Basys 3 build** for `pulse_classifier` and obtain synthesis/resource and routed timing reports before making physical frequency or fit claims. Include the frame buffer, statistic extractor, decision and guarded configuration logic; do not report an optimized-away constant-input design as the full pipeline. Keep the 100 Python tests and `pulse.simulate_waveform` passing. No new model/precision/threshold tuning. After device feasibility, add replay framing, PIQ1 packet/controller checks, recovery and host commands before a physical board demonstration. The arithmetic path is simulated, but M4 transport work and the instrument prototype remain incomplete.
+
+## Executed M4 waveform arithmetic pipeline (December 14)
+
+- Declared [waveform contract](waveform-contract.md) in `706a60e` before implementation. Accept a header and exactly 1,001 signed 16-bit sample codes, already quantized with four fractional bits. No analog interface or floating conversion was added.
+- Added synchronous frame buffering, first-maximum peak tracking, the first-128-sample baseline sum and nine inclusive windows. Correction retains exact `128*raw_sum - nominal_length*baseline_sum`, including clipped-read/nominal-length composite invalid statuses. No changes to M3 numerics or frozen evidence.
+- Connected the extractor to the unchanged decision engine. Lock parameter loading from header acceptance until result delivery; preserve tags/peak metadata. Reset discards partial frames, processing and pending results and requires reconfiguration. No overlapping frames or byte parser.
+- `.\.venv-pulse\Scripts\python.exe -m pulse.simulate_waveform --output build/pulse-waveform-v1`: all three new benches passed. **186 raw frames** comprise 11 frozen fixtures, 47 further boundary/status frames and 128 seeded random waveforms. Direct Python sums agreed with NumPy prefix sums before simulation.
+- Standalone extraction matched **1,674 statistics** and every peak/status/tag; full integration matched **744 raw waveform classifications across all four banks**, including 6,696 internal statistics and every margin/label. The 44 frozen raw-frame/bank combinations all matched.
+- Verified sample gaps, stable stalled outputs, incomplete-frame waiting, no acceptance outside capture, header/config priority, buffer reuse, seven reset boundaries, blocked/resumed updates and 20 repeated always-ready frames.
+- Assertions confirm **1,003 clocks** from final sample to statistic valid and **1,013 clocks** to classification valid. Acquisition precedes those counts; output stalls extend delivery. No device frequency or complete live-event throughput was measured.
+- Four deliberately faulty waveform variants each failed assertions as expected. The original decision suite also passed again, including 2,186 cases, 19,674 partial sums, streams/protocol tests and three earlier injected faults.
+- `.\.venv-pulse\Scripts\python.exe -m pytest tests/pulse -q`: **100 passed**. No dependencies added, training, synthesis, routing or board programming. Existing learned accuracy and conventional integer regressions are unchanged, not new accuracy results.
+- [Simple report, source hashes, command logs and work log](waveform-pipeline/README.md). The word-count interface intentionally waits on a truncated frame until remaining samples or reset; transport-level lengths, CRC/schema/model validation and recovery still require a controller.
 
 ## Executed M4 decision subsystem (December 14)
 

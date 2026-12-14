@@ -1,0 +1,2 @@
+FATAL: sim/pulse/decision_driver.svh:48: Configuration response opcode=2 index=0 expected error=1
+       Time: 2556000  Scope: decision_protocol_tb.command

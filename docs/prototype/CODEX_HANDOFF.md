@@ -32,15 +32,18 @@ docs/prototype/integer-reference/README.md, frozen.json and vectors/expected.jso
 The selected learned integer head preserved all test labels; the conventional
 integer alternative changed one label per operating point. Preserve all results.
 
-The statistics-to-decision subsystem is complete in functional Icarus simulation.
-Read docs/prototype/decision-engine/README.md and the hardware contract.
-Keep all three decision benches and the 92 Python tests passing. The engine
-receives precomputed statistics; this is not yet raw-waveform inference.
+The fixed-code raw waveform arithmetic pipeline now passes functional Icarus
+simulation. Read docs/prototype/waveform-pipeline/README.md, report.json and
+waveform-contract.md. It accepts 1001 signed words, extracts exact statistics
+and classifies with the unchanged decision engine. Keep the 100 Python tests
+and the full pulse.simulate_waveform suite passing.
 
-Implement waveform buffering and the exact baseline/peak/window statistics,
-checking all 11 signed-word fixtures. A MAC-only result is a subsystem, not full
-waveform inference. Validate updates against the implemented accumulator width;
-44 bits are proven for this image, not arbitrary new coefficients.
+Prepare a constrained Basys 3 build for the complete pulse_classifier and
+obtain synthesis/resource and routed timing reports. Include variable,
+observable sample/frame/configuration inputs and results so optimization does
+not remove the claimed workload. Explain any infeasible resource/timing result.
+The testbench clock is not timing closure. Serial framing, PIQ1 byte parsing,
+recovery and host replay remain later tasks before a board demonstration.
 
 Do not retune weights, precision or test outcomes. Do not program the board or
 claim timing until complete simulation and subsequent routed checks justify it.
@@ -54,7 +57,7 @@ Use small meaningful commits when I ask you to commit, rather than one giant cha
 
 Give one bounded task at a time: its goal, relevant files, constraints, and what counts as complete. Ask for an explanation of the data flow and important design trade-offs. Review the actual diffs and test output rather than relying only on a summary.
 
-The audit, conventional/learned comparisons, integer reference and decision-subsystem RTL simulation have run. Next is the exact waveform preprocessor and integrated simulation, followed by routed timing and actual board measurements. Keep these phases separate enough that a regression can be located.
+The audit, conventional/learned comparisons, integer reference and connected waveform-to-decision RTL simulations have run. Next are full-pipeline fit/routed checks and transport integration before actual board measurements. Keep these phases separate enough that a regression can be located.
 
 At the end of each milestone, ask Codex to update the current-state file, note any changed decision, and provide the exact next prompt. That makes subsequent chats less dependent on conversation length.
 

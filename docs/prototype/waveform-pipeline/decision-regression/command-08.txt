@@ -1,0 +1,2 @@
+build\pulse-waveform-v1\decision-regression\mutant-unsigned_product.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+build\pulse-waveform-v1\decision-regression\mutant-unsigned_product.sv:68: sorry: constant selects in always_* processes are not currently supported (all bits will be included).

@@ -105,3 +105,25 @@ The published run passed 2,186 arithmetic cases, 19,674 partial sums, protocol
 checks and 92 Python tests. Inputs are **statistics**, not raw waveforms. The
 nine-clock decision latency and ten-clock request interval are functional
 simulation results, not physical FPGA timing. [Simple explanation and evidence](../docs/prototype/decision-engine/README.md).
+
+
+## Complete raw-code waveform RTL simulation
+
+```powershell
+.\.venv-pulse\Scripts\python.exe -m pulse.simulate_waveform --output build/pulse-waveform-next
+```
+
+Run from the repository root with Icarus Verilog on PATH. Choose a new/empty
+output directory. No board or raw data download is needed: the generator uses
+committed frozen signed-word fixtures and deterministic synthetic/random frames.
+The runner checks independent Python preprocessing, then executes extractor,
+integrated four-bank and lifecycle benches, four waveform fault checks and the
+entire earlier decision suite. Unexpected compile/simulation errors fail the
+command; reports, hashes and raw logs remain under the chosen output folder.
+
+The published run passed 186 raw frames, 744 four-bank classifications and
+100 Python tests. Latency is 1,003 clocks from the final sample to statistics
+and 1,013 to classification valid in simulation. Physical FPGA timing/resources
+are unmeasured. The interface consumes fixed-count digital words; analog
+acquisition and serial framing/packet recovery are not included.
+[Simple report and evidence](../docs/prototype/waveform-pipeline/README.md).

@@ -1,0 +1,2 @@
+FATAL: sim/pulse/statistics_tb.sv:55: Peak/status/tag mismatch frame=3 peak=227 status=0
+       Time: 81676000  Scope: statistics_tb.$ivl_for_loop10

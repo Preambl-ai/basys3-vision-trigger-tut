@@ -1,0 +1,2 @@
+PASS: 186 raw frames, 1674 exact statistics, peak/status/tag, gaps and stalls; last-sample latency=1003 clocks
+sim/pulse/statistics_tb.sv:75: $finish called at 3800886000 (1ps)

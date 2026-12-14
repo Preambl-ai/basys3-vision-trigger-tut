@@ -1,0 +1,2 @@
+FATAL: sim/pulse/decision_smoke_tb.sv:20: Signed smoke calculation failed
+       Time: 236000  Scope: decision_smoke_tb

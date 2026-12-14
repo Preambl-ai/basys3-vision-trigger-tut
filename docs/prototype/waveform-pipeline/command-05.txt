@@ -1,0 +1,2 @@
+PASS: 744 raw waveform classifications across four banks, 6696 integrated statistics, exact peaks/status/margins/labels; last-sample latency=1013 clocks
+sim/pulse/classifier_waveform_tb.sv:72: $finish called at 15210506000 (1ps)
