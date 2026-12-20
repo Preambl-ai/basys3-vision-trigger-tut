@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "source_sha256": {
+    "rtl/pulse/pulse_statistics.sv": "a5398ac8aaeefdf83c4cb2f6074eb779bc0b321267f5db26cf1b089b011c9b5e",
+    "rtl/pulse/pulse_decision.sv": "54e1eb2c70bc5a85fe59364b5157c9b03f125d407d565472d73094c20c1d8180",
+    "rtl/pulse/pulse_classifier.sv": "2f95ac13623d8fe422bc7d78ef19428d0a162568ff2c8c2af7fe08327ce3fa09",
+    "scripts/build_pulse_fit.tcl": "4cb214590cebf1153e74e8403e3180f5d4d4dcc0809dc92fe22a30e98bbc5340"
+  },
+  "tool_version": "2025.2",
+  "part": "xc7a35tcpg236-1",
+  "registered_boundary": false,
+  "target_mhz": 100.0,
+  "period_ns": 10.0,
+  "setup_slack_ns": -8.65,
+  "hold_slack_ns": -0.689,
+  "resources": {
+    "Slice LUTs": {
+      "used": 3305.0,
+      "available": 20800.0,
+      "percent": 15.889423076923077
+    },
+    "Slice Registers": {
+      "used": 1365.0,
+      "available": 41600.0,
+      "percent": 3.28125
+    },
+    "Block RAM Tile": {
+      "used": 0.5,
+      "available": 50.0,
+      "percent": 1.0
+    },
+    "DSPs": {
+      "used": 18.0,
+      "available": 90.0,
+      "percent": 20.0
+    },
+    "BUFGCTRL": {
+      "used": 0.0,
+      "available": 32.0,
+      "percent": 0.0
+    }
+  },
+  "implemented_period_ns": 10.0,
+  "implemented_frequency_mhz": 100.0,
+  "retained": {
+    "block_ram_primitives": 1,
+    "extractor_primitives": 3395,
+    "decision_primitives": 2375,
+    "active_register_primitives": 108,
+    "staging_register_primitives": 108
+  },
+  "route": {
+    "# of logical nets": 8359,
+    "# of nets not needing routing": 3083,
+    "# of internally routed nets": 2913,
+    "# of implicitly routed ports": 170,
+    "# of routable nets": 5276,
+    "# of fully routed nets": 5276,
+    "# of nets with routing errors": 0
+  },
+  "timing_checks": {
+    "no_clock": 0,
+    "constant_clock": 0,
+    "pulse_width_clock": 0,
+    "unconstrained_internal_endpoints": 0,
+    "no_input_delay": 0,
+    "no_output_delay": 0,
+    "multiple_clock": 0,
+    "generated_clocks": 0,
+    "loops": 0,
+    "partial_input_delay": 0,
+    "partial_output_delay": 0,
+    "latch_loops": 0
+  },
+  "pulse_width_slack_ns": 4.5,
+  "physical_fit_passed": true,
+  "registered_core_timing_passed": false,
+  "global_ooc_timing_passed": false,
+  "critical_startpoint": "decision/staging_reg[3][0]/C",
+  "critical_endpoint": "decision/active_reg[2][5]/CE",
+  "scope": "Registered core timing only. Unassigned external OOC port diagnostics are retained; no final board I/O timing, bitstream or physical frequency measurement.",
+  "evidence_sha256": {
+    "metrics.tsv": "16042d895ac119583305ff84bca88c4c63d7908fac048929385dda40b0a681b3",
+    "inputs.json": "b766cc9356fca25acac06eff9b539200200b17d5a2019ef42830409f4d63b325",
+    "clock.xdc": "b83ed0dd16a4f8d841899baff02cfe5272ccd7108f794eb80abae540109c6f41",
+    "primitives.tsv": "5cd8b782d74182c8720c0d1b99f0cc8d96df170bffaade4f6f2f1da004dce65a",
+    "utilization-routed.rpt": "8adf9c4ecba0d20f608ab041da4d3613c7a23bdc48c43c172f77d7cb5c027696",
+    "timing-routed.rpt": "4ffbfc094c46e3355c18840aba53720d3630a45bee9031b7e98008cfdbe08864",
+    "check-timing.rpt": "dca67c9424ce3d739bfb98d5e97a584a5fb0f2f0f1f258503ba1cde4fac080ce",
+    "route-status.rpt": "351d4f338849a9acfd725bb0a4f8e07153b77a7cf5a5a80d7082af6c7ae7d67a",
+    "drc.rpt": "83bd98de1f44657ed1ab340c6c2e753ba4929374e663f42437307868757d523b"
+  }
+}

@@ -1,0 +1,2 @@
+FATAL: sim/pulse/classifier_waveform_tb.sv:36: Frame gap changed protocol state
+       Time: 156000  Scope: classifier_waveform_tb.$ivl_for_loop10.$ivl_for_loop12.$ivl_for_loop13

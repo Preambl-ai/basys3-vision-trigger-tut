@@ -1,0 +1,9 @@
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/amath/Documents/Codex/2026-11-16/files-pasted-by-the-user-real/outputs/basys3-vision-trigger/build/pulse-registered-50/mapped.v" into library work
+INFO: [VRFC 10-311] analyzing module pulse_classifier
+INFO: [VRFC 10-311] analyzing module pulse_decision
+INFO: [VRFC 10-311] analyzing module pulse_fit_top
+INFO: [VRFC 10-311] analyzing module pulse_statistics
+INFO: [VRFC 10-311] analyzing module glbl
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/Users/amath/Documents/Codex/2026-11-16/files-pasted-by-the-user-real/outputs/basys3-vision-trigger/sim/pulse/mapped_classifier_tb.sv" into library work
+INFO: [VRFC 10-311] analyzing module mapped_classifier_tb
+INFO: [VRFC 10-2263] Analyzing SystemVerilog file "C:/AMDDesignTools/2025.2/data/verilog/src/glbl.v" into library work

@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "executed_at_utc": "2026-12-20T22:11:08.189565+00:00",
+  "status": "passed",
+  "scope": "Vendor mapped functional simulation, no SDF delays or device clock-speed claim.",
+  "netlist_sha256": "544886cdac1c0bc6fc573d5ccd0717efeb04dbf9b483a06fa7987da2fe3701f1",
+  "source_sha256": {
+    "sim/pulse/mapped_classifier_tb.sv": "d7a15c5052eadf47b43c217ecb1c96be271abf27625df182e23082be401fe2a6",
+    "pulse/simulate_mapped.py": "c4eec204d61d443ae725857348b8ed0c566dba62b4b1b098cfbf649f38c67c46",
+    "pulse/waveform_vectors.py": "f5e68c11a8c942a4f2cea5c56ad405d2e0f88a99efb41d9ff2982bc70d52d0fb"
+  },
+  "commands": [
+    {
+      "command": [
+        "C:\\AMDDesignTools\\2025.2\\Vivado\\bin\\xvlog.bat",
+        "-sv",
+        "-i",
+        "C:\\Users\\amath\\Documents\\Codex\\2026-11-16\\files-pasted-by-the-user-real\\outputs\\basys3-vision-trigger\\sim\\pulse",
+        "C:\\Users\\amath\\Documents\\Codex\\2026-11-16\\files-pasted-by-the-user-real\\outputs\\basys3-vision-trigger\\build\\pulse-registered-50\\mapped.v",
+        "C:\\Users\\amath\\Documents\\Codex\\2026-11-16\\files-pasted-by-the-user-real\\outputs\\basys3-vision-trigger\\sim\\pulse\\mapped_classifier_tb.sv",
+        "C:\\AMDDesignTools\\2025.2\\Vivado\\data\\verilog\\src\\glbl.v"
+      ],
+      "log": "command-00.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "C:\\AMDDesignTools\\2025.2\\Vivado\\bin\\xelab.bat",
+        "mapped_classifier_tb",
+        "glbl",
+        "-L",
+        "unisims_ver",
+        "-L",
+        "secureip",
+        "-s",
+        "pulse_mapped",
+        "--mt",
+        "4"
+      ],
+      "log": "command-01.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "C:\\AMDDesignTools\\2025.2\\Vivado\\bin\\xsim.bat",
+        "pulse_mapped",
+        "--runall",
+        "--onerror",
+        "quit",
+        "--onfinish",
+        "quit"
+      ],
+      "log": "command-02.txt",
+      "returncode": 0
+    }
+  ],
+  "frozen_frames_sha256": "febb5e8deb76938a4f2a6a0c54e9235d1cb135fa7787ad02a60b72dbaa3814bf",
+  "parameter_packet_sha256": "d07dd1678d9455ed03a980780cc53e296d98b3383a6ca5074b9d77a34e89851e",
+  "checks": [
+    "PASS: 44 mapped waveform classifications, exact margins/labels/peaks/status/tags and 1015-clock harness latency (1013-clock core plus two boundary registers)"
+  ]
+}

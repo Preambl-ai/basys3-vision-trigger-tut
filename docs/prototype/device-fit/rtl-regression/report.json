@@ -1,0 +1,317 @@
+{
+  "schema": 1,
+  "executed_at_utc": "2026-12-20T21:53:50.534655+00:00",
+  "status": "passed",
+  "scope": "Fixed signed-code waveform-to-classification RTL simulation; no serial framing, physical acquisition, synthesis, routing, board or power measurement.",
+  "source_sha256": {
+    "rtl/pulse/pulse_statistics.sv": "a5398ac8aaeefdf83c4cb2f6074eb779bc0b321267f5db26cf1b089b011c9b5e",
+    "rtl/pulse/pulse_decision.sv": "54e1eb2c70bc5a85fe59364b5157c9b03f125d407d565472d73094c20c1d8180",
+    "rtl/pulse/pulse_classifier.sv": "2f95ac13623d8fe422bc7d78ef19428d0a162568ff2c8c2af7fe08327ce3fa09",
+    "sim/pulse/classifier_driver.svh": "c72f1e12c28258594c37acae053d7dd12469afe255468cb82d89d5f2e2fb35f8",
+    "sim/pulse/statistics_tb.sv": "5c02cb28c8a5d12f08d1102f8063c858933476f117bb8875ffabcf737243a7be",
+    "sim/pulse/classifier_waveform_tb.sv": "3c0c3174e98c24af42fb738371e7a02a03156be87ff991eb3d4a32ae11249ec4",
+    "sim/pulse/classifier_protocol_tb.sv": "d36e7108ff6abf3f43e340465e2779c45acfb57c0f978591e2be2c855ad2ed22",
+    "pulse/waveform_vectors.py": "f5e68c11a8c942a4f2cea5c56ad405d2e0f88a99efb41d9ff2982bc70d52d0fb",
+    "pulse/simulate_waveform.py": "f6072d0c03a4e4019b465e40290b77d0e47221ecbd71f5e98242b3c4cd5bd40f",
+    "pulse/simulate_decision.py": "02b23b13417f9cb1e7b94fd196a33dccd1f3935d0fce82fc3a0713c36ad9b118",
+    "pulse/integer_input.py": "99b8892896ae9f4f678777f44208a613410649b0f584b8d25ad173402a82e8be",
+    "pulse/integer_vectors.py": "fb2c704c9aba67243e15cb7baa7aaa2c1d5ec7f77824f5552a57072ea5a546c9",
+    "pulse/integer_parameters.py": "1419afbab72dd2448163986a1269451712bb2a96c4de6e4ac881f351a6e61d91",
+    "docs/prototype/waveform-contract.md": "9eb8125e0e23489af3e1bb614b4c604e1b72e74253a65f2d9e3f88397f931848"
+  },
+  "commands": [
+    {
+      "command": [
+        "iverilog",
+        "-V"
+      ],
+      "log": "command-00.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "-V"
+      ],
+      "log": "command-01.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "statistics_tb",
+        "-o",
+        "build\\pulse-device-regression\\statistics_tb.vvp",
+        "rtl/pulse/pulse_statistics.sv",
+        "rtl/pulse/pulse_decision.sv",
+        "rtl/pulse/pulse_classifier.sv",
+        "sim/pulse/statistics_tb.sv"
+      ],
+      "log": "command-02.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-device-regression\\statistics_tb.vvp",
+        "+FRAMES=build\\pulse-device-regression\\vectors\\frames.mem",
+        "+COUNT=186"
+      ],
+      "log": "command-03.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "classifier_waveform_tb",
+        "-o",
+        "build\\pulse-device-regression\\classifier_waveform_tb.vvp",
+        "rtl/pulse/pulse_statistics.sv",
+        "rtl/pulse/pulse_decision.sv",
+        "rtl/pulse/pulse_classifier.sv",
+        "sim/pulse/classifier_waveform_tb.sv"
+      ],
+      "log": "command-04.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-device-regression\\classifier_waveform_tb.vvp",
+        "+FRAMES=build\\pulse-device-regression\\vectors\\frames.mem",
+        "+COUNT=186",
+        "+BANKS=build\\pulse-device-regression\\vectors\\banks.mem"
+      ],
+      "log": "command-05.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "classifier_protocol_tb",
+        "-o",
+        "build\\pulse-device-regression\\classifier_protocol_tb.vvp",
+        "rtl/pulse/pulse_statistics.sv",
+        "rtl/pulse/pulse_decision.sv",
+        "rtl/pulse/pulse_classifier.sv",
+        "sim/pulse/classifier_protocol_tb.sv"
+      ],
+      "log": "command-06.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-device-regression\\classifier_protocol_tb.vvp"
+      ],
+      "log": "command-07.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "statistics_tb",
+        "-o",
+        "build\\pulse-device-regression\\mutant-last_peak_wins.vvp",
+        "build\\pulse-device-regression\\mutant-last_peak_wins.sv",
+        "rtl/pulse/pulse_decision.sv",
+        "rtl/pulse/pulse_classifier.sv",
+        "sim/pulse/statistics_tb.sv"
+      ],
+      "log": "command-08.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-device-regression\\mutant-last_peak_wins.vvp",
+        "+FRAMES=build\\pulse-device-regression\\vectors\\frames.mem",
+        "+COUNT=186"
+      ],
+      "log": "command-09.txt",
+      "returncode": 1,
+      "expected_assertion_failure": true
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "statistics_tb",
+        "-o",
+        "build\\pulse-device-regression\\mutant-exclusive_window_end.vvp",
+        "build\\pulse-device-regression\\mutant-exclusive_window_end.sv",
+        "rtl/pulse/pulse_decision.sv",
+        "rtl/pulse/pulse_classifier.sv",
+        "sim/pulse/statistics_tb.sv"
+      ],
+      "log": "command-10.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-device-regression\\mutant-exclusive_window_end.vvp",
+        "+FRAMES=build\\pulse-device-regression\\vectors\\frames.mem",
+        "+COUNT=186"
+      ],
+      "log": "command-11.txt",
+      "returncode": 1,
+      "expected_assertion_failure": true
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "statistics_tb",
+        "-o",
+        "build\\pulse-device-regression\\mutant-wrong_nominal_total_length.vvp",
+        "build\\pulse-device-regression\\mutant-wrong_nominal_total_length.sv",
+        "rtl/pulse/pulse_decision.sv",
+        "rtl/pulse/pulse_classifier.sv",
+        "sim/pulse/statistics_tb.sv"
+      ],
+      "log": "command-12.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-device-regression\\mutant-wrong_nominal_total_length.vvp",
+        "+FRAMES=build\\pulse-device-regression\\vectors\\frames.mem",
+        "+COUNT=186"
+      ],
+      "log": "command-13.txt",
+      "returncode": 1,
+      "expected_assertion_failure": true
+    },
+    {
+      "command": [
+        "iverilog",
+        "-g2012",
+        "-Wall",
+        "-I",
+        "sim/pulse",
+        "-s",
+        "classifier_waveform_tb",
+        "-o",
+        "build\\pulse-device-regression\\mutant-unlocked_inflight_update.vvp",
+        "rtl/pulse/pulse_statistics.sv",
+        "rtl/pulse/pulse_decision.sv",
+        "build\\pulse-device-regression\\mutant-unlocked_inflight_update.sv",
+        "sim/pulse/classifier_waveform_tb.sv"
+      ],
+      "log": "command-14.txt",
+      "returncode": 0
+    },
+    {
+      "command": [
+        "vvp",
+        "build\\pulse-device-regression\\mutant-unlocked_inflight_update.vvp",
+        "+FRAMES=build\\pulse-device-regression\\vectors\\frames.mem",
+        "+COUNT=186",
+        "+BANKS=build\\pulse-device-regression\\vectors\\banks.mem"
+      ],
+      "log": "command-15.txt",
+      "returncode": 1,
+      "expected_assertion_failure": true
+    }
+  ],
+  "tools": {
+    "iverilog": "Icarus Verilog version 12.0 (devel) (s20150603-1539-g2693dd32b)",
+    "vvp": "Icarus Verilog runtime version 12.0 (devel) (s20150603-1539-g2693dd32b)"
+  },
+  "vectors": {
+    "frame_count": 186,
+    "random_count": 128,
+    "seed": 2026121401,
+    "words_per_frame": 1021,
+    "frames_sha256": "02b59f8b59ad431d94198c91afc0329c14b74adf20aed2797c0ab20f5d780a8a",
+    "banks_sha256": "c55ec0af3af6ee6481529dc8eedc4a6eff8194a6e649dce20f943ffab971ebaa",
+    "frozen_sha256": "4c8d54ec7d2036b8c302c729ab8b77ec1210b94e92b1d9911887b1d99bdfd641",
+    "parameter_packet_sha256": "d07dd1678d9455ed03a980780cc53e296d98b3383a6ca5074b9d77a34e89851e"
+  },
+  "benches": [
+    {
+      "name": "statistics_tb",
+      "checks": [
+        "PASS: 186 raw frames, 1674 exact statistics, peak/status/tag, gaps and stalls; last-sample latency=1003 clocks"
+      ]
+    },
+    {
+      "name": "classifier_waveform_tb",
+      "checks": [
+        "PASS: 744 raw waveform classifications across four banks, 6696 integrated statistics, exact peaks/status/margins/labels; last-sample latency=1013 clocks"
+      ]
+    },
+    {
+      "name": "classifier_protocol_tb",
+      "checks": [
+        "PASS: unconfigured/header arbitration, truncated frames, seven reset boundaries, buffer reuse, blocked/resumed updates and 20 continuous-ready frames"
+      ]
+    }
+  ],
+  "mutation_checks": [
+    {
+      "injected_fault": "last_peak_wins",
+      "detected_by": "statistics_tb",
+      "source_sha256": "dbc9e7710d520698e4bea86d3cfb2b511fd6a476e3ac68b043eba3b73ee22cdc",
+      "result": "expected assertion failure"
+    },
+    {
+      "injected_fault": "exclusive_window_end",
+      "detected_by": "statistics_tb",
+      "source_sha256": "3a9cfec5e07705698742d1b39a2046aef9b75b854462518c2d4c5dce9350c6cb",
+      "result": "expected assertion failure"
+    },
+    {
+      "injected_fault": "wrong_nominal_total_length",
+      "detected_by": "statistics_tb",
+      "source_sha256": "1f7076fd8b0f3e27c5d160b27e3db29ca65e3c35b166e95dac2a6ef5c38fd17e",
+      "result": "expected assertion failure"
+    },
+    {
+      "injected_fault": "unlocked_inflight_update",
+      "detected_by": "classifier_waveform_tb",
+      "source_sha256": "230ca99ab90a5f2f52e5a077c09c101d31f38375ba795b8f2426702044a38644",
+      "result": "expected assertion failure"
+    }
+  ],
+  "decision_regression": {
+    "status": "passed",
+    "report": "decision-regression/report.json",
+    "sha256": "f895de0155d8534ac475abd72462dd4d5ee28bc64ca33ef590d58026485954af"
+  },
+  "schedule": {
+    "last_sample_to_statistics_valid_clocks": 1003,
+    "last_sample_to_classification_valid_clocks": 1013,
+    "scope": "Asserted in simulation; includes buffered synchronous scan/correction and decision. Sample gaps extend acquisition; output stalls extend delivery. No device frequency established."
+  }
+}

@@ -23,3 +23,14 @@
 /docs/prototype/waveform-pipeline/*.json -text whitespace=cr-at-eol
 /docs/prototype/waveform-pipeline/**/command-*.txt -text whitespace=cr-at-eol,-blank-at-eof
 /docs/prototype/waveform-pipeline/command-*.txt -text whitespace=cr-at-eol,-blank-at-eof
+
+/scripts/build_pulse_fit.tcl text eol=lf
+/docs/prototype/device-build-contract.md text eol=lf
+/docs/prototype/device-fit/**/*.json -text whitespace=cr-at-eol
+/docs/prototype/device-fit/*.json -text whitespace=cr-at-eol
+/docs/prototype/device-fit/**/*.rpt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/prototype/device-fit/**/*.tsv -text whitespace=cr-at-eol
+/docs/prototype/device-fit/**/*.xdc -text whitespace=cr-at-eol
+/docs/prototype/device-fit/**/*.tcl -text whitespace=cr-at-eol
+/docs/prototype/device-fit/**/*.txt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof
+/docs/prototype/device-fit/*.txt -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

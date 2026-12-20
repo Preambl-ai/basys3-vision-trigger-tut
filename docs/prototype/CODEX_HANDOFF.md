@@ -32,18 +32,19 @@ docs/prototype/integer-reference/README.md, frozen.json and vectors/expected.jso
 The selected learned integer head preserved all test labels; the conventional
 integer alternative changed one label per operating point. Preserve all results.
 
-The fixed-code raw waveform arithmetic pipeline now passes functional Icarus
-simulation. Read docs/prototype/waveform-pipeline/README.md, report.json and
-waveform-contract.md. It accepts 1001 signed words, extracts exact statistics
-and classifies with the unchanged decision engine. Keep the 100 Python tests
-and the full pulse.simulate_waveform suite passing.
+The waveform pipeline and device core build are verified. Read
+docs/prototype/device-fit/README.md and summary.json. Highest tested passing
+registered-core target is 47.5 MHz; 50 MHz failed. Proposed initial integration
+clock is 45 MHz. Core fits with margin; no physical board or final I/O timing
+claim. Keep all waveform/decision checks and the 115 Python tests passing.
 
-Prepare a constrained Basys 3 build for the complete pulse_classifier and
-obtain synthesis/resource and routed timing reports. Include variable,
-observable sample/frame/configuration inputs and results so optimization does
-not remove the claimed workload. Explain any infeasible resource/timing result.
-The testbench clock is not timing closure. Serial framing, PIQ1 byte parsing,
-recovery and host replay remain later tasks before a board demonstration.
+Implement a real replay/parameter controller and board clocking, using
+pulse_classifier. Do not deploy pulse_fit_top: its independently registered
+handshakes are an analysis shell. Define/test lengths, sequence, CRC/schema/model
+checks, timeouts/recovery, result metadata and host commands. Preserve safe
+parameter activation from header acceptance through result delivery. Re-run
+synthesis/routing with actual clocks, pins and interface constraints before a
+board demonstration. Frozen models/precision and existing evidence stay intact.
 
 Do not retune weights, precision or test outcomes. Do not program the board or
 claim timing until complete simulation and subsequent routed checks justify it.
@@ -57,7 +58,7 @@ Use small meaningful commits when I ask you to commit, rather than one giant cha
 
 Give one bounded task at a time: its goal, relevant files, constraints, and what counts as complete. Ask for an explanation of the data flow and important design trade-offs. Review the actual diffs and test output rather than relying only on a summary.
 
-The audit, conventional/learned comparisons, integer reference and connected waveform-to-decision RTL simulations have run. Next are full-pipeline fit/routed checks and transport integration before actual board measurements. Keep these phases separate enough that a regression can be located.
+The audit, conventional/learned comparisons, integer reference and connected waveform-to-decision RTL simulations have run. Full-pipeline fit and registered-core routed timing are verified. Next is transport/clock/controller integration and real I/O timing before actual board measurements. Keep these phases separate enough that a regression can be located.
 
 At the end of each milestone, ask Codex to update the current-state file, note any changed decision, and provide the exact next prompt. That makes subsequent chats less dependent on conversation length.
 

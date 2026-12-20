@@ -1,0 +1,25 @@
+{
+  "recorded_at_utc": "2026-12-20T22:07:18.518297+00:00",
+  "source_identity_basis": "Recorded before registered build launch",
+  "source_sha256": {
+    "rtl/pulse/pulse_statistics.sv": "a5398ac8aaeefdf83c4cb2f6074eb779bc0b321267f5db26cf1b089b011c9b5e",
+    "rtl/pulse/pulse_decision.sv": "54e1eb2c70bc5a85fe59364b5157c9b03f125d407d565472d73094c20c1d8180",
+    "rtl/pulse/pulse_classifier.sv": "2f95ac13623d8fe422bc7d78ef19428d0a162568ff2c8c2af7fe08327ce3fa09",
+    "rtl/pulse/pulse_fit_top.sv": "b1a8d0cfada7246a059920a0fa1dbe2cf92e5e38dab4a856c09737d9ef6b772c",
+    "scripts/build_pulse_fit.tcl": "6b80632ceabaebebe292c27e5cea6457b02c199892dd92a751465128d594489e"
+  },
+  "command": [
+    "vivado",
+    "-mode",
+    "batch",
+    "-nojournal",
+    "-log",
+    "build/pulse-registered-45.log",
+    "-source",
+    "scripts/build_pulse_fit.tcl",
+    "-tclargs",
+    "45",
+    "build\\pulse-registered-45",
+    "registered"
+  ]
+}

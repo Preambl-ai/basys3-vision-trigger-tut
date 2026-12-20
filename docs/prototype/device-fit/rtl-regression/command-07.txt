@@ -1,0 +1,2 @@
+PASS: unconfigured/header arbitration, truncated frames, seven reset boundaries, buffer reuse, blocked/resumed updates and 20 continuous-ready frames
+sim/pulse/classifier_protocol_tb.sv:114: $finish called at 659426000 (1ps)

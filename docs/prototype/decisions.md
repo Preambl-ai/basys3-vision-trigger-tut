@@ -31,7 +31,9 @@
 | Parameter image | Fixed-schema PIQ1, four banks, model compatibility digest and CRC32; software codec verified | Real loader/activation protocol and authentication requirements are specified |
 | Decision subsystem, simulated December 14 | Sequential nine-step signed MAC; guarded active/staging coefficient registers; functional interval ten clocks | Routing/resource evidence or an acquisition requirement justifies a different schedule |
 | Waveform path, simulated December 14 | One 1,001-word buffer; synchronous scan; exact signed baseline/window arithmetic; full-transaction configuration lock | Measured acquisition needs justify streaming/overlap and explicit queue/dead-time handling |
-| Next implementation stage | Constrained full-pipeline synthesis/resource and routed timing reports; then framing/controller integration | Device feasibility and transport correctness precede board claims |
+| Device fit/timing, verified December 20 | Registered analysis shell retains complete core; 47.5 MHz highest tested pass, 50 MHz fails | Final controller/clock/pin integration requires another complete timing check |
+| Initial integration clock | 45 MHz, with larger tested setup margin; actual clock generator still pending | Integrated routing and acquisition requirements justify another clock |
+| Next implementation stage | Framing/controller, packet validation/recovery, board clocking and host replay | Complete simulation and real board I/O timing precede physical speed/latency claims |
 
 ## Decisions intentionally still open
 

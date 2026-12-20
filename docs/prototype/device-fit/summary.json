@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "date": "2026-12-20",
+  "scope": "Full classifier physical fit and registered-core timing. No final board interface or physical board measurement.",
+  "highest_tested_passing_mhz": 47.5,
+  "next_tested_failing_mhz": 50,
+  "suggested_initial_integration_target_mhz": 45,
+  "runs": [
+    {
+      "name": "pulse-fit-100",
+      "report": "runs/pulse-fit-100/summary.json",
+      "target_mhz": 100.0,
+      "registered_boundary": false,
+      "physical_fit_passed": true,
+      "registered_core_timing_passed": false,
+      "setup_slack_ns": -8.65,
+      "internal_hold_slack_ns": null,
+      "global_ooc_hold_slack_ns": -0.689
+    },
+    {
+      "name": "pulse-fit-50",
+      "report": "runs/pulse-fit-50/summary.json",
+      "target_mhz": 50.0,
+      "registered_boundary": false,
+      "physical_fit_passed": true,
+      "registered_core_timing_passed": false,
+      "setup_slack_ns": -0.785,
+      "internal_hold_slack_ns": null,
+      "global_ooc_hold_slack_ns": -0.702
+    },
+    {
+      "name": "pulse-registered-50",
+      "report": "runs/pulse-registered-50/summary.json",
+      "target_mhz": 50.0,
+      "registered_boundary": true,
+      "physical_fit_passed": true,
+      "registered_core_timing_passed": false,
+      "setup_slack_ns": -0.132,
+      "internal_hold_slack_ns": 0.05,
+      "global_ooc_hold_slack_ns": -2.367
+    },
+    {
+      "name": "pulse-registered-45",
+      "report": "runs/pulse-registered-45/summary.json",
+      "target_mhz": 45.0,
+      "registered_boundary": true,
+      "physical_fit_passed": true,
+      "registered_core_timing_passed": true,
+      "setup_slack_ns": 1.487,
+      "internal_hold_slack_ns": 0.05,
+      "global_ooc_hold_slack_ns": -2.423
+    },
+    {
+      "name": "pulse-registered-47p5",
+      "report": "runs/pulse-registered-47p5/summary.json",
+      "target_mhz": 47.5,
+      "registered_boundary": true,
+      "physical_fit_passed": true,
+      "registered_core_timing_passed": true,
+      "setup_slack_ns": 0.265,
+      "internal_hold_slack_ns": 0.05,
+      "global_ooc_hold_slack_ns": -2.366
+    }
+  ],
+  "selected_resources": {
+    "Slice LUTs": {
+      "used": 3157.0,
+      "available": 20800.0,
+      "percent": 15.177884615384615
+    },
+    "Slice Registers": {
+      "used": 1538.0,
+      "available": 41600.0,
+      "percent": 3.6971153846153846
+    },
+    "Block RAM Tile": {
+      "used": 0.5,
+      "available": 50.0,
+      "percent": 1.0
+    },
+    "DSPs": {
+      "used": 18.0,
+      "available": 90.0,
+      "percent": 20.0
+    },
+    "BUFGCTRL": {
+      "used": 1.0,
+      "available": 32.0,
+      "percent": 3.125
+    }
+  },
+  "selected_setup_slack_ns": 0.265,
+  "selected_hold_slack_ns": 0.05,
+  "implemented_period_ns": 21.053,
+  "post_sample_core_cycles": 1013,
+  "clock_based_latency_estimate_us": 21.326689000000002,
+  "mapped_checks": 44,
+  "software_tests_passed": 115,
+  "analysis_source_sha256": {
+    "pulse/device_report.py": "ca9f245e8c5a385839b80564aceac65a7984deb3e2e8c8058256d09a61960d42",
+    "pulse/simulate_mapped.py": "c4eec204d61d443ae725857348b8ed0c566dba62b4b1b098cfbf649f38c67c46",
+    "sim/pulse/mapped_classifier_tb.sv": "d7a15c5052eadf47b43c217ecb1c96be271abf27625df182e23082be401fe2a6"
+  }
+}

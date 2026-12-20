@@ -1,0 +1,16 @@
+tool_version	2025.2
+part	xc7a35tcpg236-1
+target_mhz	100
+period_ns	10.0
+setup_slack_ns	-8.650
+setup_startpoint	decision/staging_reg[3][0]/C
+setup_endpoint	decision/active_reg[2][5]/CE
+hold_slack_ns	-0.689
+hold_startpoint	sample_data[0]
+hold_endpoint	extractor/samples_reg/DIADI[0]
+error_drc_count	0
+block_ram_primitives	1
+extractor_primitives	3395
+decision_primitives	2375
+active_register_primitives	108
+staging_register_primitives	108

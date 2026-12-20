@@ -1,6 +1,6 @@
 # Current project state
 
-**Updated:** December 14, 2026. Read this before starting a new coding task. Evidence below is historical unless explicitly stated as a new executed check.
+**Updated:** December 20, 2026. Read this before starting a new coding task. Evidence below is historical unless explicitly stated as a new executed check.
 
 ## Active direction
 
@@ -14,7 +14,7 @@ There is no verified paying customer, partner requirement, target price or produ
 - The eraser classifier used nine training images and nine images from a separate recording; the small laptop test returned 9/9. This is not broad generalization evidence.
 - Existing CPU CIFAR-10 results: ResNet8 float32 87.19%, median 0.4826 ms; INT8 86.97%, median 0.1780 ms, under that run's conditions. See `docs/benchmarks/comparison.md`.
 - A ResNet8 MAC/memory subsystem was routed at 100 MHz. The 64-lane option used 64 DSPs and 44.5 of 50 BRAMs; its dot-product schedule was estimated at about 4.95 ms/image. This is not a measured complete-network inference. See `docs/resnet8-fpga-fit.md`.
-- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural training, float export and the integer software reference are executed below. Statistics-to-decision RTL and coefficient activation are now simulated below. The connected fixed-code waveform arithmetic path is now simulated below. Board inference, transport framing and full packet-update integration remain unimplemented.
+- No complete ResNet8 or detector-pulse classifier has been demonstrated on the board. Neural training, float export and the integer software reference are executed below. Statistics-to-decision RTL and coefficient activation are now simulated below. The connected fixed-code waveform arithmetic path is now simulated below. Full-pipeline device fit and registered-core timing are now verified below. Board inference, actual clock generation, transport framing and full packet-update integration remain unimplemented.
 
 ## Documentation and local tooling inspected for this setup
 
@@ -38,7 +38,21 @@ There is no verified paying customer, partner requirement, target price or produ
 
 ## Next task
 
-Prepare a **constrained full-pipeline Basys 3 build** for `pulse_classifier` and obtain synthesis/resource and routed timing reports before making physical frequency or fit claims. Include the frame buffer, statistic extractor, decision and guarded configuration logic; do not report an optimized-away constant-input design as the full pipeline. Keep the 100 Python tests and `pulse.simulate_waveform` passing. No new model/precision/threshold tuning. After device feasibility, add replay framing, PIQ1 packet/controller checks, recovery and host commands before a physical board demonstration. The arithmetic path is simulated, but M4 transport work and the instrument prototype remain incomplete.
+Implement a **real replay/parameter transport controller and board clocking**, initially targeting 45 MHz for the classifier. Instantiate `pulse_classifier`, not the timing-analysis `pulse_fit_top` shell. Specify packet length/sequence/CRC, PIQ1/schema/model checks, recovery/timeouts, response metadata and host commands, then test frames/updates end to end. Preserve frozen numerics and the safe activation protocol. Re-run synthesis/routing with the actual clock generator, controller, pins and interface constraints before board replay. No new model/precision tuning. Device core fit is established; the prototype and M4 transport remain incomplete.
+
+## Executed full-pipeline device build (December 20)
+
+- Declared [device build contract](device-build-contract.md), then synthesized, placed and routed the exact `pulse_classifier` for xc7a35tcpg236-1 in Vivado 2025.2 build 6299465. No functional classifier RTL, model, precision or thresholds changed.
+- Preserved initial unbuffered diagnostic trials: 100 MHz fit but had -8.650 ns setup, and 50 MHz had -0.785 ns. Their OOC external ports and clock boundary were unsuitable for a complete interface timing claim; these are not passing targets.
+- Added `pulse_fit_top`: explicit BUFG plus 173 input/output boundary registers. It is an analysis harness, not a deployable ready/valid controller. This places all actual core interface paths between physical registers for complete register-to-register timing checks, with no false/multicycle paths.
+- Registered-core trials: **45 MHz passes (+1.487 ns setup, +0.050 ns hold)**; **47.5 MHz passes (+0.265 ns setup, +0.050 ns hold)**; **50 MHz fails (-0.132 ns setup, +0.050 ns hold)**. Highest tested passing target 47.5 MHz, not an exhaustive fmax. Proposed first integration target 45 MHz for more setup margin. Clock uncertainty 0.200 ns; model periods rounded to picoseconds.
+- Selected registered build: **3,157 LUTs / 20,800 (15.18%)**, **1,538 FFs / 41,600 (3.70%)**, **18 DSPs / 90 (20%)**, **one RAMB18E1 / 100 (1%)**, one BUFG / 32. Classifier FFs 1,365 plus 173 boundary FFs. Both 108-bit coefficient banks and the waveform RAM retained. All 5,446 routable nets routed, zero routing errors/error DRCs and zero missing timing-coverage checks.
+- Global OOC external hold remains negative (-2.366 ns at 47.5 MHz) because outside pins/routes are undefined. The report explicitly records global timing not closed. The passing target is for the registered core; actual board clocking/I/O must be implemented and reclosed.
+- The critical internal path is coefficient-bound checking into active-bank enable, not RAM capacity. Primitive inventory has 16 DSPs in safety checking and two in decision multiplication. Unpipelined-DSP advisory warnings are retained; no power claim.
+- Executed vendor mapped-functional checks on both selected 47.5 MHz and failed-timing 50 MHz netlists: **44/44 frozen waveform/bank cases** passed exact margins, labels, peaks, statuses, tags and 1,015-clock harness latency (1,013-clock classifier plus two boundary registers). Entire mapped harness is simulated to preserve cross-boundary constant propagation. No SDF timing simulation or board measurement.
+- `python -m pulse.simulate_waveform --output build/pulse-device-regression` passed the earlier full waveform/decision suites and injected-fault checks again. `python -m pytest tests/pulse -q`: **115 passed**; `pip check` passed. No dependencies added.
+- At the passing clock, 1,013 cycles imply approximately 21.33 us after the last sample, excluding acquisition/transport; this is an estimate derived from routed timing, not measured board latency.
+- [Simple report, all five routed attempts, constraints, source identities, tool logs, mapped/RTL/software tests](device-fit/README.md). Checkpoints/netlists stay under ignored build directories. No bitstream or board programming.
 
 ## Executed M4 waveform arithmetic pipeline (December 14)
 

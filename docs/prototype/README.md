@@ -1,6 +1,6 @@
 # Detector-pulse prototype
 
-**Prepared:** December 1, 2026. **Status:** M0-M3 software and the M4 waveform arithmetic path are verified below; full detector hardware performance remains unmeasured.
+**Prepared:** December 1, 2026. **Status:** Software, waveform RTL, full device fit and registered-core timing are verified below; physical board/instrument performance remains unmeasured.
 
 **Executed starting point:** the isolated audit environment and first data audit are complete. Read the [actual findings](data-audit/README.md) and [reproduction commands](../../pulse/README.md). Transport integration and system-level model updates below remain proposed.
 
@@ -10,7 +10,9 @@
 
 **M3 integer reference complete (December 8):** [numerical contract, results and future RTL vectors](integer-reference/README.md). The selected learned integer model preserved all floating test labels. The conventional integer alternative changed one label per operating point, which remains reported. The statistics-to-decision subsystem now passes simulation below; no classifier has run on the FPGA.
 
-**M4 waveform arithmetic simulated (December 14):** [connected raw-code waveform extraction and classification](waveform-pipeline/README.md) passed 186 raw frames across four banks, reset/stall/update checks and exact arithmetic. Device fit/timing and transport integration remain pending; this is not board execution.
+**M4 waveform arithmetic simulated (December 14):** [connected raw-code waveform extraction and classification](waveform-pipeline/README.md) passed 186 raw frames across four banks, reset/stall/update checks and exact arithmetic. That milestone preceded the device build below; transport integration and board execution remain pending.
+
+**Device core build verified (December 20):** [fit/timing and mapped simulation](device-fit/README.md). Complete pipeline fits, with 47.5 MHz highest tested passing registered-core target and 50 MHz failing. Recommend 45 MHz for initial controller/clock integration. External OOC-port timing is not final board timing; no board run.
 
 [Current state](CURRENT_STATE.md) · [Decisions](decisions.md) · [Codex handoff](CODEX_HANDOFF.md)
 
@@ -154,6 +156,6 @@ A rough planning allowance is several weeks for M0-M6, with the largest unknowns
 
 ## Current next coding task
 
-M0-M3 and the M4 raw-code arithmetic path are verified in software/RTL simulation: [waveform report](waveform-pipeline/README.md). Next obtain constrained synthesis/resource and routed timing reports for the complete `pulse_classifier`, with observable variable inputs/outputs so the claimed computation is retained. Preserve all frozen numerics and both simulation suites. Replay framing, packet/controller validation and recovery still need implementation before board demonstration. Do not infer a frequency from the testbench clock or call the fixed-word replay interface live detector acquisition.
+Software/RTL correctness and full-pipeline device fit/registered-core timing are verified: [device report](device-fit/README.md). Next implement replay framing, packet/controller validation, recovery and actual board clocking, initially targeting 45 MHz. Instantiate the classifier with a proper controller; the registered timing shell is analysis only. Reclose timing with real pins, clocks and interface constraints before physical replay. Preserve frozen numerics, safe updates, mapped verification and the waveform regression. No new training or unsupported 100 MHz/physical speed claim.
 
 Only after the complete simulation agrees should Vivado route the design and the board measure it. The current UART is a replay transport, and a 1,001-sample 16-bit frame alone takes about 174 ms at 115200 baud/8N1; separate that from FPGA core-cycle measurements. Live ADC integration and acquisition timing remain later partner-specific work.

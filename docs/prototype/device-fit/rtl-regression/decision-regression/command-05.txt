@@ -1,0 +1,2 @@
+PASS: 2186 decisions, 19674 exact partial sums, latency=9 MAC clocks, input/config stalls and output stability
+sim/pulse/decision_arithmetic_tb.sv:50: $finish called at 546506000 (1ps)

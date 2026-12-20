@@ -123,7 +123,23 @@ command; reports, hashes and raw logs remain under the chosen output folder.
 
 The published run passed 186 raw frames, 744 four-bank classifications and
 100 Python tests. Latency is 1,003 clocks from the final sample to statistics
-and 1,013 to classification valid in simulation. Physical FPGA timing/resources
-are unmeasured. The interface consumes fixed-count digital words; analog
+and 1,013 to classification valid in simulation. Device fit and registered-core timing are now reported below; physical board
+performance is unmeasured. The interface consumes fixed-count digital words; analog
 acquisition and serial framing/packet recovery are not included.
 [Simple report and evidence](../docs/prototype/waveform-pipeline/README.md).
+
+
+## Vivado device fit and mapped verification
+
+The full classifier fits xc7a35tcpg236-1. Registered-core timing passes at the
+47.5 MHz target; 50 MHz fails. External out-of-context port timing remains
+undefined by actual board pins. Use 45 MHz initially for controller integration,
+then recheck the complete board top. The analysis shell is not a transport.
+
+See [device fit results and reproduction](../docs/prototype/device-fit/README.md).
+`python -m pulse.simulate_mapped --netlist <routed mapped.v> --output <fresh folder>`
+uses the installed Vivado simulator and checks the complete mapped analysis
+harness against all 44 frozen waveform/bank cases. `python -m pulse.device_report
+--run <published run folder>` validates resource/route/coverage/timing evidence
+and preserves negative external diagnostics separately from core timing.
+The current software regression suite has 115 passing tests.

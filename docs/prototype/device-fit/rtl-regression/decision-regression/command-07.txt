@@ -1,0 +1,4 @@
+PASS: 100 ordered requests stalled=0 minimum initiation interval=10 clocks
+PASS: 100 ordered requests stalled=1 minimum initiation interval=10 clocks
+PASS: configuration rejection/repair/abort/rollback, in-flight isolation and reset cancellation
+sim/pulse/decision_protocol_tb.sv:148: $finish called at 25226000 (1ps)
