@@ -79,7 +79,10 @@ must both pass; external hold failures must remain visible and explained.
 
 This wrapper is an analysis harness, not a ready/valid transport controller:
 its registered handshakes add latency and cannot replace a real interface.
-Keep the classifier logic unchanged and simulate its mapped module directly.
+Keep the classifier logic unchanged and simulate the entire mapped harness so
+cross-boundary constant propagation remains intact. The analysis input/output
+registers add two clocks to its externally observed result latency; they do not
+change the classifier's 1,013-clock schedule.
 Include harness registers and BUFG in the resource table, with the classifier
 hierarchy reported separately. Start registered trials at 50 MHz and use the
 measured slack to select the next bracketing point; do not claim the analytical
