@@ -1,6 +1,9 @@
 # Run: vivado -mode batch -source scripts/build_pulse_fit.tcl -tclargs <MHz> <new output directory>
 # Exact full core, variable ports; no board I/O or clock-generation wrapper.
-if {$argc != 2} { error "Expected target MHz and new output directory" }
+if {$argc < 2 || $argc > 3} { error "Expected target MHz, new output directory, optional registered mode" }
+set registered [expr {$argc == 3 && [lindex $argv 2] eq "registered"}]
+if {$argc == 3 && !$registered} { error "Third argument must be registered" }
+set top [expr {$registered ? "pulse_fit_top" : "pulse_classifier"}]
 set mhz [lindex $argv 0]
 if {![string is double -strict $mhz] || $mhz < 10 || $mhz > 200} {
     error "Target must be 10..200 MHz"
@@ -25,8 +28,9 @@ if {[catch {
     foreach source {pulse_statistics.sv pulse_decision.sv pulse_classifier.sv} {
         read_verilog -sv [file join $repo rtl pulse $source]
     }
+    if {$registered} { read_verilog -sv [file join $repo rtl pulse pulse_fit_top.sv] }
     read_xdc clock.xdc
-    synth_design -top pulse_classifier -part xc7a35tcpg236-1 -mode out_of_context -flatten_hierarchy none
+    synth_design -top $top -part xc7a35tcpg236-1 -mode out_of_context -flatten_hierarchy none
     report_utilization -hierarchical -file utilization-synth.rpt
     write_checkpoint -force synthesized.dcp
     opt_design
@@ -37,6 +41,10 @@ if {[catch {
     report_timing_summary -report_unconstrained -check_timing_verbose -max_paths 10 -file timing-routed.rpt
     report_timing -delay_type max -max_paths 10 -path_type full_clock_expanded -file critical-paths.rpt
     report_timing -delay_type min -max_paths 10 -path_type full_clock_expanded -file hold-paths.rpt
+    # Only physical register-to-register paths establish this core's target.
+    # Unassigned external OOC ports retain their separate diagnostic reports.
+    report_timing -from [all_registers] -to [all_registers] -delay_type max -max_paths 10 -path_type full_clock_expanded -file internal-setup.rpt
+    report_timing -from [all_registers] -to [all_registers] -delay_type min -max_paths 10 -path_type full_clock_expanded -file internal-hold.rpt
     check_timing -verbose -file check-timing.rpt
     report_route_status -file route-status.rpt
     report_drc -file drc.rpt
@@ -46,11 +54,20 @@ if {[catch {
     set metrics [open metrics.tsv w]
     puts $metrics "tool_version\t[version -short]"
     puts $metrics "part\txc7a35tcpg236-1"
+    puts $metrics "top\t$top"
+    puts $metrics "registered_boundary\t$registered"
     puts $metrics "target_mhz\t$mhz"
     puts $metrics "period_ns\t$period"
     foreach {name delay} {setup max hold min} {
         set paths [get_timing_paths -delay_type $delay -max_paths 1]
         if {[llength $paths] != 1} { error "Missing $name timing path" }
+        puts $metrics "${name}_slack_ns\t[get_property SLACK $paths]"
+        puts $metrics "${name}_startpoint\t[get_property STARTPOINT_PIN $paths]"
+        puts $metrics "${name}_endpoint\t[get_property ENDPOINT_PIN $paths]"
+    }
+    foreach {name delay} {internal_setup max internal_hold min} {
+        set paths [get_timing_paths -from [all_registers] -to [all_registers] -delay_type $delay -max_paths 1]
+        if {[llength $paths] != 1} { error "Missing $name path" }
         puts $metrics "${name}_slack_ns\t[get_property SLACK $paths]"
         puts $metrics "${name}_startpoint\t[get_property STARTPOINT_PIN $paths]"
         puts $metrics "${name}_endpoint\t[get_property ENDPOINT_PIN $paths]"
@@ -68,10 +85,11 @@ if {[catch {
         set ref [get_property REF_NAME $cell]
         puts $primitive_file "$name\t$ref"
         if {[string match RAMB* $ref]} { incr ram_count }
-        if {[string match extractor/* $name]} { incr extractor_count }
-        if {[string match decision/* $name]} { incr decision_count }
-        if {[string match decision/active_reg* $name]} { incr active_count }
-        if {[string match decision/staging_reg* $name]} { incr staging_count }
+        set core_name [expr {$registered ? [string range $name 5 end] : $name}]
+        if {[string match extractor/* $core_name]} { incr extractor_count }
+        if {[string match decision/* $core_name]} { incr decision_count }
+        if {[string match decision/active_reg* $core_name]} { incr active_count }
+        if {[string match decision/staging_reg* $core_name]} { incr staging_count }
     }
     close $primitive_file
     puts $metrics "block_ram_primitives\t$ram_count"

@@ -59,3 +59,28 @@ large mapped netlists, simulator binaries and generated work under ignored
 `build/`. Translate cycles to a clock-based latency estimate only after a
 target actually passes, clearly excluding acquisition/transport and physical
 measurement. Next integration remains the replay/parameter transport controller.
+
+## Registered-boundary refinement after the initial route
+
+The first 100 MHz route retained the full core and fit, but had -8.650 ns setup
+slack on an internal parameter-activation path. Its -0.689 ns external hold
+result was from an unassigned OOC sample port into RAM; the router explicitly
+warned that port routing/timing is not accurate. Its clock input also lacked
+an explicit mapped clock buffer. Preserve this diagnostic run and the in-flight
+50 MHz unbuffered trial; neither establishes a passing complete interface.
+
+For defensible **registered core timing**, add `pulse_fit_top`: an explicit BUFG
+and registers on every variable input/output. Report all physical register-to-
+register paths, including boundary-register-to-core and core-to-boundary paths,
+with no timing exceptions. The standalone ports outside these registers still
+have no assigned board pins; retain their global timing diagnostics separately,
+but do not interpret them as validated external timing. Internal setup and hold
+must both pass; external hold failures must remain visible and explained.
+
+This wrapper is an analysis harness, not a ready/valid transport controller:
+its registered handshakes add latency and cannot replace a real interface.
+Keep the classifier logic unchanged and simulate its mapped module directly.
+Include harness registers and BUFG in the resource table, with the classifier
+hierarchy reported separately. Start registered trials at 50 MHz and use the
+measured slack to select the next bracketing point; do not claim the analytical
+estimate is a validated maximum. Board integration must reclose all I/O timing.
